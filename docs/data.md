@@ -24,12 +24,14 @@ Rules for every file:
 | `eras/eras.json` | `eras` | the nights, how sure the light is, and how much brighter the satellite reads today |
 | `eras/around.npz` | `eras` | the light around India in both periods, in cells of 8 × 8, from six nights each |
 | `osm/*.osm.pbf`, `geonames/`, `wikidata/` | `osm`, `towns` | what the sources sent. Delete a file to ask for it again |
-| `osm/places.json`, `osm/sites.json`, `osm/closed.json` | `osm` | towns and villages with their names, sites that shine at night, areas that are never shown |
+| `osm/places.json`, `osm/sites.json`, `osm/states.json`, `osm/closed.json` | `osm` | towns and villages with their names, sites that shine at night, the outlines of the states, areas that are never shown |
 | `towns.json` | `towns` | every place with its names, its light and the light it shares with others |
 | `history/2013.npz` | `history` | one year, one night a week: for each light the slice, the brightness, seen or not |
 | `history/2013.png` | `history` | middle value of the year for every cell, 0 over water and where nothing was seen |
 | `history/years.json` | `years` | the light of every year for each light, and since when it has been on |
-| `lights.json` | `lights` | bright lights far from any town, with the year each one came on |
+| `river/<light>.*` | `years` | the rivers of lights far from any town. They stay here until somebody has found out what shines |
+| `lights.json` | `lights` | bright lights far from any town, and what the map has beside them |
+| `known.json` | `known` | the lights of 18 places whose year is known, to check the years of all others |
 | `lastnight/*.png` | `lastnight` | NASA's pictures of the last night, in the shape of the two screens. Removed after three days |
 
 ### `history/2013.npz`
@@ -40,7 +42,7 @@ One night a week, the Tuesdays from 24 January 2012 to 27 October 2026, 771 in a
 | Name | Size | Content |
 |---|---|---|
 | `nights` | weeks | the evening of each night |
-| `lights` | lights × 3 | number, column and row of each light, from `towns.json` and `lights.json` |
+| `lights` | lights × 3 | number, column and row of each light, from `towns.json`, `lights.json` and `known.json` |
 | `slices` | weeks × lights × 48 | grey steps from west to east through the light, the mean of three rows, 0 for no data |
 | `light` | weeks × lights | the mean light of the 9 × 9 cells around it |
 | `seen` | weeks × lights | the sky was clear over at least half of these cells |
@@ -54,62 +56,17 @@ GitHub's machines, three at a time. The release `history` is its store: the list
 by hand, because it is not in git, and the finished years come out.
 
 ```bash
-gh release create history --prerelease --title "History" --notes "Made from NASA's night pictures." work/towns.json
+gh release create history --prerelease --title "History" --notes "Made from NASA's night pictures." work/{towns,lights,known}.json
 gh workflow run history.yml -f years="[2013]"    # one year, to try it
 gh workflow run history.yml                      # all years, about an hour and a half
+gh release download history --dir work/history --pattern years.json --clobber
 gh release download history --pattern river.tar.gz --output - | tar -xz -C web/public/data
+gh release download history --pattern river-far.tar.gz --output - | tar -xz -C work
+python -m pipeline.known check                   # are the years right?
 ```
 
 A year that is in the release is not done again. When a light was added or moved, upload the new list
-(`gh release upload history work/towns.json work/lights.json --clobber`) and start the workflow
-again. It then makes every year again, because a new river needs all pictures.
-
-### `history/years.json`
-
-```json
-{
-  "made": "2026-12-26", "first": 2012, "years": [2012, 2013, 2014],
-  "lights": [{"id": 236, "light": [14.76, 15.57, 16.89], "nights": [23, 26, 20], "since": "before 2012", "slowly": false}]
-}
-```
-
-`years` are the years that were joined. `light` and `nights` have 15 values, from 2012 to 2026
-(three of them are shown): the middle of the clear weeks of a year, null when there are fewer than
-nine, and how many there were. `since` is explained in [the
-measurements](measurements.md#since-when-a-light-is-on): a year, `"before 2012"`, or null when the
-pictures do not say. `slowly` is true when the place grew out of the dark step by step: `since` is
-then the year it could be told from open land, and no year in which it "came on".
-
-### `history/2013.npz`
-
-One night a week, the Tuesdays from 24 January 2012 to 27 October 2026, 771 in all. A year is about
-10 MB and its picture 11 to 15 MB.
-
-| Name | Size | Content |
-|---|---|---|
-| `nights` | weeks | the evening of each night |
-| `lights` | lights × 3 | number, column and row of each light, from `towns.json` and `lights.json` |
-| `slices` | weeks × lights × 48 | grey steps from west to east through the light, the mean of three rows, 0 for no data |
-| `light` | weeks × lights | the mean light of the 9 × 9 cells around it |
-| `seen` | weeks × lights | the sky was clear over at least half of these cells |
-| `looks` | 480 × 448 | how many clear weeks are behind the picture of the year, in blocks of 16 × 16 cells |
-
-The box of a town in the picture of the year is 3 to 6% darker than the middle of its weekly boxes,
-so take all years from the same one of the two.
-
-The pictures of all years are about 20 GB. The workflow `History` therefore makes the years on
-GitHub's machines, three at a time. The release `history` is its store: the list of lights goes in
-by hand, because it is not in git, and the finished years come out.
-
-```bash
-gh release create history --prerelease --title "History" --notes "Made from NASA's night pictures." work/towns.json
-gh workflow run history.yml -f years="[2013]"    # one year, to try it
-gh workflow run history.yml                      # all years, about an hour and a half
-gh release download history --pattern river.tar.gz --output - | tar -xz -C web/public/data
-```
-
-A year that is in the release is not done again. When a light was added or moved, upload the new list
-(`gh release upload history work/towns.json work/lights.json --clobber`) and start the workflow
+(`gh release upload history work/{towns,lights,known}.json --clobber`) and start the workflow
 again. It then makes every year again, because a new river needs all pictures.
 
 ### `history/years.json`
@@ -191,6 +148,32 @@ source has it.
 OpenStreetMap is under the ODbL 1.0, GeoNames under CC BY 4.0, Wikidata under CC0. Files with names
 or positions from OpenStreetMap have to be offered under the ODbL again. That is why `places.json` and
 `spellings.json` carry `credit`, which the site shows, and `licence`, under which it offers both files.
+
+### `lights.json` (in `work/`)
+
+```json
+{
+  "made": "2026-12-26",
+  "late": {"first": "2024-01-02", "last": "2026-04-21", "nights": 65},
+  "next_light": 102794,
+  "lights": [{"id": 100085, "x": 2303, "y": 5481, "lat": 14.1614, "lon": 77.6228, "light": 13.8, "before": 0.58,
+              "state": "Andhra Pradesh", "town": "Dharmavaram", "km": 30,
+              "near": [{"osm": "w541", "kind": "factory", "name": "KIA", "operator": "", "km": 0.0}]}]
+}
+```
+
+A light is in the list when its box outshines all boxes that it meets, has 1.5 nW/cm²/sr or more, and
+is more than 5 km from every place in `towns.json` and from the lights of those places. Numbers and
+cells follow the same rule as those of towns: a number always means the same cell.
+
+- `light` is the mean of the 9 × 9 cells now, `before` the same in 2012–14, on the scale of today.
+- `town` is the nearest one with 50,000 or more people, `km` its distance.
+- `near` has at most five sites of `osm/sites.json` whose edge is within 3 km, the nearest first. The
+  nearest one is not always the one that shines.
+
+Lights on closed land are not in it. Nobody has checked what the others are, and one of them may be a
+site that no source marks. So **this file is never published**, and neither are the rivers of these
+lights. Only lights that somebody has named go to the website.
 
 ### `eras/eras.json` (in `work/`)
 
@@ -307,9 +290,9 @@ times on, judged by the light of about half a year. Scale every river to its own
 a small town stays grey. With one point of height for a week, the 15 years fit on the screen of a
 phone.
 
-### `osm/places.json`, `osm/sites.json` and `osm/closed.json` (in `work/`)
+### `osm/places.json`, `osm/sites.json`, `osm/states.json` and `osm/closed.json` (in `work/`)
 
-All three come from OpenStreetMap, `closed.json` also from Wikidata.
+All of them come from OpenStreetMap, `closed.json` also from Wikidata.
 
 `sites.json` lists what can shine at night: `kind`, `name`, `operator`, `since` (the start date),
 `wikidata`, `lat`, `lon`, `state`, `hectares` and `box` (west, south, east, north). An empty text means
@@ -318,8 +301,11 @@ that the map does not say. Sites on closed land and in closed states are not in 
 [The measurements](measurements.md#what-shines-outside-the-towns) say how many sites of each kind
 really have light of their own.
 
-`closed.json` holds the areas that are never shown or named: military land, prisons and nuclear sites
-with 2 km around them, everything within 100 km of the land borders with Pakistan and China and within
+`states.json` has the outlines of the states. They are never drawn: `pipeline.osm.state_of(lat, lon)`
+asks them in which state a light is.
+
+`closed.json` holds the areas that are never shown or named: military land, makers of weapons, prisons,
+nuclear sites and space centres with 2 km around them, everything within 100 km of the land borders with Pakistan and China and within
 25 km of those with Nepal, Bhutan, Bangladesh and Myanmar, and the states Jammu and Kashmir,
 Ladakh, Sikkim and those of the north-east. It is never published, not even in parts. What no source
 marks can be added to `osm/closed-by-hand.json`, which stays in `work/` too, as

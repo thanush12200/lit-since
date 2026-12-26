@@ -1,10 +1,11 @@
 """What stands in India, from OpenStreetMap.
 
-`python -m pipeline.osm` reads the extract of India (1.7 GB, downloaded once) and writes three small
+`python -m pipeline.osm` reads the extract of India (1.7 GB, downloaded once) and writes four small
 files into work/osm:
 
 - places.json: cities, towns, villages and quarters with their names,
 - sites.json: what can shine at night, from steel works to toll plazas,
+- states.json: the outlines of the states, only to tell in which one a place is,
 - closed.json: the areas that are never shown or named. This file is never published.
 
 The data is © OpenStreetMap contributors, under the Open Database Licence (ODbL) 1.0. Whatever is
@@ -90,7 +91,7 @@ NAMED = (
 )
 
 # What is never named, by its tags and by the words in its name. Many barracks and jails have no tag.
-# Makers of weapons, warships and military aircraft count as military land
+# Makers of weapons, explosives, warships and military aircraft count as military land
 CLOSED_TAGS = (
     ("a nuclear site", (("plant:source", "nuclear"), ("generator:source", "nuclear"))),
     ("a nuclear site", (("military", "nuclear_explosion_site"),)),
@@ -105,7 +106,9 @@ CLOSED_WORDS = {
         "military land": r"(?<!salvation )army|air ?force|afs|navy|naval|nsry|ins (?!company)[a-z]{4,}|cantonment|cantt"
         r"|ordnance|ammunition|artillery|regiment(al)?|battalion|military|defen[cs]e|drdo|missile|crpf|bsf|cisf"
         r"|itbp|ssb|assam rifles|coast ?guard|radar|aeronautics|aeronautical|(?-i:HAL)"
-        r"|bharat (dynamics|electronics)|(ship|dock)yards?|ship ?build(ers|ing)",
+        r"|bharat (dynamics|electronics)|(ship|dock)yards?|ship ?build(ers|ing)|tata advanced (systems|materials)"
+        r"|dynamatic|astra microwave|midhani|mishra dhatu|brahmos|munitions?|explosives?",
+        "a space centre": r"isro|space (research|cent(re|er)|port)|satellite cent(re|er)|rocket|propellant",
     }.items()
 }
 # Words count for land, works, offices and settlements. A church of the Salvation Army is just a church
@@ -363,6 +366,7 @@ def main() -> None:
 
     made = {"made": date.today().isoformat(), "from": f"OpenStreetMap, {_day_of(source)}", "credit": CREDIT}
     write(folder / "closed.json", made | {"areas": _closed_areas(states, borders, shut)})
+    write(folder / "states.json", made | {"areas": [_area(name, states[name], 0, 0.002) for name in sorted(states)]})
 
     _add_states(places, states)
     _add_states(sites, states, reach=COASTAL_WATERS)
@@ -497,22 +501,26 @@ def _solid(shape):
 
 
 def _closed_areas(states: dict, borders: list[Thing], shut: list[tuple[str, Thing]]) -> list[dict]:
-    """Every area as the lines of its edge. Checked in this order."""
+    """Every closed area. They are checked in this order."""
     import shapely
 
-    def area(why, shape, km, fine, **more):
-        shape = shapely.simplify(shape, fine)
-        edges = shape if shape.geom_type.endswith(("LineString", "Point")) else shape.boundary
-        lines = [np.round(part.coords, 4).tolist() for part in shapely.get_parts(edges)]
-        return {"why": why, "km": km, "box": [round(edge, 4) for edge in shape.bounds], "lines": lines} | more
-
-    areas = [area(f"in {name}", states[name], 0, 0.002) for name in CLOSED_STATES]
-    areas.append(area("outside India", shapely.union_all(list(states.values())), COASTAL_WATERS, 0.002, outside=True))
+    areas = [_area(f"in {name}", states[name], 0, 0.002) for name in CLOSED_STATES]
+    areas.append(_area("outside India", shapely.union_all(list(states.values())), COASTAL_WATERS, 0.002, outside=True))
     for country, km in BORDERS.items():
         if lines := [thing.shape for thing in borders if thing.tags["border"] == country]:
             line = shapely.line_merge(shapely.union_all(lines))
-            areas.append(area(f"within {km} km of the border with {country}", line, km, 0.002))
-    return areas + [area(why, _solid(thing.shape), NEAR_SITE, 0.0002, site=True) for why, thing in shut]
+            areas.append(_area(f"within {km} km of the border with {country}", line, km, 0.002))
+    return areas + [_area(why, _solid(thing.shape), NEAR_SITE, 0.0002, site=True) for why, thing in shut]
+
+
+def _area(why: str, shape, km: float, fine: float, **more) -> dict:
+    """An area as the lines of its edge, `fine` degrees from the true one at most."""
+    import shapely
+
+    shape = shapely.simplify(shape, fine)
+    edges = shape if shape.geom_type.endswith(("LineString", "Point")) else shape.boundary
+    lines = [np.round(part.coords, 4).tolist() for part in shapely.get_parts(edges)]
+    return {"why": why, "km": km, "box": [round(edge, 4) for edge in shape.bounds], "lines": lines} | more
 
 
 # --- asking ---
@@ -533,9 +541,14 @@ def on_closed_land(lat: float, lon: float) -> bool:
     return any(area.get("site") and _fits(area | {"km": 0}, lat, lon) for area in _around(lat, lon))
 
 
-def _around(lat: float, lon: float) -> list[dict]:
-    """The closed areas that can matter for this place."""
-    path = work() / "osm" / "closed.json"
+def state_of(lat: float, lon: float) -> str:
+    """The state in which a place is. An empty text: it is in the sea or in another country."""
+    return next((area["why"] for area in _around(lat, lon, "states.json") if _fits(area, lat, lon)), "")
+
+
+def _around(lat: float, lon: float, file: str = "closed.json") -> list[dict]:
+    """The areas in a file that can matter for this place."""
+    path = work() / "osm" / file
     areas, (west, south, east, north) = _areas(path, path.stat().st_mtime_ns)
     near = (west <= lon) & (lon <= east) & (south <= lat) & (lat <= north)
     return [areas[number] for number in np.flatnonzero(near)]
@@ -543,7 +556,7 @@ def _around(lat: float, lon: float) -> list[dict]:
 
 @lru_cache(maxsize=2)
 def _areas(path: Path, _changed: int) -> tuple[list[dict], np.ndarray]:
-    """The closed areas, and how far around the map each of them can matter."""
+    """The areas in a file, and how far around the map each of them can matter."""
     areas, reach = json.loads(path.read_text())["areas"], []
     for area in areas:
         steps = [np.array(line if len(line) > 1 else line * 2, float) for line in area.pop("lines")]

@@ -15,6 +15,7 @@ from PIL import Image
 
 from pipeline.history import FIRST, LAST, SLICE, weeks
 from pipeline.paths import site, work
+from pipeline.spots import FIRST_FAR
 
 LOOKS = 9  # clear weeks that a year needs
 QUALITY = 60  # of the river, lower for the few restless places that would not fit
@@ -108,7 +109,10 @@ def _packed(rows: np.ndarray, room: int) -> bytes:
 
 
 def build(folder: Path, public: Path, *, today: date | None = None) -> int:
-    """Write river/<light>.webp and .json for the website and history/years.json for the other parts."""
+    """Write river/<light>.webp and .json for the website and history/years.json for the other parts.
+
+    The rivers of lights far from any town stay in `folder`: what nobody has named is not shown.
+    """
     tables = sorted((folder / "history").glob("20??.npz"))
     if not tables:
         raise FileNotFoundError(f"no finished year in {folder / 'history'}: run pipeline.history first")
@@ -116,8 +120,8 @@ def build(folder: Path, public: Path, *, today: date | None = None) -> int:
     years = list(range(FIRST.year, LAST.year + 1))
     values, number = yearly(weeks(), bright, seen, years)
     made = (today or date.today()).isoformat()
-    river = public / "river"
-    river.mkdir(parents=True, exist_ok=True)
+    for place in (public, folder):
+        (place / "river").mkdir(parents=True, exist_ok=True)
 
     told = []
     for i, light in enumerate(lights[:, 0].tolist()):
@@ -141,6 +145,7 @@ def build(folder: Path, public: Path, *, today: date | None = None) -> int:
             "slowly": slowly,
         }
         text = json.dumps(about, separators=(",", ":"))
+        river = (public if light < FIRST_FAR else folder) / "river"
         (river / f"{light}.json").write_text(text)
         (river / f"{light}.webp").write_bytes(_packed(filled(slices[:, i]), ROOM - len(text)))
 

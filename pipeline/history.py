@@ -43,7 +43,7 @@ def weeks(year: int | None = None) -> list[date]:
 def lights_of(folder: Path) -> np.ndarray:
     """Number, column and row of every light, one line each."""
     found: dict[int, tuple[int, int]] = {}
-    for name in ("towns.json", "lights.json"):
+    for name in ("towns.json", "lights.json", "known.json"):
         if (folder / name).exists():
             for one in json.loads((folder / name).read_text())["lights"]:
                 if found.setdefault(one["id"], (one["x"], one["y"])) != (one["x"], one["y"]):

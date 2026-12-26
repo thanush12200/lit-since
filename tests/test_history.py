@@ -221,3 +221,6 @@ def test_the_lights_come_from_the_towns_and_from_the_places_far_from_any_town(tm
     (tmp_path / "lights.json").write_text(json.dumps({"lights": [{"id": 2, "x": 50, "y": 60}]}))
     with pytest.raises(ValueError, match="number 2"):
         lights_of(tmp_path)
+    (tmp_path / "lights.json").unlink()
+    (tmp_path / "known.json").write_text(json.dumps({"lights": [{"id": 9002, "x": 70, "y": 80}]}))
+    assert lights_of(tmp_path).tolist() == [[1, 10, 20], [2, 30, 40], [9002, 70, 80]]

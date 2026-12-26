@@ -20,6 +20,7 @@ WAY = 26  # cells: how far away the top of a light is searched
 BELT = 32  # rows
 UNCOUNTED = 10_000  # people of a place that has no number: a small town
 STILL = 0.9  # a light stays as long as it has this share of the light of the best cell
+FIRST_FAR = 100_000  # from here on numbers mean lights far from any town, see pipeline.lights
 
 
 def find(grey: np.ndarray, lat: float, lon: float, places: Around, window: Window = INDIA) -> tuple[int, int, float]:
@@ -95,14 +96,14 @@ def number(
     before = np.array([(one["x"], one["y"]) for one in old], int).reshape(-1, 2)
     lights, cells = [], np.empty((0, 2), int)
     for x, y, bright, place in found:
-        shared = _meeting(cells, x, y)
+        shared = meeting(cells, x, y)
         if not shared:
             known = None
-            for one in _meeting(before, x, y):
+            for one in meeting(before, x, y):
                 cell = tuple(before[one].tolist())
                 still = _boxes(grey, *cell).item()
                 allowed = cell == (x, y) or not shut(*window.place(*cell))
-                if still >= STILL * bright and allowed and not _meeting(cells, *cell):
+                if still >= STILL * bright and allowed and not meeting(cells, *cell):
                     known, (x, y), bright = old[one]["id"], cell, still
                     break
             shared = [len(lights)]
@@ -130,7 +131,7 @@ def _fame(place: dict) -> int:
     return (place["people"] or UNCOUNTED) * 3 ** sum(map(bool, signs))
 
 
-def _meeting(cells: np.ndarray, x: int, y: int) -> list[int]:
+def meeting(cells: np.ndarray, x: int, y: int) -> list[int]:
     """Which boxes have a cell in common with the box at x, y. The nearest comes first."""
     far = np.abs(cells - (x, y)).max(axis=1)
     return [int(one) for one in np.argsort(far, kind="stable")[: (far < BOX).sum()]]

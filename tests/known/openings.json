@@ -1,0 +1,596 @@
+{
+  "made": "2026-12-26",
+  "places": [
+    {
+      "candidate": "65",
+      "name": "OCL cement works, Godapiasal",
+      "kind": "cement works",
+      "state": "West Bengal",
+      "lat": 22.5288,
+      "lon": 87.3133,
+      "map": "https://www.gem.wiki/OCL_India_Salboni_Cement_Plant",
+      "nearest_city": {"name": "Medinipur", "lat": 22.4257, "lon": 87.3199, "edge_km": 8.8},
+      "building_began": "2011-10",
+      "opened": "2014-04",
+      "note": "The start of the work follows from the plan: 27 months, ready in January 2014. The ceremony was on 14 July 2014. OpenStreetMap does not show the works, only the solar panels beside it and the railway station.",
+      "sources": [
+        {
+          "publisher": "Construction World",
+          "date": "2012-10-27",
+          "url": "https://www.constructionworld.in/cement-news/OCL-India-to-raise-40-mn-from-IFC-for-its-cement-plant/5029",
+          "quote": "The project is expected to take 27 months to construct and thus be operational by January 2014.",
+          "shows": ["building_began"]
+        },
+        {
+          "publisher": "Business Standard",
+          "date": "2014-04-22",
+          "url": "https://business-standard.com/article/news-cm/ocl-india-commissions-cement-grinding-unit-in-west-bengal-114042200587_1.html",
+          "quote": "It has started commercial operations with effect from 20 April 2014.",
+          "shows": ["opened"]
+        },
+        {
+          "publisher": "World Cement",
+          "date": "2014-04-25",
+          "url": "https://www.worldcement.com/asia-pacific-rim/25042014/Dalmia_Cement_builds_and_buys_80",
+          "quote": "Commercial operations began on 20 April 2014.",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "27",
+      "name": "Bulk port, Tuna Tekra",
+      "kind": "port",
+      "state": "Gujarat",
+      "lat": 22.9252,
+      "lon": 70.1046,
+      "map": "https://www.openstreetmap.org/way/361301736",
+      "nearest_city": {"name": "Gandhidham", "lat": 23.0753, "lon": 70.1337, "edge_km": 11.3},
+      "building_began": "2013-02",
+      "opened": "2015-02",
+      "note": "The contract is from June 2012, the company counts 24 months of building. The position is the middle of the yard, which OpenStreetMap calls a container terminal. The jetty lies 4 km further south.",
+      "sources": [
+        {
+          "publisher": "Adani Ports",
+          "date": "2015-02-10",
+          "url": "https://www.adaniports.com/newsroom/media-releases/adani-ports-commissions-tuna-tekra-bulk-terminal-at-kandla-in-a-record-time-of-24-months",
+          "quote": "Adani Ports commissions Tuna Tekra bulk terminal at Kandla in a record time of 24 months",
+          "shows": ["building_began", "opened"]
+        },
+        {
+          "publisher": "Business Standard",
+          "date": "2015-02-10",
+          "url": "https://www.business-standard.com/article/current-affairs/apsez-commissions-20-mtpa-bulk-terminal-in-kutch-115021001641_1.html",
+          "quote": "The terminal was inaugurated on Tuesday by Union Minister for Shipping, Road Transport and Highways, Nitin Gadkari post berthing of the project's first vessel",
+          "shows": ["opened"]
+        },
+        {
+          "publisher": "PortNews",
+          "date": "2024-09-12",
+          "url": "https://en.portnews.ru/news/367770",
+          "quote": "it runs a dry bulk cargo terminal at Tuna Tekra, a satellite facility, since 2015",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "25",
+      "name": "Honda scooter factory, Vithalapur",
+      "kind": "factory",
+      "state": "Gujarat",
+      "lat": 23.3756,
+      "lon": 72.0511,
+      "map": "https://www.openstreetmap.org/way/707818221",
+      "nearest_city": {"name": "Mahesana", "lat": 23.6016, "lon": 72.3868, "edge_km": 38.4},
+      "building_began": "2014-10",
+      "opened": "2016-02",
+      "sources": [
+        {
+          "publisher": "Autocar Professional",
+          "date": "2014-10-16",
+          "url": "https://www.autocarpro.in/news-national/honda-lays-foundation-stone-world-largest-scooter-plant-gujarat-6580",
+          "quote": "Honda Motorcycle & Scooter India today held the foundation stone laying ceremony and bhoomi-poojan for its fourth manufacturing plant at Vithalapur taluka",
+          "shows": ["building_began"]
+        },
+        {
+          "publisher": "Honda",
+          "date": "2016-02-17",
+          "url": "https://global.honda/en/newsroom/worldnews/2016/c160217Two-wheeler-Plant-India.html",
+          "quote": "Commercial production of initial 600,000 units started in February 2016",
+          "shows": ["opened"]
+        },
+        {
+          "publisher": "Autocar Professional",
+          "date": "2016-02-17",
+          "url": "https://www.autocarpro.in/news-national/hondas-fourth-wheeler-plant-india-worlds-largest-scooter-facility-10529",
+          "quote": "today inaugurated its fourth manufacturing plant at Vithalapur (Mandal taluk, Ahmedabad district), Gujarat",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "42",
+      "name": "Government offices, Velagapudi",
+      "kind": "campus",
+      "state": "Andhra Pradesh",
+      "lat": 16.5135,
+      "lon": 80.5152,
+      "map": "https://www.openstreetmap.org/way/1265052149",
+      "nearest_city": {"name": "Vijayawada", "lat": 16.5062, "lon": 80.6480, "edge_km": 9.6},
+      "building_began": "2016-02",
+      "opened": "2016-10",
+      "note": "The distance is that to the city itself. Suburbs outside its limits begin 6.7 km away. Amaravati, which the map marks here as a city, was still a plan in 2016.",
+      "sources": [
+        {
+          "publisher": "Business Standard",
+          "date": "2016-02-17",
+          "url": "https://www.business-standard.com/article/news-ians/andhra-begins-work-on-temporary-secretariat-116021700252_1.html",
+          "quote": "on Wednesday laid the foundation stone of the state's temporary secretariat in the upcoming state capital Amaravati near here.",
+          "shows": ["building_began"]
+        },
+        {
+          "publisher": "The News Minute",
+          "date": "2016-10-03",
+          "url": "https://www.thenewsminute.com/andhra-pradesh/after-months-waiting-andhra-govt-officially-begins-work-velagapudi-secretariat-50787",
+          "quote": "ready to begin official work at the temporary secretariat complex at Velagapudi from Monday, meeting the deadline set for October 3.",
+          "shows": ["opened"]
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2016-10-04",
+          "url": "https://deccanchronicle.com/nation/current-affairs/041016/ap-staff-starts-work-at-temporary-secretariat.html",
+          "quote": "The state administration work commenced at temporary Secretariat in Velagapudi on Monday with around 2,000 employees moved in from Hyderabad.",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "72",
+      "name": "SRM University, Neerukonda",
+      "kind": "campus",
+      "state": "Andhra Pradesh",
+      "lat": 16.4630,
+      "lon": 80.5065,
+      "map": "https://www.openstreetmap.org/way/692238225",
+      "nearest_city": {"name": "Vijayawada", "lat": 16.5062, "lon": 80.6480, "edge_km": 12.7},
+      "building_began": "2016-11",
+      "opened": "2017-07",
+      "note": "The town of Mangalagiri, 73,613 people in 2011, begins 5 km away. Another new university, 3.5 km away, was to open in August 2017.",
+      "sources": [
+        {
+          "publisher": "The News Minute",
+          "date": "2017-07-16",
+          "url": "https://www.thenewsminute.com/andhra-pradesh/andhras-new-capital-gets-its-first-university-srm-ap-inaugurated-amaravati-65248",
+          "quote": "The foundation stone for the University was laid in November last year, by the Andhra Chief Minister.",
+          "shows": ["building_began"]
+        },
+        {
+          "publisher": "The News Minute",
+          "date": "2017-07-16",
+          "url": "https://www.thenewsminute.com/andhra-pradesh/andhras-new-capital-gets-its-first-university-srm-ap-inaugurated-amaravati-65248",
+          "quote": "inaugurated the SRM University at Neerukonda village in Mangalagiri Mandal in Amaravati on Saturday.",
+          "shows": ["opened"]
+        },
+        {
+          "publisher": "The Hans India",
+          "date": "2017-07-16",
+          "url": "https://www.thehansindia.com/posts/index/Andhra-Pradesh/2017-07-16/SRM-varsity-opens-in-Amaravati/312641",
+          "quote": "inaugurated SRM University, the first private varsity to set up its campus, at Neerukonda village of Guntur district on Saturday.",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "54",
+      "name": "Coal mine, Dulanga",
+      "kind": "mine",
+      "state": "Odisha",
+      "lat": 21.9396,
+      "lon": 83.8080,
+      "map": "https://www.openstreetmap.org/way/742070734",
+      "nearest_city": {"name": "Raigarh", "lat": 21.8976, "lon": 83.3966, "edge_km": 41.1},
+      "building_began": "2018-02",
+      "opened": "2018-09",
+      "note": "The operator counts the mine as commercial only from 1 October 2020. The light of an open mine moves with the work.",
+      "sources": [
+        {
+          "publisher": "NTPC",
+          "date": "2026-07-01",
+          "url": "https://ntpc.co.in/sites/default/files/inline-files/Annex-I%20Brief%20of%20NML%20Coal%20Mines_0.pdf",
+          "quote": "Date of Start of Mining … 28.02.2018 … Date of Start of Coal Production … 19.09.2018",
+          "shows": ["building_began", "opened"]
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2018-09-22",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1547004",
+          "quote": "He unveiled a plaque to mark the commencement of coal production and transportation from Dulanga coal mines.",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "11",
+      "name": "Diesel locomotive factory, Marhaura",
+      "kind": "factory",
+      "state": "Bihar",
+      "lat": 25.9349,
+      "lon": 84.8094,
+      "map": "https://www.openstreetmap.org/way/1170051805",
+      "nearest_city": {"name": "Chhapra", "lat": 25.7784, "lon": 84.7515, "edge_km": 16.8},
+      "building_began": "2016-06",
+      "opened": "2018-09",
+      "note": "Only one source gives the month of the opening, the others give the year.",
+      "sources": [
+        {
+          "publisher": "Business Standard",
+          "date": "2019-06-14",
+          "url": "https://business-standard.com/article/economy-policy/explained-how-a-ge-factory-at-marhowra-became-a-make-in-india-flagship-119061400007_1.html",
+          "quote": "When the construction of the plant started in June 2016, things were not so rosy at all.",
+          "shows": ["building_began"]
+        },
+        {
+          "publisher": "Business Standard",
+          "date": "2019-06-14",
+          "url": "https://business-standard.com/article/economy-policy/explained-how-a-ge-factory-at-marhowra-became-a-make-in-india-flagship-119061400007_1.html",
+          "quote": "Since the plant was finally finished in September 2018, it has hired a total of 600 direct and indirect staff.",
+          "shows": ["opened"]
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2024-09-24",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2058323",
+          "quote": "The Marhowra plant, situated on 70 acres in Marhowra, Bihar, was established in 2018 to indigenously manufacture 1,000 state-of-the-art locomotives for Indian Railways.",
+          "shows": ["opened"]
+        },
+        {
+          "publisher": "Railway Pro",
+          "date": "2025-06-23",
+          "url": "https://www.railwaypro.com/wp/modi-flags-off-first-wabtec-export-locomotives-from-marhowra-plant/",
+          "quote": "Since operations began in 2018, the Marhowra facility has become a key contributor to Indian locomotive manufacturing.",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "39",
+      "name": "Kia car factory, Erramanchi",
+      "kind": "factory",
+      "state": "Andhra Pradesh",
+      "lat": 14.1617,
+      "lon": 77.6210,
+      "map": "https://www.openstreetmap.org/way/996559461",
+      "nearest_city": {"name": "Dharmavaram", "lat": 14.4137, "lon": 77.7126, "edge_km": 24.4},
+      "building_began": "2017-10",
+      "opened": "2019-08",
+      "note": "A report of February 2018 says that the building work began in mid-2017. The ceremony was on 5 December 2019.",
+      "sources": [
+        {
+          "publisher": "CarWale",
+          "date": "2019-12-05",
+          "url": "https://carwale.com/news/kia-motors-officially-opens-india-production-facility",
+          "quote": "The grand opening ceremony takes place just two years after construction began in the fourth quarter of 2017.",
+          "shows": ["building_began"]
+        },
+        {
+          "publisher": "CarWale",
+          "date": "2019-08-08",
+          "url": "https://carwale.com/news/kia-india-commences-mass-production-of-the-seltos-from-anantapur-plant",
+          "quote": "Kia India commences mass production of the Seltos from Anantapur plant",
+          "shows": ["opened"]
+        },
+        {
+          "publisher": "Autocar Professional",
+          "date": "2019-08-08",
+          "url": "https://www.autocarpro.in/news-national/kia-seltos-production-begins-from-anantapur-plant-23-311-bookings-in-hand-43776",
+          "quote": "Now, mass production of the SUV has begun in record time at the world-class manufacturing facility in Anantapur, Andhra Pradesh.",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "61",
+      "name": "CEAT tyre factory, Kannanthangal",
+      "kind": "factory",
+      "state": "Tamil Nadu",
+      "lat": 12.9651,
+      "lon": 79.8156,
+      "map": "https://www.openstreetmap.org/way/732227394",
+      "nearest_city": {"name": "Kancheepuram", "lat": 12.8352, "lon": 79.7000, "edge_km": 15.8},
+      "building_began": "2018-07",
+      "opened": "2020-02",
+      "note": "No source gives the month in which the building work began. The agreement with the state is from 5 July 2018, and the works is said to have been ready within 18 months of it.",
+      "sources": [
+        {
+          "publisher": "DT Next",
+          "date": "2020-02-13",
+          "url": "https://dtnext.in/tamilnadu/2020/02/12/cm-inaugurates-rs-1400cr-ceat-tyre-plant",
+          "quote": "CEAT Tyres signed an MoU with the state government on July 5, 2018",
+          "shows": ["building_began"]
+        },
+        {
+          "publisher": "Autocar Professional",
+          "date": "2020-02-12",
+          "url": "https://www.autocarpro.in/news-national/ceat-opens-new-plant-in-tamil-nadu-plans-additional-rs-4-000-crore-investment-by-2030-55536",
+          "quote": "I congratulate Anant Goenka and his team at CEAT for commissioning this plant within 18 months from the date of MoU.",
+          "shows": ["building_began", "opened"]
+        },
+        {
+          "publisher": "DT Next",
+          "date": "2020-02-13",
+          "url": "https://dtnext.in/tamilnadu/2020/02/12/cm-inaugurates-rs-1400cr-ceat-tyre-plant",
+          "quote": "Chief Minister Edappadi K Palaniswami on Wednesday inaugurated the Rs 1,400 crore tyre manufacturing plant of CEAT Tyres",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "20",
+      "name": "JK cement works, Sotipura",
+      "kind": "cement works",
+      "state": "Madhya Pradesh",
+      "lat": 24.3274,
+      "lon": 79.9697,
+      "map": "https://www.openstreetmap.org/way/1374687011",
+      "nearest_city": {"name": "Katni", "lat": 23.834, "lon": 80.3925, "edge_km": 65.2},
+      "building_began": "2021-05",
+      "opened": "2022-11",
+      "note": "The kiln followed on 3 December 2022. OpenStreetMap does not name the works, but the corners in the company's plan of 2016 fit the area on the map. The next town, Amanganj, is 13 km away.",
+      "sources": [
+        {
+          "publisher": "JK Cement",
+          "date": "2021-11-30",
+          "url": "https://www.jkcement.com/frontTheme/pdf/EC%20Compliance%20Panna%20Cement%20Plant_30.11.2021.pdf",
+          "quote": "We have started the construction work of Cement Plant from 05.05.2021.",
+          "shows": ["building_began"]
+        },
+        {
+          "publisher": "Construction World",
+          "date": "2022-11-07",
+          "url": "https://www.constructionworld.in/cement-news/jk-cement-subsidiary-commences-2-mtpa-cement-grinding-capacity-/37262",
+          "quote": "the wholly-owned subsidiary began a cement grinding capacity of 2 MTPA on November 02, 2022, at its newly established cement manufacturing facilities in Panna",
+          "shows": ["opened"]
+        },
+        {
+          "publisher": "JK Cement",
+          "date": "2026-06-22",
+          "url": "https://www.jkcement.com/about-us/",
+          "quote": "The plant was commissioned and began commercial production on 2nd November 2022.",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "52",
+      "name": "JK cement works, Madhavgarh",
+      "kind": "cement works",
+      "state": "Madhya Pradesh",
+      "lat": 23.2593,
+      "lon": 75.7262,
+      "map": "https://www.jkcement.com/wp-content/uploads/2023/07/Ujjain-GU_ECCR_2024-25_H2.pdf",
+      "nearest_city": {"name": "Ujjain", "lat": 23.1885, "lon": 75.7717, "edge_km": 8.3},
+      "building_began": "2022-12",
+      "opened": "2023-11",
+      "note": "The place in doubt. The first housing area of Ujjain on the map is 8.3 km away, but single streets of the city come to about 7 km.",
+      "sources": [
+        {
+          "publisher": "CemNet",
+          "date": "2022-12-07",
+          "url": "https://cemnet.com/News/story/173947/groundbreaking-at-jk-cement-s-madhya-pradesh-grinding-plant.html",
+          "quote": "Construction and installation activities have commenced with an investment of INR4000m (US$48.5m)",
+          "shows": ["building_began"]
+        },
+        {
+          "publisher": "Trade Brains",
+          "date": "2023-11-28",
+          "url": "https://tradebrains.in/features/cement-stock-in-green-after-company-commences-operations-at-its-new-plant/",
+          "quote": "JK Cement has successfully commenced operations at its newly set up cement manufacturing facility situated at Ujjain",
+          "shows": ["opened"]
+        },
+        {
+          "publisher": "JK Cement",
+          "date": "2026-08-17",
+          "url": "https://jkcement.com/?p=2323",
+          "quote": "The Grinding Unit commenced commercial production in Nov’23 with a capacity of 1.5 MnTPA.",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "2",
+      "name": "Shree cement works, Gothra",
+      "kind": "cement works",
+      "state": "Rajasthan",
+      "lat": 27.7914,
+      "lon": 75.3329,
+      "map": "https://api.climatetrace.org/v6/assets/42547363",
+      "nearest_city": {"name": "Sikar", "lat": 27.6092, "lon": 75.1396, "edge_km": 22.5},
+      "building_began": "2021-09",
+      "opened": "2024-01",
+      "note": "No source gives the month in which the building work began. The directors approved the works in September 2021, and the building for the raw mill was begun in May 2022. The kiln was started on 14 December 2023. OpenStreetMap does not show the works.",
+      "sources": [
+        {
+          "publisher": "Construction World",
+          "date": "2021-09-16",
+          "url": "https://www.constructionworld.in/cement-news/shree-cement-to-invest-rs-4-750-cr-in-three-projects-in-rajasthan-/29866",
+          "quote": "its board of directors has approved the construction of an integrated cement plant in the village of Gothra",
+          "shows": ["building_began"]
+        },
+        {
+          "publisher": "Fuller Technologies",
+          "date": "2025-12-01",
+          "url": "https://www.fuller-technologies.com/cement-hub/posts/building-a-sustainable-future-shree-cement-nawalgarh-plant",
+          "quote": "The project kicked off with the issuance of the Letter of Intent (LOI) on 15th September 2021 for the Raw Mill.",
+          "shows": ["building_began"]
+        },
+        {
+          "publisher": "CemNet",
+          "date": "2024-01-23",
+          "url": "https://cemnet.com/News/story/176271/shree-cement-begins-production-at-nawalgarh-plant.html",
+          "quote": "The facility, which is located at Village Gothra, Nawalgarh Tehsil, Rajasthan, began production on 22 January 2024.",
+          "shows": ["opened"]
+        },
+        {
+          "publisher": "Global Cement",
+          "date": "2024-01-22",
+          "url": "https://globalcement.com/news/17497-shree-cement-commences-production-at-nawalgarh-cement-plant",
+          "quote": "Shree Cement’s Nawalgarh cement plant has entered production, Dow Jones Newswires has reported.",
+          "shows": ["opened"]
+        }
+      ]
+    },
+    {
+      "candidate": "Q1",
+      "name": "Silent Valley",
+      "kind": "forest",
+      "state": "Kerala",
+      "lat": 11.16,
+      "lon": 76.45,
+      "map": "https://www.openstreetmap.org/#map=13/11.16/76.45",
+      "building_began": null,
+      "opened": null,
+      "note": "OpenStreetMap shows no path within 4.5 km of this point, no road within 5.8 km and no building within 7 km.",
+      "sources": [
+        {
+          "publisher": "Outlook Traveller",
+          "date": "2014-08-26",
+          "url": "https://www.outlooktraveller.com/explore/features/secret-garden-silent-valley-national-park",
+          "quote": "the core area of the Silent Valley National Park is closed to tourists, and there is no habitation within the park."
+        },
+        {
+          "publisher": "Ministry of Tourism",
+          "date": null,
+          "url": "https://incredibleindia.gov.in/en/kerala/palakkad/silent-valley-national-park",
+          "quote": "a phenomenon attributed to the absence of human habitation in the area."
+        }
+      ]
+    },
+    {
+      "candidate": "Q2",
+      "name": "Core of the Similipal tiger reserve",
+      "kind": "forest",
+      "state": "Odisha",
+      "lat": 21.72,
+      "lon": 86.38,
+      "map": "https://www.openstreetmap.org/#map=13/21.72/86.38",
+      "building_began": null,
+      "opened": null,
+      "note": "OpenStreetMap shows no path within 7 km of this point and no road within 11 km. The nearest of 694 villages in a list of the Gazette of India (29 January 2019) is 11.5 km away, the last village in the core 12.3 km.",
+      "sources": [
+        {
+          "publisher": "Government of Odisha",
+          "date": "2025-03-18",
+          "url": "https://inpr.odisha.gov.in/sites/default/files/2025-03/News-Forest_18032025EEEE.pdf",
+          "quote": "All the villages inside Similipal (except Bakua village) have been completely relocated"
+        },
+        {
+          "publisher": "The Migration Story",
+          "date": "2025-10-28",
+          "url": "https://themigrationstory.com/?p=483",
+          "quote": "five villages inside the reserve’s core area – Kabatghai, Jenabil, Jamunagarh, Barahakamuda and Bahaghar — were relocated by the authorities."
+        }
+      ]
+    },
+    {
+      "candidate": "Q3",
+      "name": "Little Rann of Kutch",
+      "kind": "desert",
+      "state": "Gujarat",
+      "lat": 23.50,
+      "lon": 71.25,
+      "map": "https://www.openstreetmap.org/#map=12/23.50/71.25",
+      "building_began": null,
+      "opened": null,
+      "note": "OpenStreetMap shows no track within 6 km of this point and no road or building within 14 km. The only village inside, Nanda, is 16 km away. Salt workers live in huts in the Rann for eight months of the year.",
+      "sources": [
+        {
+          "publisher": "Ashoka Trust for Research in Ecology and the Environment",
+          "date": "2007-06",
+          "url": "https://moef.gov.in/uploads/2018/04/LRK-Final_2.pdf",
+          "quote": "Except for Nanda Bet there are no habitations within the sanctuary."
+        },
+        {
+          "publisher": "Scroll",
+          "date": "2021-10-14",
+          "url": "https://scroll.in/article/1007602/gujarats-plan-to-build-asias-biggest-freshwater-lake-is-a-threat-to-agariya-salt-workers",
+          "quote": "The Little Rann of Kutch is an area where no human being stays."
+        }
+      ]
+    },
+    {
+      "candidate": "T1",
+      "name": "Kolar Gold Fields",
+      "kind": "town",
+      "state": "Karnataka",
+      "lat": 12.9546,
+      "lon": 78.2731,
+      "map": "https://www.openstreetmap.org/node/245614133",
+      "building_began": null,
+      "opened": "before 2012",
+      "sources": [
+        {
+          "publisher": "Citizen Matters",
+          "date": "2009-01-11",
+          "url": "https://citizenmatters.in/732-bangalore-electrification-history/",
+          "quote": "The works were completed by 1902 and on 30th June of the same year, the generated power (30000 volts) was transmitted to KGF."
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2010-11-15",
+          "url": "https://www.deccanherald.com/content/113029/kgf-its-many-firsts.html",
+          "quote": "KGF was the first town to get hydro-electric power."
+        }
+      ]
+    },
+    {
+      "candidate": "T2",
+      "name": "Mussoorie",
+      "kind": "town",
+      "state": "Uttarakhand",
+      "lat": 30.4569,
+      "lon": 78.0783,
+      "map": "https://www.openstreetmap.org/node/245770206",
+      "building_began": null,
+      "opened": "before 2012",
+      "sources": [
+        {
+          "publisher": "Millennium Post",
+          "date": "2025-04-02",
+          "url": "https://www.millenniumpost.in/business/galogi-hydroelectric-proj-sets-record-for-power-generation-604934",
+          "quote": "Established in 1907 during British rule, the Galogi Small Hydroelectric Project was built to supply electricity and water to Mussoorie."
+        },
+        {
+          "publisher": "UJVN",
+          "date": null,
+          "url": "https://ujvnl.uk.gov.in/operational-plants/",
+          "quote": "Galogi was the first hydel power station to generate electricity and light up houses on November 9, 1912."
+        }
+      ]
+    },
+    {
+      "candidate": "T3",
+      "name": "Neyveli",
+      "kind": "town",
+      "state": "Tamil Nadu",
+      "lat": 11.6144,
+      "lon": 79.4952,
+      "map": "https://www.openstreetmap.org/node/704618494",
+      "building_began": null,
+      "opened": "before 2012",
+      "sources": [
+        {
+          "publisher": "PSU Connect",
+          "date": "2020-09-30",
+          "url": "https://www.psuconnect.in/psu-news/nlcil-bids-emotional-farewell-to-an-iconic-power-station",
+          "quote": "Unit l was synchronized with the grid on 23.05.1962 and the last unit (Unit 9) was synchronized with the grid on 21.02.1970."
+        },
+        {
+          "publisher": "DT Next",
+          "date": "2020-10-02",
+          "url": "https://www.dtnext.in/news/tamilnadu/s-asias-1st-thermal-station-at-neyveli-decommissioned",
+          "quote": "Unit-1 was synchronised with the grid on May 23, 1962, the last unit was synchronised with the grid on February 21, 1970"
+        }
+      ]
+    }
+  ]
+}

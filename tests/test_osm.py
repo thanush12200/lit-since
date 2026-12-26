@@ -13,7 +13,7 @@ osmium = pytest.importorskip("osmium", reason="needs the extra 'osm'")
 from osmium.osm.mutable import Node, Relation, Way  # noqa: E402
 
 from pipeline import osm  # noqa: E402
-from pipeline.osm import closed, on_closed_land, outline, read, select  # noqa: E402
+from pipeline.osm import closed, on_closed_land, outline, read, select, state_of  # noqa: E402
 
 LAND = (70.0, 10.0, 90.0, 30.0)  # west, south, east, north of the invented country
 PLAIN = (70.0, 10.0, 90.0, 28.0)  # the open state
@@ -361,6 +361,17 @@ def test_a_name_closes_a_place_that_nobody_tagged(build):
     assert {s["name"] for s in files["sites"]} == {"Farmyard Mills", "Hal Village Mills"}
 
 
+@pytest.mark.parametrize(
+    "name", ["Tata Advanced Systems Limited", "Nowhere Explosives", "ISRO Test Site", "Nowhere Space Centre", "Rocket Works"]
+)
+def test_makers_of_weapons_and_space_centres_are_closed(build, name):
+    m = country()
+    m.square(20.0, 80.0, 1, landuse="industrial", name=name)
+    m.square(21.0, 80.0, 1, landuse="industrial", name="IndoSpace Logistics Park")
+    assert [site["name"] for site in build(m)["sites"]] == ["IndoSpace Logistics Park"]
+    assert closed(20.0, 80.0) is not None
+
+
 def test_a_site_with_a_sensitive_name_is_not_listed_whatever_it_is(build):
     m = country()
     m.square(20.0, 80.0, 2, amenity="university", name="Naval School")
@@ -397,6 +408,13 @@ def test_nothing_closed_is_ever_listed_as_a_site(build):
     m.square(21.0, 80.0, 1, aeroway="aerodrome", military="airfield", name="Field")
     m.square(22.0, 80.0, 1, landuse="industrial", name="Open Works")
     assert [s["name"] for s in build(m)["sites"]] == ["Open Works"]
+
+
+def test_every_place_on_land_has_a_state(build):
+    build(country())
+    assert state_of(20.0, 80.0) == state_of(27.9, 80.0) == "Karnataka"
+    assert state_of(28.1, 80.0) == "Sikkim"
+    assert state_of(9.9, 80.0) == state_of(20.0, 91.0) == ""
 
 
 def test_the_program_stops_when_a_state_is_missing(build):

@@ -44,7 +44,7 @@ jobs:
       - name: Get the list of lights, and this year if it was finished before
         run: |
           mkdir -p work/history
-          gh release download history --dir work --pattern towns.json --pattern lights.json ||
+          gh release download history --dir work --pattern towns.json --pattern lights.json --pattern known.json ||
             { echo "::error::The release 'history' has no list of lights yet, see docs/data.md"; exit 1; }
           gh release download history --dir work/history --pattern "$YEAR.*" || echo "$YEAR is not finished yet"
       - run: python -m pipeline.history "$YEAR"
@@ -87,4 +87,5 @@ jobs:
           done
           python -m pipeline.years
           tar -czf work/river.tar.gz -C web/public/data river
-          gh release upload history work/history/years.json work/river.tar.gz --clobber
+          tar -czf work/river-far.tar.gz -C work river
+          gh release upload history work/history/years.json work/river.tar.gz work/river-far.tar.gz --clobber

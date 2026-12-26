@@ -7,6 +7,7 @@ from PIL import Image
 
 from pipeline.history import weeks
 from pipeline.pictures import to_grey
+from pipeline.spots import FIRST_FAR
 from pipeline.years import BEFORE_2012, build, filled, join, since, yearly
 
 NO = np.nan  # a year with fewer than nine clear weeks
@@ -188,6 +189,13 @@ def test_both_files_of_a_light_stay_under_8_kilobytes_even_when_it_is_restless(t
     assert sorted(file.name for file in river.iterdir()) == ["7.json", "7.webp", "9.json", "9.webp"]
     for number in (7, 9):
         assert sum(file.stat().st_size for file in river.glob(f"{number}.*")) < 8000
+
+
+def test_the_river_of_a_light_that_nobody_has_named_is_not_for_the_website(tmp_path):
+    table(tmp_path / "history", 2013, lights=((7, 48, 30), (FIRST_FAR, 30, 40)))
+    build(tmp_path, tmp_path / "site", today=date(2026, 12, 26))
+    assert {file.stem for file in (tmp_path / "site" / "river").iterdir()} == {"7"}
+    assert {file.stem for file in (tmp_path / "river").iterdir()} == {str(FIRST_FAR)}
 
 
 def test_the_other_parts_get_all_years_in_one_file(tmp_path):
