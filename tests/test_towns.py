@@ -216,12 +216,14 @@ def folders(tmp_path, monkeypatch):
     items = {"Q1": item("Hosapura", kannada="ಹೊಸಪುರ")}
     (work / "wikidata" / "names.json").write_text(json.dumps({"asked": ["1"], "items": items}))
     (work / "wikidata" / "towns.json").write_text("[]")
-    (work / "eras" / "eras.json").write_text(json.dumps({"late": ["2024-01-02", "2024-02-06", "2026-04-21"]}))
+    nights = {"late": ["2024-01-02", "2024-02-06", "2026-04-21"], "steady": {"factor": 1.1}}
+    (work / "eras" / "eras.json").write_text(json.dumps(nights))
     grey = np.zeros((INDIA.height, INDIA.width), np.uint8)
     for lat, lon in ((20.0, 80.0), (21.0, 80.02)):
         x, y = INDIA.cell(lat, lon)
         grey[y - 5 : y + 6, x - 5 : x + 6] = to_grey(20)
     Image.fromarray(grey).save(work / "eras" / "late.png")
+    Image.fromarray(np.where(grey, to_grey(10), 0).astype(np.uint8)).save(work / "eras" / "early.png")
     west, south, east, north = box = (80.01, 20.99, 80.03, 21.01)  # beside Darkpura, under the second light
     ring = [[west, south], [east, south], [east, north], [west, north], [west, south]]
     barracks = {"why": "military land", "km": 2, "box": box, "lines": [ring], "site": True}
@@ -248,6 +250,26 @@ def test_the_program_writes_all_places_and_the_files_of_the_site(folders, capsys
     assert "2 places" in capsys.readouterr().out
 
 
+def test_a_light_knows_how_bright_it_was_on_the_scale_of_today(folders):
+    work, _ = folders
+    towns.main()
+    _, bright = json.loads((work / "towns.json").read_text())["lights"]
+    assert (bright["light"], bright["before"]) == (pytest.approx(20, rel=0.02), pytest.approx(11, rel=0.02))
+
+
+def test_a_town_near_a_border_gets_only_yearly_values_and_barracks_do_not_matter(folders):
+    work, _ = folders
+    towns.main()
+    assert [one["yearly"] for one in json.loads((work / "towns.json").read_text())["lights"]] == [False, False]
+    file = work / "osm" / "closed.json"
+    ring = [[79.0, 19.5], [81.0, 19.5], [81.0, 20.5], [79.0, 20.5], [79.0, 19.5]]
+    strip = {"why": "within 100 km of the border with Nowhere", "km": 0, "box": [79.0, 19.5, 81.0, 20.5], "lines": [ring]}
+    file.write_text(json.dumps({"areas": [*json.loads(file.read_text())["areas"], strip]}))
+    towns.main()
+    lights = json.loads((work / "towns.json").read_text())["lights"]
+    assert {one["name"]: one["yearly"] for one in lights} == {"Darkpura": False, "Hosapura": True}
+
+
 def test_numbers_of_a_file_that_was_only_a_stand_in_are_not_kept(folders):
     work, _ = folders
     x, y = INDIA.cell(20.0, 80.0)
@@ -264,7 +286,8 @@ def test_a_stand_in_picture_makes_a_stand_in_file(folders):
     work, site = folders
     towns.main()
     assert "provisional" not in json.loads((work / "towns.json").read_text())
-    (work / "eras" / "eras.json").write_text(json.dumps({"late": ["2024-01-02"], "provisional": True}))
+    stand_in = {"late": ["2024-01-02"], "steady": {"factor": 1.0}, "provisional": True}
+    (work / "eras" / "eras.json").write_text(json.dumps(stand_in))
     towns.main()
     assert json.loads((work / "towns.json").read_text())["provisional"] is True
     assert json.loads((site / "places.json").read_text())["provisional"] is True

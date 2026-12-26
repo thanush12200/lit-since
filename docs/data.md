@@ -93,7 +93,7 @@ then the year it could be told from open land, and no year in which it "came on"
 | `places.json` | `towns` | names, places and lights for the search |
 | `spellings.json` | `towns` | their names in Kannada and Hindi, and older spellings. Load it when somebody starts to type |
 | `river/<light>.webp`, `river/<light>.json` | `years` | one line of 48 cells a week since 2012, and which weeks were seen |
-| `new-lights.json`, `daylight/<light>-*.webp` | `lights`, `daylight` | the daily place |
+| `new-lights.json`, `daylight/<light>-*.webp` | `answers`, `daylight` | new lights with a name: the daily place |
 | `changes.json` | `changes` | what became darker or brighter, and why |
 | `wallpaper/phone.jpg`, `wallpaper/mac.jpg`, `wallpaper/small.jpg` | `lastnight` | last night's photo for a phone (1170 × 2532) and a computer (2560 × 1600), and the first one again for the website (780 × 1688) |
 | `wallpaper/last-night.json` | `lastnight` | the facts about these photos |
@@ -105,8 +105,8 @@ then the year it could be told from open land, and no year in which it "came on"
   "made": "2026-12-26",
   "late": {"first": "2024-01-02", "last": "2026-04-21", "nights": 65},
   "next_light": 9391,
-  "lights": [{"id": 7536, "x": 2023, "y": 5229, "light": 22.44, "places": [1269935],
-              "lat": 15.2688, "lon": 76.3923, "state": "Karnataka", "name": "Hosapete"}],
+  "lights": [{"id": 7536, "x": 2023, "y": 5229, "light": 22.44, "before": 16.2, "places": [1269935],
+              "lat": 15.2688, "lon": 76.3923, "state": "Karnataka", "name": "Hosapete", "yearly": false}],
   "places": [{"id": 1269935, "name": "Hosapete", "kannada": "ಹೊಸಪೇಟೆ", "hindi": "होसपेट", "other": ["Hospet"],
               "kind": "city", "state": "Karnataka", "lat": 15.2665, "lon": 76.3872, "people": 206167,
               "from": "owwo", "light": 7536}]
@@ -114,8 +114,10 @@ then the year it could be told from open land, and no year in which it "came on"
 ```
 
 A light is the brightest spot of one or more places: `x` and `y` are its cell in the window `INDIA`,
-`light` is the mean of the 9 × 9 cells around it. Places whose boxes of 9 × 9 cells meet share one
-light. The first of them is the one that people know best, and gives the light its name.
+`light` is the mean of the 9 × 9 cells around it, and `before` the same in 2012–14, on the scale of
+today. Places whose boxes of 9 × 9 cells meet share one light. The first of them is the one that people
+know best, and gives the light its name. `yearly` is true in the states and near the borders where no
+light that goes out may be shown.
 
 **The number of a light always means the same cell**, because the files of its river are named after
 it. When the file is made again, a light keeps its number and its cell as long as this cell still has
@@ -271,16 +273,26 @@ one night a week, the first row on 24 January 2012. The grey steps are those of 
 
 ```json
 {
-  "made": "2026-12-26", "light": 236, "first": "2012-01-24", "step": 7, "weeks": 771,
+  "made": "2026-12-26", "light": 236, "first": "2012-01-24", "step": 7, "weeks": 771, "yearly": false,
   "seen": "1101…",
   "years": {"first": 2012, "light": [14.76, 15.57, 16.89], "nights": [23, 26, 20]},
-  "since": "before 2012", "slowly": false
+  "since": "before 2012", "slowly": false,
+  "grown": {"state": "Karnataka", "more_than": 312, "of": 492}
 }
 ```
 
 `seen` has one letter for every row. 0 means that clouds hid the place or that the picture is
 missing. The row then holds an older, typical value, never darkness, but nobody saw it: the website
 shows mist there. `years`, `since` and `slowly` are those of `history/years.json`.
+
+`yearly` is true for towns in Jammu and Kashmir, Ladakh, Sikkim, the north-east and near the borders with
+other countries. All rows of a year are then the same, the middle of its clear weeks, so that nobody can
+see when lights went out there for some days. A year with fewer than nine clear weeks has only 0 in `seen`.
+
+`grown` says how many of the other towns in the state have grown less since 2012–14, counted in times and
+not in amounts. It is missing for towns that are too dark (`light` under 1.3) and in states with 20 or
+fewer towns. The site shows growth only like this. A number of its own would promise too much, see [the
+measurements](measurements.md).
 
 Drawn row by row the river flickers, because half of the weeks are gaps. This makes it readable:
 take the middle of every clear week with the two clear weeks before and the two after it, blend
@@ -289,6 +301,35 @@ blue that no light has. A cell is amber up to 1.35 times its own light of 2012�
 times on, judged by the light of about half a year. Scale every river to its own brightest part, or
 a small town stays grey. With one point of height for a week, the 15 years fit on the screen of a
 phone.
+
+### `new-lights.json`
+
+New lights far from any town, for which somebody has found out what shines there.
+
+```json
+{
+  "made": "2026-12-27",
+  "credit": "Daytime pictures: contains modified Copernicus Sentinel data 2018, 2026",
+  "lights": [{
+    "id": 100085, "lat": 14.1614, "lon": 77.6228, "light": 13.8, "before": 0.58,
+    "state": "Andhra Pradesh", "town": "Dharmavaram", "km": 30,
+    "since": 2018, "slowly": false, "land": "fields",
+    "name": "Kia car factory", "choices": ["A car factory", "An airport", "A coal mine", "A temple"], "answer": 0,
+    "about": "Kia builds cars here. The first ones for sale left the factory in August 2019.",
+    "map": "https://www.openstreetmap.org/way/541",
+    "sources": [{"publisher": "…", "date": "2019-08-08", "url": "https://…", "quote": "…"}],
+    "day": {"across": 5.0, "before": {"file": "daylight/100085-before.webp", "date": "2016-12-07"},
+            "after": {"file": "daylight/100085-after.webp", "date": "2026-11-20"}}
+  }]
+}
+```
+
+- Every light in it has a river as well, `river/<light>.webp` and `.json`.
+- `land` is what was there before: `fields`, `hill`, `forest`, `desert`, `coast`, `river` or `town`.
+- `answer` is the position of the right one in `choices`. The wrong ones are the right ones of other lights.
+- `day` has two daytime pictures from the satellites Sentinel-2, square, `across` km wide, with north at the
+  top and the light in the middle. `before` is missing when there is none from the time before the light.
+- The order is that of the days: the site shows one light a day, and starts again after the last one.
 
 ### `osm/places.json`, `osm/sites.json`, `osm/states.json` and `osm/closed.json` (in `work/`)
 

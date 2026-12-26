@@ -17,7 +17,7 @@ from .near import Around, distance
 from .osm import closed, state_of, write
 from .paths import work
 from .pictures import INDIA, Window, light
-from .spots import BOX, FIRST_FAR, meeting
+from .spots import BOX, FIRST_FAR, box, meeting
 
 ALONE = 5  # km to the next place of towns.json, and to the light of that place
 LEAST = 1.5  # nW/cm2/sr in the box: three times open land. The year of a fainter light cannot be told
@@ -90,7 +90,7 @@ def find(
                 "lat": round(lat, 4),
                 "lon": round(lon, 4),
                 "light": round(bright, 2),
-                "before": round(factor * _box(early, x, y), 2),
+                "before": round(factor * box(early, x, y), 2),
                 "state": state_of(lat, lon) or _nearest(everywhere, here)["state"],
                 "town": town["name"] if town else "",
                 "km": round(distance(here, town)) if town else 0,
@@ -102,12 +102,6 @@ def find(
             }
         )
     return found, free
-
-
-def _box(grey: np.ndarray, x: int, y: int) -> float:
-    half = BOX // 2
-    cells = light(grey[max(0, y - half) : y + half + 1, max(0, x - half) : x + half + 1])
-    return float(np.nan_to_num(cells).mean(dtype=float))
 
 
 def _nearest(everywhere: Around, here: dict) -> dict:

@@ -21,6 +21,7 @@ BELT = 32  # rows
 UNCOUNTED = 10_000  # people of a place that has no number: a small town
 STILL = 0.9  # a light stays as long as it has this share of the light of the best cell
 FIRST_FAR = 100_000  # from here on numbers mean lights far from any town, see pipeline.lights
+FOLLOWED = 1.3  # nW/cm2/sr: under this, a town is too dark to follow through the years
 
 
 def find(grey: np.ndarray, lat: float, lon: float, places: Around, window: Window = INDIA) -> tuple[int, int, float]:
@@ -44,6 +45,13 @@ def find(grey: np.ndarray, lat: float, lon: float, places: Around, window: Windo
         if places(top["lat"], top["lon"], min(REACH, own - 0.1)):
             y, x = _highest(np.where(tops, here, -1)) if (tops & (far <= REACH)).any() else (WAY, WAY)
     return column + x - WAY, row + y - WAY, float(boxes[y, x])
+
+
+def box(grey: np.ndarray, column: int, row: int) -> float:
+    """The mean light of the box around a cell. At the edge of the picture the box is smaller."""
+    half = BOX // 2
+    cells = light(grey[max(0, row - half) : row + half + 1, max(0, column - half) : column + half + 1])
+    return float(np.nan_to_num(cells).mean(dtype=float))
 
 
 def _boxes(grey: np.ndarray, column: int, row: int, reach: int = 0) -> np.ndarray:

@@ -6,6 +6,7 @@ year and since when it has been on, and draws its river: one row a week, 48 cell
 
 import io
 import json
+from bisect import bisect_left
 from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
@@ -15,7 +16,7 @@ from PIL import Image
 
 from pipeline.history import FIRST, LAST, SLICE, weeks
 from pipeline.paths import site, work
-from pipeline.spots import FIRST_FAR
+from pipeline.spots import FIRST_FAR, FOLLOWED
 
 LOOKS = 9  # clear weeks that a year needs
 QUALITY = 60  # of the river, lower for the few restless places that would not fit
@@ -27,6 +28,8 @@ OPEN_LAND = 0.5  # nW/cm2/sr: fields and forests have 0.2 to 0.7
 DARK = 0.75  # a place below this cannot be told from open land
 START = 3  # times the light of the years before
 STAYS = 2
+
+OTHERS = 20  # towns of a state. A rank among fewer says little
 
 
 def since(light: Sequence[float], first: int = 2012) -> tuple[int | str | None, bool]:
@@ -91,6 +94,37 @@ def yearly(nights: list[date], bright: np.ndarray, seen: np.ndarray, years: Sequ
     return values, number
 
 
+def once_a_year(rows: np.ndarray, seen: np.ndarray, years: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The river of a town near a border: every week shows the middle of its year.
+
+    So nobody can read from it when the lights went out there for some days. `years` has the year of each row.
+    """
+    rows, seen = rows.copy(), seen.copy()
+    for year in np.unique(years):
+        weeks_of_year = years == year
+        good = weeks_of_year & seen
+        enough = good.sum() >= LOOKS
+        rows[weeks_of_year] = np.median(rows[good], axis=0).round() if enough else 0
+        seen[weeks_of_year] = enough
+    return rows, seen
+
+
+def ranks(towns: list[dict]) -> dict[int, dict]:
+    """How many of the other towns in its state have grown less than a town since 2012-14."""
+    growth = {}
+    for town in towns:
+        if town["light"] >= FOLLOWED:
+            times = (town["light"] + OPEN_LAND) / (town["before"] + OPEN_LAND)
+            growth.setdefault(town["state"], {})[town["id"]] = times
+    told = {}
+    for state, grown in growth.items():
+        order, others = sorted(grown.values()), len(grown) - 1
+        if others >= OTHERS:
+            for number, times in grown.items():
+                told[number] = {"state": state, "more_than": bisect_left(order, times), "of": others}
+    return told
+
+
 def filled(rows: np.ndarray) -> np.ndarray:
     """Cells without data take the last value above them, so that a gap never looks like darkness."""
     last = np.maximum.accumulate(np.where(rows, np.arange(len(rows))[:, None], 0), axis=0)
@@ -119,6 +153,9 @@ def build(folder: Path, public: Path, *, today: date | None = None) -> int:
     lights, slices, bright, seen = join(tables)
     years = list(range(FIRST.year, LAST.year + 1))
     values, number = yearly(weeks(), bright, seen, years)
+    towns = json.loads((folder / "towns.json").read_text())["lights"]
+    near_border, grown = {town["id"] for town in towns if town["yearly"]}, ranks(towns)
+    year_of = np.array([night.year for night in weeks()])
     made = (today or date.today()).isoformat()
     for place in (public, folder):
         (place / "river").mkdir(parents=True, exist_ok=True)
@@ -133,21 +170,27 @@ def build(folder: Path, public: Path, *, today: date | None = None) -> int:
             "slowly": slowly,
         }
         told.append({"id": light, **one})
+        rows, looks = slices[:, i], seen[:, i]
+        if light in near_border:
+            rows, looks = once_a_year(rows, looks, year_of)
         about = {
             "made": made,
             "light": light,
             "first": FIRST.isoformat(),
             "step": 7,
             "weeks": len(slices),
-            "seen": "".join("1" if week else "0" for week in seen[:, i]),
+            "yearly": light in near_border,
+            "seen": "".join("1" if week else "0" for week in looks),
             "years": {"first": FIRST.year, "light": one["light"], "nights": one["nights"]},
             "since": start,
             "slowly": slowly,
         }
+        if light in grown:
+            about["grown"] = grown[light]
         text = json.dumps(about, separators=(",", ":"))
         river = (public if light < FIRST_FAR else folder) / "river"
         (river / f"{light}.json").write_text(text)
-        (river / f"{light}.webp").write_bytes(_packed(filled(slices[:, i]), ROOM - len(text)))
+        (river / f"{light}.webp").write_bytes(_packed(filled(rows), ROOM - len(text)))
 
     everything = {"made": made, "years": [int(table.stem) for table in tables], "first": FIRST.year, "lights": told}
     (folder / "history" / "years.json").write_text(json.dumps(everything, separators=(",", ":")))

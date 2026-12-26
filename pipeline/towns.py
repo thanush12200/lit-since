@@ -19,7 +19,7 @@ from PIL import Image
 from . import geonames, spots
 from .join import DOUBLE, LEAST, NEAR, Place, join, numbered
 from .near import Around, distance
-from .osm import on_closed_land, sensitive_name, write
+from .osm import closed, on_closed_land, sensitive_name, write
 from .paths import site, work
 from .spelling import LANGUAGES, alike, in_script, plain, same_sound
 from .wikidata import look_up
@@ -27,7 +27,6 @@ from .wikidata import towns as towns_of_wikidata
 
 # People and nW/cm2/sr. Of the towns with 100,000 people whose position is sure, 99 in 100 are brighter than 5
 FAINT = ((1_000_000, 15), (100_000, 4))
-DARK = 1.3  # under this, a town is too dark to follow through the years
 CREDIT = {
     "credit": "© OpenStreetMap contributors (ODbL 1.0), GeoNames (CC BY 4.0), Wikidata (CC0)",
     "licence": "ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/",
@@ -166,6 +165,10 @@ def main() -> None:
     if last.get("provisional"):  # its numbers were never published
         last = {}
     lights, free = spots.number(places, grey, last, shut=on_closed_land)
+    early = np.asarray(Image.open(work() / "eras" / "early.png"))
+    for light in lights:
+        light["before"] = round(eras["steady"]["factor"] * spots.box(early, light["x"], light["y"]), 2)
+        light["yearly"] = closed(light["lat"], light["lon"], sites=False) is not None
 
     nights = eras["late"]
     made = {"made": date.today().isoformat(), "late": {"first": nights[0], "last": nights[-1], "nights": len(nights)}}
@@ -189,7 +192,7 @@ def _report(places: list[dict], lights: list[dict], last: dict) -> None:
         ("over 20,000 people", [place for place in places if place["people"] > 20_000]),
     ):
         named = ", ".join(f"{sum(bool(place[language]) for place in chosen)} {language}" for language in LANGUAGES)
-        dark = sum(bright[place["light"]] < DARK for place in chosen)
+        dark = sum(bright[place["light"]] < spots.FOLLOWED for place in chosen)
         print(f"{title}: {len(chosen)} places, {named}, {dark} too dark to follow")
 
 

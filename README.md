@@ -19,7 +19,10 @@ python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev,osm]'
 .venv/bin/python -m pipeline.preview        # draws the finished map files into work/eras/preview
 .venv/bin/python -m pipeline.osm            # towns, and sites that shine at night, from OpenStreetMap
 .venv/bin/python -m pipeline.towns          # every town with its names and its light
+.venv/bin/python -m pipeline.lights         # bright lights far from any town
+.venv/bin/python -m pipeline.known          # 18 places whose year is known, to check the years of all others
 .venv/bin/python -m pipeline.history 2013   # one year, one night a week
+.venv/bin/python -m pipeline.years          # all years of every light, and since when it has been on
 .venv/bin/python -m pipeline.lastnight      # last night's photo for a lock screen, in web/public/data/wallpaper
 ```
 

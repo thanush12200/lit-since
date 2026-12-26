@@ -8,7 +8,7 @@ from PIL import Image
 from pipeline.history import weeks
 from pipeline.pictures import to_grey
 from pipeline.spots import FIRST_FAR
-from pipeline.years import BEFORE_2012, build, filled, join, since, yearly
+from pipeline.years import BEFORE_2012, build, filled, join, ranks, since, yearly
 
 NO = np.nan  # a year with fewer than nine clear weeks
 
@@ -151,6 +151,15 @@ def test_a_row_without_data_takes_the_last_one_that_has_some():
     assert filled(np.zeros((3, 48), np.uint8)).shape == (3, 48)
 
 
+def town(number, light=5.0, before=2.0, state="Karnataka", yearly=False):
+    return {"id": number, "light": light, "before": before, "state": state, "yearly": yearly}
+
+
+@pytest.fixture(autouse=True)
+def two_towns(tmp_path):
+    (tmp_path / "towns.json").write_text(json.dumps({"lights": [town(7), town(9)]}))
+
+
 def test_the_files_of_a_river(tmp_path):
     clouds = np.ones((53, 2), bool)
     clouds[20:30, 0] = False
@@ -196,6 +205,46 @@ def test_the_river_of_a_light_that_nobody_has_named_is_not_for_the_website(tmp_p
     build(tmp_path, tmp_path / "site", today=date(2026, 12, 26))
     assert {file.stem for file in (tmp_path / "site" / "river").iterdir()} == {"7"}
     assert {file.stem for file in (tmp_path / "river").iterdir()} == {str(FIRST_FAR)}
+
+
+def test_near_a_border_the_river_has_one_value_a_year(tmp_path):
+    (tmp_path / "towns.json").write_text(json.dumps({"lights": [town(7, yearly=True), town(9)]}))
+    clouds = np.ones((53, 2), bool)
+    clouds[8:] = False  # eight clear weeks are too few
+    table(tmp_path / "history", 2013, level=2.0)
+    table(tmp_path / "history", 2014, level=6.0, seen=clouds[:52])
+    table(tmp_path / "history", 2015, level=9.0, swing=(0.6, 0.6))
+    build(tmp_path, tmp_path / "site", today=date(2026, 12, 26))
+    row = {night: i for i, night in enumerate(weeks())}
+    swings = {}
+    for number in (7, 9):
+        told = json.loads((tmp_path / "site" / "river" / f"{number}.json").read_text())
+        assert told["yearly"] is (number == 7)
+        in_2014 = told["seen"][row[date(2014, 1, 7)] : row[date(2014, 12, 30)] + 1]
+        assert ("1" in in_2014) is (number == 9)
+        with Image.open(tmp_path / "site" / "river" / f"{number}.webp") as picture:
+            rows = np.asarray(picture.convert("L"))[row[date(2015, 3, 3)] : row[date(2015, 11, 3)]]
+        swings[number] = np.ptp(rows, axis=0).mean()  # the packing blurs the first and the last weeks
+    assert swings[7] < 3 < 40 < swings[9]
+
+
+def test_a_town_is_ranked_among_the_towns_of_its_state():
+    others = [town(number, light=5.0, before=5.0) for number in range(1, 21)]
+    grown, dim = town(50, light=6.0, before=0.1), town(51, light=1.2, before=0.1)
+    small = [town(60, state="Goa"), town(61, state="Goa")]
+    told = ranks([*others, grown, dim, *small])
+    assert told[50] == {"state": "Karnataka", "more_than": 20, "of": 20}
+    assert told[1] == {"state": "Karnataka", "more_than": 0, "of": 20}
+    assert not {51, 60, 61} & set(told)  # too dark to follow, and too few towns to compare with
+
+
+def test_the_rank_is_in_the_file_of_the_river(tmp_path):
+    table(tmp_path / "history", 2013)
+    towns = [town(7, light=9.0), town(9), *(town(number) for number in range(100, 130))]
+    (tmp_path / "towns.json").write_text(json.dumps({"lights": towns}))
+    build(tmp_path, tmp_path / "site", today=date(2026, 12, 26))
+    told = json.loads((tmp_path / "site" / "river" / "7.json").read_text())
+    assert told["grown"] == {"state": "Karnataka", "more_than": 31, "of": 31}
 
 
 def test_the_other_parts_get_all_years_in_one_file(tmp_path):
