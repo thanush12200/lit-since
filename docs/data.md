@@ -27,8 +27,57 @@ Rules for every file:
 | `osm/places.json`, `osm/sites.json`, `osm/closed.json` | `osm` | towns and villages with their names, sites that shine at night, areas that are never shown |
 | `towns.json` | `towns` | every place with its names, its light and the light it shares with others |
 | `history/2013.npz` | `history` | one year, one night a week: for each light the slice, the brightness, seen or not |
-| `history/2013.png` | `history` | middle value of the year for every cell |
+| `history/2013.png` | `history` | middle value of the year for every cell, 0 over water and where nothing was seen |
+| `history/years.json` | `years` | the light of every year for each light, and since when it has been on |
 | `lights.json` | `lights` | bright lights far from any town, with the year each one came on |
+
+### `history/2013.npz`
+
+One night a week, the Tuesdays from 24 January 2012 to 27 October 2026, 771 in all. A year is about
+10 MB and its picture 11 to 15 MB.
+
+| Name | Size | Content |
+|---|---|---|
+| `nights` | weeks | the evening of each night |
+| `lights` | lights × 3 | number, column and row of each light, from `towns.json` and `lights.json` |
+| `slices` | weeks × lights × 48 | grey steps from west to east through the light, the mean of three rows, 0 for no data |
+| `light` | weeks × lights | the mean light of the 9 × 9 cells around it |
+| `seen` | weeks × lights | the sky was clear over at least half of these cells |
+| `looks` | 480 × 448 | how many clear weeks are behind the picture of the year, in blocks of 16 × 16 cells |
+
+The box of a town in the picture of the year is 3 to 6% darker than the middle of its weekly boxes,
+so take all years from the same one of the two.
+
+The pictures of all years are about 20 GB. The workflow `History` therefore makes the years on
+GitHub's machines, three at a time. The release `history` is its store: the list of lights goes in
+by hand, because it is not in git, and the finished years come out.
+
+```bash
+gh release create history --prerelease --title "History" --notes "Made from NASA's night pictures." work/towns.json
+gh workflow run history.yml -f years="[2013]"    # one year, to try it
+gh workflow run history.yml                      # all years, about an hour and a half
+gh release download history --pattern river.tar.gz --output - | tar -xz -C web/public/data
+```
+
+A year that is in the release is not done again. When a light was added or moved, upload the new list
+(`gh release upload history work/towns.json work/lights.json --clobber`) and start the workflow
+again. It then makes every year again, because a new river needs all pictures.
+
+### `history/years.json`
+
+```json
+{
+  "made": "2026-12-26", "first": 2012, "years": [2012, 2013, 2014],
+  "lights": [{"id": 236, "light": [14.76, 15.57, 16.89], "nights": [23, 26, 20], "since": "before 2012", "slowly": false}]
+}
+```
+
+`years` are the years that were joined. `light` and `nights` have 15 values, from 2012 to 2026
+(three of them are shown): the middle of the clear weeks of a year, null when there are fewer than
+nine, and how many there were. `since` is explained in [the
+measurements](measurements.md#since-when-a-light-is-on): a year, `"before 2012"`, or null when the
+pictures do not say. `slowly` is true when the place grew out of the dark step by step: `since` is
+then the year it could be told from open land, and no year in which it "came on".
 
 ## In `web/public/data/`
 
@@ -37,7 +86,7 @@ Rules for every file:
 | `map/map.json`, `map/*.webp`, `map/tiles/*.webp` | `eras` | the amber and white map in three sharpnesses |
 | `places.json` | `towns` | names, places and lights for the search |
 | `spellings.json` | `towns` | their names in Kannada and Hindi, and older spellings. Load it when somebody starts to type |
-| `river/<light>.webp`, `river/<light>.json` | `history` | one line of 48 cells a week since 2012, and which weeks were seen |
+| `river/<light>.webp`, `river/<light>.json` | `years` | one line of 48 cells a week since 2012, and which weeks were seen |
 | `new-lights.json`, `daylight/<light>-*.webp` | `lights`, `daylight` | the daily place |
 | `changes.json` | `changes` | what became darker or brighter, and why |
 | `wallpaper/*.jpg` | `lastnight` | last night's photo for the lock screen |
@@ -182,12 +231,31 @@ no source has a name), `other` with a list of older and other spellings, and `fr
 Compare only letters when somebody searches, without spaces, dots and capitals. Spellings that differ
 in nothing else are in the file once: "Srivijayapuram" stands for "Sri Vijaya Puram" too.
 
-### `river/<light>.webp`
+### `river/<light>.webp` and `river/<light>.json`
 
-Grey, 48 cells wide (west to east through the light), one row a week, the first row in January
-2012. The JSON file beside it holds the first night, the step in days, the weeks that were not seen,
-the light of each year, the number of clear nights behind it, and `since`: the year the light came
-on, `"before 2012"`, or nothing when there are fewer than nine clear nights a year to tell.
+The picture is grey, 48 cells wide (west to east through the light, about 23 km) and 771 rows high:
+one night a week, the first row on 24 January 2012. The grey steps are those of the map.
+
+```json
+{
+  "made": "2026-12-26", "light": 236, "first": "2012-01-24", "step": 7, "weeks": 771,
+  "seen": "1101…",
+  "years": {"first": 2012, "light": [14.76, 15.57, 16.89], "nights": [23, 26, 20]},
+  "since": "before 2012", "slowly": false
+}
+```
+
+`seen` has one letter for every row. 0 means that clouds hid the place or that the picture is
+missing. The row then holds an older, typical value, never darkness, but nobody saw it: the website
+shows mist there. `years`, `since` and `slowly` are those of `history/years.json`.
+
+Drawn row by row the river flickers, because half of the weeks are gaps. This makes it readable:
+take the middle of every clear week with the two clear weeks before and the two after it, blend
+neighbouring weeks over about three weeks, and lay mist only over gaps of more than two weeks, in a
+blue that no light has. A cell is amber up to 1.35 times its own light of 2012–14 and white from 2.6
+times on, judged by the light of about half a year. Scale every river to its own brightest part, or
+a small town stays grey. With one point of height for a week, the 15 years fit on the screen of a
+phone.
 
 ### `osm/places.json`, `osm/sites.json` and `osm/closed.json` (in `work/`)
 

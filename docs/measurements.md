@@ -28,15 +28,20 @@ moonlight and publishes one corrected picture per satellite and night.
 
 ## What gets in the way
 
-- **Clouds.** Where the camera sees no ground, NASA repeats the last clear value without saying so.
-  A value that is equal to an earlier night was not seen. In January that is about one night in
-  six, from September to December one in four, in July and August about three in four.
+- **Clouds.** Where the camera sees no ground, NASA fills the gap without saying so. It does not
+  repeat the last clear look: of 1,160 clear nights that were followed by a cloudy one, the cloudy
+  night showed the same picture 5 times. It shows a typical value of the place, which stays exactly
+  the same for many nights (in 85% of the cases it is that of the night before) and then moves a
+  little. So a value that is equal to an earlier night was not seen, but a new value is no proof
+  that it was. The filled value is about the normal light of a town, never darkness.
 - **The moon.** The correction is not perfect. In the four or five nights around a full moon, faint
-  lights are lost and towns look dimmer than they are.
+  lights are lost and towns look dimmer than they are: 87% of their normal light within a day of the
+  full moon, as the middle of all lights, and about half or less for lights below 1.
 - **The angle.** The satellite looks at a town from a different side every night. The light of a
   whole region swings between about 60% and 145% of its normal value, in a rhythm of five nights.
 - **Missing pictures.** Suomi NPP has nothing north of 20° N on most nights from 20 April to 5 June
-  2019, and nothing around Bengaluru on 26 and 27 July 2023.
+  2019, nothing in Bihar on most Tuesdays until 20 August, and nothing around Bengaluru on 26 and
+  27 July 2023.
 - **Growth.** Towns that did not grow also became about 16% brighter between 2020 and 2026 in this
   series. Two satellites on the same date differ by up to 20%. Growth is therefore never printed as
   a plain percentage.
@@ -168,6 +173,71 @@ counted, at most 1,500 of a kind. Of 1,500 random points in the same land 2% hav
 
 So the nearest site on the map is not always the one that shines. A dam or a wind park is never a good
 answer when anything else stands near.
+
+## One night a week
+
+The history of a town uses one picture a week, the Tuesdays from 24 January 2012 to 27 October 2026.
+On 15 of these 771 nights NASA's picture of India is empty, on 4 nights in spring 2014 nearly empty,
+and one more has no temperature (see below). Bihar misses 17 others, most of them in the summer of
+2019. The numbers here are from the two full years 2013 and 2025 and the 5,126 lights of
+`towns.json`.
+
+**Was it seen?** NASA also publishes the temperature of the ground at night. It comes from the same
+pass of the same satellite and exists only where the sky was clear. A town counts as seen when there
+is a temperature over at least half of its 9 × 9 cells. This was checked with nightly pictures of
+190 lights: Karnataka in autumn 2016, Bihar in the winter fog of 2013, Tamil Nadu in the wet autumn
+of 2015. A filled value gives itself away because the same value comes back on another night. That
+happened in 0.6 to 1.3% of the boxes called "seen". The price is that 20 to 35% of the values that
+never came back are not counted, most of them from partly cloudy nights. Comparing a picture with
+the three weeks before it is not enough: 22 to 30% of the boxes that this calls "seen" were filled.
+There is no temperature over water, so the picture of a year is empty there.
+
+On one night, about three of four towns are seen from December to March, four of ten in October and
+one of ten in July and August. In a year a town is seen in 28 (2013) and 25 weeks (2025), as the
+middle of all towns. Fewer than nine weeks remained for 18 and 16 of the 5,126 lights, in the hills
+of Tamil Nadu, Kerala and Arunachal Pradesh.
+
+**The weeks around the full moon stay in.** Without them, two thirds of the lights in Tamil Nadu had
+fewer than nine weeks in 2013. With them, the light of a year is 1% lower for lights above 4, up to
+8% lower between 1 and 4, and 15 to 21% lower below 1, by the same share in both years. In return
+it is steadier: two halves of the same year differ by 7.0% instead of 10.4% (2013) and by
+4.4% instead of 7.2% (2025).
+
+**The angle.** The light of a whole region (2 × 2 degrees) swings between 69% and 147% of its normal
+value in 2013 and between 75% and 128% in 2025, in nine of ten moonless weeks. Most of this is the
+angle: the level of a week agrees with that of three weeks before (correlation 0.62 to 0.67), but
+not with that of one or two weeks before (at most 0.17), and 21 nights are four turns of the
+five-night rhythm. One town in one week lies between 61% and 157% (2013), or 73% and 137% (2025).
+The middle of the clear weeks from five before to five after lies between 71% and 131%, or 80% and
+119%.
+
+**The river shows the weeks as they are.** Dividing by the towns around would take away a good part
+of the swing, but also every storm that darkens a whole district. Drawn as it is, every second row
+is a gap and the picture flickers. It becomes readable when each row is drawn as the middle of the
+clear weeks around it, and mist is left for gaps of more than two weeks.
+
+## Since when a light is on
+
+The light of a year is the middle value of its clear weeks; a year with fewer than nine of them is
+left out. A year is a **start** when it has at least three times the light of the three years before
+it (their middle value, and never counted as less than 0.5, because open land has 0.2 to 0.7), and
+when the light stays: every later year has at least twice the light from before. One dark year is
+forgiven when the light had been on for two years; two in a row are the end, and a later start
+counts. The first start is the answer. A place without a start is "before 2012" when it was never as
+dark as open land (below 0.75) in its first three years, however much it grew since. A place that
+grew out of the dark step by step has no start: it gets the first year of at least 1.5 from which
+the light stays above 1.0, with the note that it came slowly. In every other case the answer is
+nothing: 2012 was not seen, or the place is as dark as open land today.
+
+The rule compares a place with itself. A new factory beside a bright town is "before 2012" when the
+glow of the town was already there and the factory did not triple it. Faint places that had about
+0.8 in 2012 can fall on either side, so the light of all years belongs beside the answer.
+
+With all 15 years, 80 of 111 lights around Ballari and Anantapur and in north Bihar are "before
+2012", 9 have a start, 21 came slowly and one is as dark as open land. The car factory near
+Penukonda had 0.6 until 2017, 3.3 in 2018 while it was built, 8.8 in 2019 when it opened, and 13
+today: the answer is 2018. Mahua in Bihar had 0.5 in 2012, 0.9 in 2014, 2.0 in 2015 and has 4.5
+today: 2015.
 
 ## Not every power cut can be seen
 

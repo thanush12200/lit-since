@@ -1,0 +1,153 @@
+"""All years of every light: `python -m pipeline.years`.
+
+Joins the years that pipeline.history has finished. For every light it says how bright it was in each
+year and since when it has been on, and draws its river: one row a week, 48 cells from west to east.
+"""
+
+import io
+import json
+from collections.abc import Sequence
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from pipeline.history import FIRST, LAST, SLICE, weeks
+from pipeline.paths import site, work
+
+LOOKS = 9  # clear weeks that a year needs
+QUALITY = 60  # of the river, lower for the few restless places that would not fit
+ROOM = 8000  # bytes for both files of a light
+
+BEFORE_2012 = "before 2012"
+
+OPEN_LAND = 0.5  # nW/cm2/sr: fields and forests have 0.2 to 0.7
+DARK = 0.75  # a place below this cannot be told from open land
+START = 3  # times the light of the years before
+STAYS = 2
+
+
+def since(light: Sequence[float], first: int = 2012) -> tuple[int | str | None, bool]:
+    """The first year from which a light stays on, and whether it came slowly.
+
+    `light` has one value a year, nan where too few nights were clear. A year is a start when it has
+    three times the light of the three years before and the light stays. Without a start, a place that
+    was never as dark as open land is "before 2012". One that grew step by step out of the dark gets
+    the first year from which it stays clearly brighter than open land. None: nobody can tell, or the
+    place is dark today.
+    """
+    known = [(first + i, float(value)) for i, value in enumerate(light) if not np.isnan(value)]
+    years, values = [year for year, _ in known], [value for _, value in known]
+    if not known:
+        return None, False
+    for i in range(1, len(known)):
+        before = max(OPEN_LAND, float(np.median(values[max(0, i - 3) : i])))
+        if values[i] >= START * before and _stays(values[i + 1 :], STAYS * before):
+            return years[i], False
+    if min(values[:3]) < DARK:
+        for i in range(1, len(known)):
+            if values[i] >= START * OPEN_LAND and _stays(values[i + 1 :], STAYS * OPEN_LAND):
+                return years[i], True
+    elif years[0] == 2012 and np.median(values[-3:]) >= DARK:
+        return BEFORE_2012, False
+    return None, False
+
+
+def _stays(later: Sequence[float], least: float) -> bool:
+    """One dark year is forgiven when the light had been on for two years. Two in a row are the end."""
+    on = [True] + [value >= least for value in later]
+    return all(on[i] or (i > 1 and on[i - 1]) for i in range(1, len(on)))
+
+
+def join(tables: list[Path]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """The lights, and for every week since 2012 their slices, their brightness and whether they were seen."""
+    row = {night: i for i, night in enumerate(weeks())}
+    lights = None
+    for table in tables:
+        with np.load(table) as year:
+            if lights is None:
+                lights = year["lights"]
+                slices = np.zeros((len(row), len(lights), SLICE), np.uint8)
+                bright = np.full((len(row), len(lights)), np.nan, np.float32)
+                seen = np.zeros((len(row), len(lights)), bool)
+            if not np.array_equal(year["lights"], lights):
+                raise ValueError(f"{table.name} was made for other lights: run pipeline.history again for this year")
+            at = [row[night] for night in year["nights"].astype(object)]
+            slices[at], bright[at], seen[at] = year["slices"], year["light"], year["seen"]
+    return lights, slices, bright, seen
+
+
+def yearly(nights: list[date], bright: np.ndarray, seen: np.ndarray, years: Sequence[int]) -> tuple[np.ndarray, np.ndarray]:
+    """The middle of the clear weeks of each year (first axis), and how many there were."""
+    in_year = np.array([night.year for night in nights])
+    values, number = np.full((len(years), bright.shape[1]), np.nan), np.zeros((len(years), bright.shape[1]), int)
+    for i, year in enumerate(years):
+        good = seen & (in_year == year)[:, None] & ~np.isnan(bright)
+        number[i] = good.sum(axis=0)
+        enough = number[i] >= LOOKS
+        values[i, enough] = np.nanmedian(np.where(good, bright, np.nan)[:, enough], axis=0)
+    return values, number
+
+
+def filled(rows: np.ndarray) -> np.ndarray:
+    """Cells without data take the last value above them, so that a gap never looks like darkness."""
+    last = np.maximum.accumulate(np.where(rows, np.arange(len(rows))[:, None], 0), axis=0)
+    rows = np.take_along_axis(rows, last, axis=0)
+    first = np.argmax(rows != 0, axis=0)  # and the first rows take the first value below
+    return np.where(rows, rows, rows[first, np.arange(rows.shape[1])])
+
+
+def _packed(rows: np.ndarray, room: int) -> bytes:
+    for quality in range(QUALITY, 0, -5):
+        file = io.BytesIO()
+        Image.fromarray(rows).save(file, "WEBP", quality=quality, method=6)
+        if file.tell() <= room:
+            break
+    return file.getvalue()
+
+
+def build(folder: Path, public: Path, *, today: date | None = None) -> int:
+    """Write river/<light>.webp and .json for the website and history/years.json for the other parts."""
+    tables = sorted((folder / "history").glob("20??.npz"))
+    if not tables:
+        raise FileNotFoundError(f"no finished year in {folder / 'history'}: run pipeline.history first")
+    lights, slices, bright, seen = join(tables)
+    years = list(range(FIRST.year, LAST.year + 1))
+    values, number = yearly(weeks(), bright, seen, years)
+    made = (today or date.today()).isoformat()
+    river = public / "river"
+    river.mkdir(parents=True, exist_ok=True)
+
+    told = []
+    for i, light in enumerate(lights[:, 0].tolist()):
+        start, slowly = since(values[:, i], first=FIRST.year)
+        one = {
+            "light": [None if np.isnan(value) else round(float(value), 2) for value in values[:, i]],
+            "nights": number[:, i].tolist(),
+            "since": start,
+            "slowly": slowly,
+        }
+        told.append({"id": light, **one})
+        about = {
+            "made": made,
+            "light": light,
+            "first": FIRST.isoformat(),
+            "step": 7,
+            "weeks": len(slices),
+            "seen": "".join("1" if week else "0" for week in seen[:, i]),
+            "years": {"first": FIRST.year, "light": one["light"], "nights": one["nights"]},
+            "since": start,
+            "slowly": slowly,
+        }
+        text = json.dumps(about, separators=(",", ":"))
+        (river / f"{light}.json").write_text(text)
+        (river / f"{light}.webp").write_bytes(_packed(filled(slices[:, i]), ROOM - len(text)))
+
+    everything = {"made": made, "years": [int(table.stem) for table in tables], "first": FIRST.year, "lights": told}
+    (folder / "history" / "years.json").write_text(json.dumps(everything, separators=(",", ":")))
+    return len(lights)
+
+
+if __name__ == "__main__":
+    print(build(work(), site()), "rivers")
