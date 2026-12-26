@@ -85,6 +85,10 @@ measurements](measurements.md#since-when-a-light-is-on): a year, `"before 2012"`
 pictures do not say. `slowly` is true when the place grew out of the dark step by step: `since` is
 then the year it could be told from open land, and no year in which it "came on".
 
+**A year in `since` is the middle of three.** The years failed their test, see [the
+measurements](measurements.md#the-years-failed-their-test). Whoever shows them says "between 2014 and 2016"
+for 2015, and never "since 2015". This holds for the rivers and the new lights too.
+
 ## In `web/public/data/`
 
 | File | Made by | Content |
@@ -326,6 +330,9 @@ New lights far from any town, for which somebody has found out what shines there
 ```
 
 - Every light in it has a river as well, `river/<light>.webp` and `.json`.
+- `since` and `slowly` are those of `history/years.json`. So `since` can also be `"before 2012"`, when the
+  place had a little light already, or null. Only a place with a year was "dark in 2012". The others "had
+  little light in 2012": all lights in the file are at least four times as bright as in 2012–14.
 - `land` is what was there before: `fields`, `hill`, `forest`, `desert`, `coast`, `river` or `town`.
 - `answer` is the position of the right one in `choices`. The wrong ones are the right ones of other lights.
 - `day` has two daytime pictures from the satellites Sentinel-2, square, `across` km wide, with north at the

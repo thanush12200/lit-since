@@ -263,6 +263,36 @@ Penukonda had 0.6 until 2017, 3.3 in 2018 while it was built, 8.8 in 2019 when i
 today: the answer is 2018. Mahua in Bihar had 0.5 in 2012, 0.9 in 2014, 2.0 in 2015 and has 4.5
 today: 2015.
 
+### The years failed their test
+
+Before the history was made, eleven openings with a known date were chosen by fixed rules (see
+`tests/known`). Nine of them had to get the right year, one year off at most. **Only six did.**
+
+| Place | Being built from | Opened | Answer | |
+|---|---|---|---|---|
+| Scooter factory, Vithalapur | 2014 | 2016 | 2015 | right |
+| Government offices, Velagapudi | 2016 | 2016 | 2016 | right |
+| University, Neerukonda | 2016 | 2017 | 2017, slowly | right |
+| Coal mine, Dulanga | 2018 | 2018 | 2019 | right |
+| Locomotive factory, Marhaura | 2016 | 2018 | 2017 | right |
+| Cement works, Sotipura | 2021 | 2022 | 2022 | right |
+| Port, Tuna Tekra | 2013 | 2015 | 2013 | wrong, lit while it was built |
+| Cement works, Gothra | 2021 | 2024 | 2022 | wrong, lit while it was built |
+| Tyre factory, Kannanthangal | 2018 | 2020 | before 2012 | wrong, there was some light already |
+| Cement works, Madhavgarh | 2022 | 2023 | before 2012 | wrong, there was some light already |
+| Cement works, Godapiasal | 2011 | 2014 | before 2012 | wrong, 1.6 in 2012 and 5.7 in 2013 |
+
+The three wild places had no year, and the three old towns were "before 2012", as they should be.
+
+What was to happen in this case had been written down as well: **the website never names one year. It
+names three, the year before the answer, the answer and the year after it.** All eight openings that got a
+year were lit between the start of building and one year after the opening. So the light tells when
+people began to work at a place, and that can be years before it opens. A date of opening may only
+come from a source.
+
+Of the 9,374 lights of towns, 6,228 were on before 2012, 117 have a year, 1,133 came slowly, and for 1,896
+the pictures do not say.
+
 ## The pictures of last night
 
 The corrected pictures come days later. The photo of last night is made from the quick ones. On the
