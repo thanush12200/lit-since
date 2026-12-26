@@ -2,7 +2,9 @@ name: Tests
 on:
   pull_request:
   push:
-    branches: [main, "try-*"] # a push to try-something tests unfinished work here instead of on a laptop
+    # A push to try-something tests unfinished work here instead of on a laptop. GitHub sends a mail for every
+    # run that fails, so such a run never does: look at its two jobs.
+    branches: [main, "try-*"]
 permissions:
   contents: read
 concurrency:
@@ -11,6 +13,7 @@ concurrency:
 jobs:
   pipeline:
     runs-on: ubuntu-latest
+    continue-on-error: ${{ startsWith(github.ref_name, 'try-') }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
@@ -24,6 +27,7 @@ jobs:
       - run: python -m pytest
   website:
     runs-on: ubuntu-latest
+    continue-on-error: ${{ startsWith(github.ref_name, 'try-') }}
     timeout-minutes: 15
     defaults:
       run:

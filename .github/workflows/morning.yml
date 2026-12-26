@@ -23,6 +23,8 @@ concurrency:
 jobs:
   photograph:
     runs-on: ubuntu-latest
+    # GitHub sends a mail for every run that fails. One a day is enough, so only the last start tells
+    continue-on-error: ${{ github.event.schedule != '43 3 * * *' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
