@@ -13,7 +13,7 @@ import tempfile
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -32,6 +32,8 @@ SATELLITES: dict[str, tuple[date, date | None]] = {
 
 CELL = 9 / 2048  # degrees, about 480 metres: the size of a cell in NASA's own pictures
 
+SETTLED = timedelta(7)  # a gap in a younger picture may still be filled: NASA needs about two days
+
 _TABLE = json.loads(Path(__file__).with_name("grey_to_light.json").read_text())["steps"]
 _GREYS = np.array([grey for grey, _ in _TABLE], np.uint8)
 _STARTS = np.array([start for _, start in _TABLE], np.float32)
@@ -44,6 +46,10 @@ Image.MAX_IMAGE_PIXELS = None  # all of India is 55 million cells
 
 class NoPicture(Exception):
     """NASA has no usable picture for this night."""
+
+
+class NoAnswer(NoPicture):
+    """The server did not send the picture. Unlike an empty one it may exist, and a later try may get it."""
 
 
 @dataclass(frozen=True)
@@ -149,7 +155,8 @@ def ask(
     """Any layer of NASA's map server as red, green, blue and alpha. Alpha is 0 where there is no data.
 
     `box` is west, south, east, north, and `size` is width, height. With `kept`, the file is saved
-    there and used the next time. A picture without any data is an answer too: look at alpha.
+    there and used the next time, unless it has gaps and the night is so young that NASA may still
+    fill them. A picture without any data is an answer too: look at alpha.
     """
     if kept and kept.exists():
         return _read(kept.read_bytes())
@@ -183,13 +190,13 @@ def ask(
         if picture.shape[:2] != (size[1], size[0]):
             problem = f"asked for {size[0]}x{size[1]}, got {picture.shape[1]}x{picture.shape[0]}"
             continue
-        if kept:
+        if kept and (picture[..., 3].all() or date.today() - night > SETTLED):
             kept.parent.mkdir(parents=True, exist_ok=True)
             part = kept.with_suffix(f".{os.getpid()}.part")
             part.write_bytes(reply.content)
             part.replace(kept)
         return picture
-    raise NoPicture(f"{layer} on {night}: {problem}")
+    raise NoAnswer(f"{layer} on {night}: {problem}")
 
 
 @contextmanager
@@ -211,16 +218,25 @@ def _turn():
         time.sleep(0.05)
 
 
-def _read(content: bytes) -> np.ndarray:
+def _read(content: bytes, rows: int = 256) -> np.ndarray:
+    """In strips. All of India is 220 MB, and the short way holds it three times."""
     with Image.open(io.BytesIO(content)) as picture:
-        return np.asarray(picture.convert("RGBA"))
+        colours = picture if picture.mode == "RGBA" else picture.convert("RGBA")
+        result = np.empty((colours.height, colours.width, 4), np.uint8)
+        for top in range(0, colours.height, rows):
+            bottom = min(top + rows, colours.height)
+            result[top:bottom] = np.asarray(colours.crop((0, top, colours.width, bottom)))
+        return result
 
 
 def fresh(grey: np.ndarray, earlier: list[np.ndarray]) -> np.ndarray:
-    """Which cells were really seen, and are not an old value that NASA repeats under clouds.
+    """Which cells do not only repeat one of the earlier pictures.
 
     A real look changes the noise in almost every cell. A cell is fresh when it or a direct
     neighbour differs from each of the earlier pictures.
+
+    Fresh does not prove that the ground was seen. Under clouds NASA shows an older value, and not
+    always the last one, so some old values pass here too. See "Clouds" in docs/measurements.md.
     """
     seen = grey != 0
     for old in earlier:

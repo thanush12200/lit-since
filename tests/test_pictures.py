@@ -1,15 +1,21 @@
+import fcntl
 import io
+import tempfile
 import threading
 import time
+import tracemalloc
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from contextlib import suppress
+from datetime import date, timedelta
+from pathlib import Path
 
 import numpy as np
 import pytest
 import requests
 from PIL import Image
 
-from pipeline.pictures import CAP, CELL, INDIA, NoPicture, Window, ask, fetch, fresh, light, to_grey
+from pipeline import pictures
+from pipeline.pictures import CAP, CELL, INDIA, NoAnswer, NoPicture, Window, ask, fetch, fresh, light, to_grey
 
 
 def png(grey):
@@ -99,6 +105,15 @@ def test_an_empty_picture_is_refused_although_the_server_says_ok():
         fetch("SNPP", date(2019, 5, 10), SMALL, session=Server((200, empty)))
 
 
+def test_a_failed_download_is_not_the_same_as_a_night_without_a_picture():
+    """A night that looks empty because the server was down for a minute would be left out for ever."""
+    with pytest.raises(NoAnswer):
+        fetch("SNPP", date(2019, 5, 10), SMALL, session=Server((503, b"busy")), tries=1)
+    with pytest.raises(NoPicture) as empty:
+        fetch("SNPP", date(2019, 5, 10), SMALL, session=Server((200, png(np.zeros((3, 4))))))
+    assert not isinstance(empty.value, NoAnswer)
+
+
 def test_a_half_empty_picture_is_kept_because_zero_already_means_no_data():
     half = TOWN.copy()
     half[0] = 0
@@ -129,6 +144,53 @@ def test_a_picture_is_downloaded_only_once_when_there_is_a_folder(tmp_path):
     first = fetch("SNPP", date(2026, 2, 17), SMALL, session=server, folder=tmp_path)
     second = fetch("SNPP", date(2026, 2, 17), SMALL, session=server, folder=tmp_path)
     assert np.array_equal(first, second) and len(server.asked) == 1
+
+
+def see_through(grey):
+    """Like NASA's pictures: nothing at all where there is no data."""
+    grey = np.asarray(grey, np.uint8)
+    file = io.BytesIO()
+    Image.fromarray(np.dstack([grey, grey, grey, np.where(grey > 0, 255, 0).astype(np.uint8)])).save(file, "PNG")
+    return file.getvalue()
+
+
+@pytest.mark.parametrize("early", [np.zeros((3, 4)), np.vstack([TOWN[:2], np.zeros((1, 4))])], ids=["empty", "half"])
+def test_a_picture_that_nasa_has_not_finished_yet_is_asked_for_again(tmp_path, early):
+    last_night = date.today() - timedelta(1)
+    server = Server((200, see_through(early)), (200, see_through(TOWN)), (200, see_through(TOWN)))
+    with suppress(NoPicture):
+        fetch("NOAA20", last_night, SMALL, session=server, folder=tmp_path)
+    assert np.array_equal(fetch("NOAA20", last_night, SMALL, session=server, folder=tmp_path), TOWN)
+    fetch("NOAA20", last_night, SMALL, session=server, folder=tmp_path)
+    assert len(server.asked) == 2
+
+
+def test_an_old_night_without_data_is_not_asked_for_again(tmp_path):
+    server = Server((200, see_through(np.zeros((3, 4)))))
+    for _ in range(2):
+        with pytest.raises(NoPicture, match="empty"):
+            fetch("SNPP", date(2019, 5, 10), SMALL, session=server, folder=tmp_path)
+    assert len(server.asked) == 1
+
+
+def test_a_large_picture_is_read_without_a_second_copy_of_it():
+    """All of India is 220 MB. Three copies at once were too much for a small machine."""
+    grey = np.arange(1100 * 700, dtype=np.uint32).reshape(1100, 700) % 251
+    content = png(grey)
+    tracemalloc.start()
+    picture = pictures._read(content)
+    most = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert np.array_equal(picture[..., 0], grey) and (picture[..., 3] == 255).all()
+    assert most < 1.5 * picture.nbytes
+
+
+@pytest.mark.parametrize("mode", ["L", "RGB", "P"])
+def test_other_kinds_of_png_are_read_as_colours_too(mode):
+    file = io.BytesIO()
+    Image.fromarray(np.tile(TOWN, (200, 1))).convert(mode).save(file, "PNG")
+    picture = pictures._read(file.getvalue())
+    assert picture.shape == (600, 4, 4) and np.array_equal(picture[..., 0], np.tile(TOWN, (200, 1)))
 
 
 def test_an_unknown_satellite_or_a_night_outside_its_life_is_refused_without_asking():
@@ -205,6 +267,12 @@ def test_only_a_few_pictures_are_asked_for_at_the_same_time(monkeypatch, setting
     with ThreadPoolExecutor(12) as threads:
         list(threads.map(lambda _: fetch("SNPP", date(2026, 2, 17), SMALL, session=server), range(12)))
     assert server.most == most
+
+
+def test_the_tests_do_not_wait_for_real_downloads(tmp_path):
+    assert Path(tempfile.gettempdir()) == tmp_path
+    with open(tmp_path / "lit-since-download-0", "w") as door:
+        fcntl.flock(door, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
 @pytest.mark.network
