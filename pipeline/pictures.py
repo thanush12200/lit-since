@@ -159,7 +159,10 @@ def ask(
     fill them. A picture without any data is an answer too: look at alpha.
     """
     if kept and kept.exists():
-        return _read(kept.read_bytes())
+        try:
+            return _read(kept.read_bytes())
+        except (OSError, SyntaxError):  # damaged, so it is fetched again
+            kept.unlink()
     question = {
         "SERVICE": "WMS",
         "REQUEST": "GetMap",
@@ -235,8 +238,8 @@ def fresh(grey: np.ndarray, earlier: list[np.ndarray]) -> np.ndarray:
     A real look changes the noise in almost every cell. A cell is fresh when it or a direct
     neighbour differs from each of the earlier pictures.
 
-    Fresh does not prove that the ground was seen. Under clouds NASA shows an older value, and not
-    always the last one, so some old values pass here too. See "Clouds" in docs/measurements.md.
+    Fresh does not prove that the ground was seen. Under clouds NASA shows a typical value of the place,
+    which moves a little from time to time. See "Clouds" in docs/measurements.md.
     """
     seen = grey != 0
     for old in earlier:

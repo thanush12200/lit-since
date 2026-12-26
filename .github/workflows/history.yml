@@ -81,6 +81,7 @@ jobs:
         run: gh release upload history work/history/20??.* --clobber
       - name: Join all years
         run: |
+          gh release download history --dir work --pattern towns.json --pattern lights.json --pattern known.json
           gh release download history --dir work/history --pattern "20??.npz" --skip-existing
           for year in $(seq 2012 2026); do
             [ -f "work/history/$year.npz" ] || { echo "::notice::$year is missing, so no rivers yet"; exit 0; }

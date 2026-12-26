@@ -114,6 +114,16 @@ def test_a_failed_download_is_not_the_same_as_a_night_without_a_picture():
     assert not isinstance(empty.value, NoAnswer)
 
 
+def test_a_damaged_download_is_fetched_again(tmp_path):
+    night, folder = date(2026, 2, 17), tmp_path / "nasa"
+    fetch("SNPP", night, SMALL, session=Server((200, png(TOWN))), folder=folder)
+    [kept] = folder.iterdir()
+    for damaged in (b"", kept.read_bytes()[:60]):
+        kept.write_bytes(damaged)
+        assert np.array_equal(fetch("SNPP", night, SMALL, session=Server((200, png(TOWN))), folder=folder), TOWN)
+        assert kept.read_bytes() == png(TOWN)
+
+
 def test_a_half_empty_picture_is_kept_because_zero_already_means_no_data():
     half = TOWN.copy()
     half[0] = 0

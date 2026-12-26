@@ -63,10 +63,29 @@ def same_sound(name: str, spellings: list[str]) -> bool:
 
     Only consonants are compared, and only roughly. It finds the name of another place, not a typing error.
     """
+    return _likeness(name, spellings) >= 0.5
+
+
+def has_remark(name: str, english: str, spellings: list[str]) -> bool:
+    """Whether a Hindi or Kannada name says more than the town: its temple, its station, its district.
+
+    Such a name has more words than the English one, and is closer to one of the spellings without its
+    first or its last words.
+    """
+    words = re.split("[ .-]+", name)
+    if len(words) <= len(re.split("[ .-]+", english)):
+        return False
+    parts = [words[:i] for i in range(1, len(words))] + [words[i:] for i in range(1, len(words))]
+    whole = _likeness(name, spellings)
+    return any(_likeness(" ".join(part), spellings) > whole for part in parts)
+
+
+def _likeness(name: str, spellings: list[str]) -> float:
+    """From 0 to 1, by the consonants."""
     name = re.sub("[\u0921\u0922]\u093c", "\u0930", name)  # a dot below makes the letter D an R
     spoken = _short("".join(_CONSONANTS.get(ord(c) & 0x7F, "") for c in name if c >= "\u0900"))
     written = [_short(re.sub("[aeiou]", "", sound(spelling))) for spelling in spellings]
-    return any(SequenceMatcher(None, spoken, other, autojunk=False).ratio() >= 0.5 for other in written)
+    return max((SequenceMatcher(None, spoken, one, autojunk=False).ratio() for one in written), default=0)
 
 
 def _short(letters: str) -> str:

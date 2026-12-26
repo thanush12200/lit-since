@@ -8,7 +8,7 @@ from PIL import Image
 from pipeline.history import weeks
 from pipeline.pictures import to_grey
 from pipeline.spots import FIRST_FAR
-from pipeline.years import BEFORE_2012, build, filled, join, ranks, since, yearly
+from pipeline.years import BEFORE_2012, build, filled, join, main, ranks, since, yearly
 
 NO = np.nan  # a year with fewer than nine clear weeks
 
@@ -85,9 +85,30 @@ def test_light_that_grew_step_by_step_out_of_the_dark_says_so():
     assert (year, slowly) == (2018, True)
 
 
-def test_years_with_too_few_clear_nights_are_skipped():
+def test_a_place_that_was_lit_in_2012_gets_no_later_year():
+    assert year_and_pace(*[10.0] * 6, 2.0, 2.0, 2.0, *[10.0] * 6) == (BEFORE_2012, False)
+    assert year_and_pace(3.0, 3.0, 3.0, 1.0, 1.0, 3.0, 3.1, 3.0) == (BEFORE_2012, False)
+    assert year_and_pace(10.0, 10.0, 10.0, 10.0, 30.0, 30.0, 31.0) == (BEFORE_2012, False)
+    assert year_and_pace(8.0, 8.0, 8.0, 0.5, 0.4, 0.5, 8.0, 8.1) == (None, False)  # it was out for three years
+
+
+def test_a_light_that_was_there_for_some_years_did_not_come_on_later():
+    assert year_and_pace(1.2, 3.0, 3.1, 3.0, 1.0, 1.0, 3.2, 3.1) == (BEFORE_2012, False)
+    assert year_and_pace(0.5, 0.6, 0.7, 0.9, 1.1, 1.3, 1.6, 2.0, 2.4, 8.0, 8.1, 8.2) == (2018, True)
+
+
+def test_a_year_with_too_few_clear_nights_does_not_hide_the_start():
     assert year_and_pace(0.5, NO, 0.4, 4.0, NO, 4.2, 4.4) == (2015, False)
-    assert year_and_pace(0.5, 0.4, NO, 4.0, 4.2, 4.4) == (2015, False)
+    assert year_and_pace(0.5, 0.4, NO, 4.0, 4.2, 4.4) == (None, False)  # it may have been 2014
+    assert year_and_pace(0.5, NO, NO, NO, NO, 8.0, 8.1, 8.2) == (None, False)
+    assert year_and_pace(0.6, 0.7, 0.9, 1.2, NO, 1.6, 2.0, 2.4, 2.9, 3.5) == (None, False)
+
+
+def test_the_last_year_must_be_bright_because_no_later_year_can_confirm_it():
+    assert year_and_pace(*[0.5] * 14, 1.6) == (None, False)
+    assert year_and_pace(*[0.5] * 14, 2.9) == (None, False)
+    assert year_and_pace(*[0.5] * 14, 3.1) == (2026, False)
+    assert year_and_pace(0.5, 0.6, 0.7, 0.9, 1.1, 1.3, 1.6) == (None, False)
 
 
 def test_nothing_is_claimed_about_2012_when_2012_was_not_seen():
@@ -108,7 +129,8 @@ def table(folder, year, lights=((7, 48, 30), (9, 30, 40)), level=5.0, seen=None,
     """A year as pipeline.history writes it. The slices are darker at the edges, like a town."""
     nights, lights = weeks(year), np.array(lights, np.int32)
     slope = 10 ** (-np.abs(np.arange(48) - 24) / 24)
-    noise = np.random.default_rng(year).lognormal(0, np.array(swing)[:, None], (len(nights), len(lights), 48))
+    spread = np.resize(swing, len(lights))[:, None]
+    noise = np.random.default_rng(year).lognormal(0, spread, (len(nights), len(lights), 48))
     folder.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         folder / f"{year}.npz",
@@ -128,6 +150,18 @@ def test_the_light_of_a_year_is_the_middle_of_its_clear_weeks():
     bright[:3] = 50.0
     values, number = yearly(nights, bright[:, None], seen[:, None], [2013])
     assert (values[0, 0], number[0, 0]) == (3.0, 23)
+
+
+def test_the_year_follows_from_the_printed_values(tmp_path):
+    table(tmp_path / "history", 2012, level=0.5)
+    for year in range(2013, 2017):
+        table(tmp_path / "history", year, level=0.5)
+    table(tmp_path / "history", 2017, level=1.4951)  # printed as 1.5
+    table(tmp_path / "history", 2018, level=1.6)
+    build(tmp_path, tmp_path / "site", today=date(2026, 12, 26))
+    [first, _] = json.loads((tmp_path / "history" / "years.json").read_text())["lights"]
+    assert first["light"][5] == 1.5
+    assert first["since"] == 2017
 
 
 def test_a_year_needs_nine_clear_weeks():
@@ -155,9 +189,21 @@ def town(number, light=5.0, before=2.0, state="Karnataka", yearly=False):
     return {"id": number, "light": light, "before": before, "state": state, "yearly": yearly}
 
 
+CELLS = {7: (48, 30), 9: (30, 40)}  # as in `table`
+
+
+def town_list(folder, *towns):
+    """towns.json and the lights of `table` that are not in it."""
+    towns = towns or (town(7), town(9))
+    for one in towns:
+        one["x"], one["y"] = CELLS.get(one["id"], (one["id"], 5))
+    (folder / "towns.json").write_text(json.dumps({"lights": towns}))
+    return [(one["id"], one["x"], one["y"]) for one in sorted(towns, key=lambda one: one["id"])]
+
+
 @pytest.fixture(autouse=True)
 def two_towns(tmp_path):
-    (tmp_path / "towns.json").write_text(json.dumps({"lights": [town(7), town(9)]}))
+    town_list(tmp_path)
 
 
 def test_the_files_of_a_river(tmp_path):
@@ -201,6 +247,8 @@ def test_both_files_of_a_light_stay_under_8_kilobytes_even_when_it_is_restless(t
 
 
 def test_the_river_of_a_light_that_nobody_has_named_is_not_for_the_website(tmp_path):
+    town_list(tmp_path, town(7))
+    (tmp_path / "lights.json").write_text(json.dumps({"lights": [{"id": FIRST_FAR, "x": 30, "y": 40}]}))
     table(tmp_path / "history", 2013, lights=((7, 48, 30), (FIRST_FAR, 30, 40)))
     build(tmp_path, tmp_path / "site", today=date(2026, 12, 26))
     assert {file.stem for file in (tmp_path / "site" / "river").iterdir()} == {"7"}
@@ -208,7 +256,7 @@ def test_the_river_of_a_light_that_nobody_has_named_is_not_for_the_website(tmp_p
 
 
 def test_near_a_border_the_river_has_one_value_a_year(tmp_path):
-    (tmp_path / "towns.json").write_text(json.dumps({"lights": [town(7, yearly=True), town(9)]}))
+    town_list(tmp_path, town(7, yearly=True), town(9))
     clouds = np.ones((53, 2), bool)
     clouds[8:] = False  # eight clear weeks are too few
     table(tmp_path / "history", 2013, level=2.0)
@@ -239,9 +287,8 @@ def test_a_town_is_ranked_among_the_towns_of_its_state():
 
 
 def test_the_rank_is_in_the_file_of_the_river(tmp_path):
-    table(tmp_path / "history", 2013)
     towns = [town(7, light=9.0), town(9), *(town(number) for number in range(100, 130))]
-    (tmp_path / "towns.json").write_text(json.dumps({"lights": towns}))
+    table(tmp_path / "history", 2013, lights=town_list(tmp_path, *towns))
     build(tmp_path, tmp_path / "site", today=date(2026, 12, 26))
     told = json.loads((tmp_path / "site" / "river" / "7.json").read_text())
     assert told["grown"] == {"state": "Karnataka", "more_than": 31, "of": 31}
@@ -262,6 +309,25 @@ def test_years_that_were_made_for_other_lights_are_refused(tmp_path):
     table(tmp_path, 2014, lights=((7, 48, 31), (9, 30, 40)))
     with pytest.raises(ValueError, match="2014"):
         join(sorted(tmp_path.glob("*.npz")))
+
+
+def test_years_that_belong_to_an_older_list_of_towns_are_refused(tmp_path):
+    table(tmp_path / "history", 2013)
+    town_list(tmp_path, town(7), town(8))  # light 9 has another number now
+    with pytest.raises(ValueError, match="another list of lights"):
+        build(tmp_path, tmp_path / "site")
+    assert not (tmp_path / "site").exists()
+
+
+def test_the_program_takes_no_arguments(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("LIT_WORK", str(tmp_path))
+    monkeypatch.setenv("LIT_SITE", str(tmp_path / "site"))
+    table(tmp_path / "history", 2013)
+    with pytest.raises(SystemExit) as stopped:
+        main(["--check"])
+    assert stopped.value.code == 2 and not (tmp_path / "site").exists()
+    main([])
+    assert "2 rivers" in capsys.readouterr().out
 
 
 def test_without_a_finished_year_it_says_what_to_run_first(tmp_path):

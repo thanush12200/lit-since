@@ -132,6 +132,12 @@ def test_a_name_in_the_wrong_script_or_of_something_else_is_dropped():
     assert (found["kannada"], found["hindi"], found["from"][1:3]) == ("", "", "--")
 
 
+def test_the_name_of_the_temple_does_not_replace_that_of_the_town():
+    town = mapped(7, "Ambaji", 20.0, hindi="अम्बाजी")
+    found = record([geo(1, "Ambaji", 20.0)], town, {"Q1": item("Ambaji", hindi="अम्बाजी मंदिर")})
+    assert (found["hindi"], found["from"][2]) == ("अम्बाजी", "o")
+
+
 def test_an_item_of_wikidata_that_lies_elsewhere_is_not_used():
     town = mapped(7, "Kamalapuram", 20.0, wikidata="Q9")
     far = {"Q9": item("Kamalapuram", lat=21.0, geonames=(), kannada="ಕಮಲಾಪುರಂ")}
@@ -236,6 +242,7 @@ def test_the_program_writes_all_places_and_the_files_of_the_site(folders, capsys
     towns.main()
     made = json.loads((work / "towns.json").read_text())
     assert made["late"] == {"first": "2024-01-02", "last": "2026-04-21", "nights": 3}
+    assert "OpenStreetMap" in made["credit"] and "ODbL" in made["licence"]  # it leaves this computer too
     assert [(one["name"], one["kannada"], one["from"]) for one in made["places"]] == [
         ("Hosapura", "ಹೊಸಪುರ", "ow-o"),
         ("Darkpura", "", "o--o"),

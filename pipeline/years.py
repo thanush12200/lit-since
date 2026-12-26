@@ -4,17 +4,19 @@ Joins the years that pipeline.history has finished. For every light it says how 
 year and since when it has been on, and draws its river: one row a week, 48 cells from west to east.
 """
 
+import argparse
 import io
 import json
 from bisect import bisect_left
 from collections.abc import Sequence
 from datetime import date
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-from pipeline.history import FIRST, LAST, SLICE, weeks
+from pipeline.history import FIRST, LAST, SLICE, lights_of, weeks
 from pipeline.paths import site, work
 from pipeline.spots import FIRST_FAR, FOLLOWED
 
@@ -28,6 +30,8 @@ OPEN_LAND = 0.5  # nW/cm2/sr: fields and forests have 0.2 to 0.7
 DARK = 0.75  # a place below this cannot be told from open land
 START = 3  # times the light of the years before
 STAYS = 2
+LIT = START * OPEN_LAND  # a place with this much is clearly lit
+ALONE = 2  # times as bright must a start in the last year be, because no later year can confirm it
 
 OTHERS = 20  # towns of a state. A rank among fewer says little
 
@@ -35,33 +39,61 @@ OTHERS = 20  # towns of a state. A rank among fewer says little
 def since(light: Sequence[float], first: int = 2012) -> tuple[int | str | None, bool]:
     """The first year from which a light stays on, and whether it came slowly.
 
-    `light` has one value a year, nan where too few nights were clear. A year is a start when it has
-    three times the light of the three years before and the light stays. Without a start, a place that
-    was never as dark as open land is "before 2012". One that grew step by step out of the dark gets
-    the first year from which it stays clearly brighter than open land. None: nobody can tell, or the
-    place is dark today.
+    `light` has one value a year, nan where too few nights were clear. A year is a start when the place
+    was dark before it, when it has three times the light of the three years before, and when the light
+    stays. A place that grew step by step out of the dark gets the first year from which it stays clearly
+    brighter than open land. One that was clearly lit in its first year never gets a later one.
+    "before 2012": it was never as dark as open land. None: nobody can tell, or it is dark today.
     """
     known = [(first + i, float(value)) for i, value in enumerate(light) if not np.isnan(value)]
     years, values = [year for year, _ in known], [value for _, value in known]
     if not known:
         return None, False
-    for i in range(1, len(known)):
-        before = max(OPEN_LAND, float(np.median(values[max(0, i - 3) : i])))
-        if values[i] >= START * before and _stays(values[i + 1 :], STAYS * before):
-            return years[i], False
-    if min(values[:3]) < DARK:
+    if values[0] < LIT:
         for i in range(1, len(known)):
-            if values[i] >= START * OPEN_LAND and _stays(values[i + 1 :], STAYS * OPEN_LAND):
-                return years[i], True
-    elif years[0] == 2012 and np.median(values[-3:]) >= DARK:
+            before = max(OPEN_LAND, float(np.median(values[max(0, i - 3) : i])))
+            if _dark_again(values[:i]) and _begins(values[i:], START * before, STAYS * before):
+                return _sure(years, i), False
+        if min(values[:3]) < DARK:
+            for i in range(1, len(known) - 1):
+                if _begins(values[i:], LIT, STAYS * OPEN_LAND):
+                    year = _sure(years, i)
+                    return year, year is not None
+            return None, False
+    if years[0] == 2012 and np.median(values[-3:]) >= DARK and not _went_out(values):
         return BEFORE_2012, False
     return None, False
+
+
+def _begins(values: Sequence[float], start: float, least: float) -> bool:
+    """Whether a light comes on in the first of these years, and stays."""
+    first, *later = values
+    return first >= (start if later else ALONE * start) and _stays(later, least)
 
 
 def _stays(later: Sequence[float], least: float) -> bool:
     """One dark year is forgiven when the light had been on for two years. Two in a row are the end."""
     on = [True] + [value >= least for value in later]
     return all(on[i] or (i > 1 and on[i - 1]) for i in range(1, len(on)))
+
+
+def _dark_again(before: Sequence[float]) -> bool:
+    """Whether a place had never been lit, or had gone out: for two years, or for one after a single bright one."""
+    lit = [value >= LIT for value in before]
+    if not any(lit):
+        return True
+    last = max(i for i, one in enumerate(lit) if one)
+    after, single = before[last + 1 :], last == 0 or not lit[last - 1]
+    return len(after) >= (1 if single else 2) and all(value < DARK for value in after)
+
+
+def _went_out(values: Sequence[float]) -> bool:
+    return any(max(pair) < DARK for pair in pairwise(values))
+
+
+def _sure(years: list[int], i: int) -> int | None:
+    """The year, or nothing when the one before it was not seen: the light may have come on then."""
+    return years[i] if years[i - 1] == years[i] - 1 else None
 
 
 def join(tables: list[Path]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
@@ -151,8 +183,11 @@ def build(folder: Path, public: Path, *, today: date | None = None) -> int:
     if not tables:
         raise FileNotFoundError(f"no finished year in {folder / 'history'}: run pipeline.history first")
     lights, slices, bright, seen = join(tables)
+    if not np.array_equal(lights, lights_of(folder)):
+        raise ValueError(f"the years in {folder / 'history'} have another list of lights: run pipeline.history again")
     years = list(range(FIRST.year, LAST.year + 1))
     values, number = yearly(weeks(), bright, seen, years)
+    values = values.round(2)
     towns = json.loads((folder / "towns.json").read_text())["lights"]
     near_border, grown = {town["id"] for town in towns if town["yearly"]}, ranks(towns)
     year_of = np.array([night.year for night in weeks()])
@@ -164,7 +199,7 @@ def build(folder: Path, public: Path, *, today: date | None = None) -> int:
     for i, light in enumerate(lights[:, 0].tolist()):
         start, slowly = since(values[:, i], first=FIRST.year)
         one = {
-            "light": [None if np.isnan(value) else round(float(value), 2) for value in values[:, i]],
+            "light": [None if np.isnan(value) else float(value) for value in values[:, i]],
             "nights": number[:, i].tolist(),
             "since": start,
             "slowly": slowly,
@@ -197,5 +232,10 @@ def build(folder: Path, public: Path, *, today: date | None = None) -> int:
     return len(lights)
 
 
-if __name__ == "__main__":
+def main(arguments: list[str] | None = None) -> None:
+    argparse.ArgumentParser(prog="python -m pipeline.years", description=__doc__.split("\n")[0]).parse_args(arguments)
     print(build(work(), site()), "rivers")
+
+
+if __name__ == "__main__":
+    main()

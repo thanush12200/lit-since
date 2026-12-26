@@ -166,3 +166,4 @@ def test_the_file_has_what_the_history_needs(tmp_path, monkeypatch):
     assert (light["id"], light["x"], light["y"]) == (FIRST, column, row)
     assert light["near"][0]["name"] == "Works"
     assert made["next_light"] == FIRST + 1
+    assert "OpenStreetMap" in made["credit"]

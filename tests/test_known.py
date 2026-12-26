@@ -66,6 +66,16 @@ def test_eight_of_ten_openings_have_to_be_right(wrong, passed):
     assert compare(follow_all(*openings), years(*since))[1] is passed
 
 
+def test_a_place_that_was_used_to_make_the_rule_does_not_judge_it():
+    used = place(name="Used") | {"example": "The rule was tried on it."}
+    openings = [place(name=str(n)) for n in range(10)]
+    everything = follow_all(used, *openings)
+    assert compare(everything, years(2018, *[2018] * 7, *[2010] * 3))[1] is False  # 7 of 10, and not 8 of 11
+    rows, passed = compare(everything, years(2010, *[2018] * 8, *[2010] * 2))
+    assert passed is True
+    assert [row["name"] for row in rows if row["example"]] == ["Used"]
+
+
 def test_one_wrong_quiet_place_or_old_town_is_too_many():
     openings = [place(name=str(n)) for n in range(10)]
     everything = [*openings, place(None, "forest"), place("before 2012", "town")]
@@ -87,6 +97,8 @@ def test_the_real_places_get_a_light_each(tmp_path, monkeypatch):
     made = json.loads((tmp_path / "known.json").read_text())
     assert [one["id"] for one in made["lights"]] == [FIRST + n for n in range(18)]
     assert made["lights"][7]["name"].startswith("Kia")
+    assert [one["name"] for one in made["lights"] if one["example"]] == [made["lights"][7]["name"]]
+    assert "OpenStreetMap" in made["credit"]
     (tmp_path / "history").mkdir()
     (tmp_path / "history" / "years.json").write_text(json.dumps(years(*[None] * 18)))
     assert known.main(["check"]) == 1  # nothing came on, so all openings are wrong

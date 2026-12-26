@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image
 
 from .near import Around
-from .osm import write
+from .osm import CREDIT, write
 from .paths import work
 from .pictures import INDIA, Window
 from .spots import find
@@ -26,7 +26,7 @@ from .years import BEFORE_2012
 PLACES = Path(__file__).resolve().parents[1] / "tests" / "known" / "openings.json"
 FIRST = 900_000  # the numbers below belong to towns and to lights far from them
 AWAY = 1  # years between the light and the opening
-ENOUGH = 0.8  # of the openings. Quiet places and old towns must all be right
+ENOUGH = 0.8  # of the openings that are no example. Quiet places and old towns must all be right
 
 
 def follow(places: list[dict], grey: np.ndarray, window: Window = INDIA) -> list[dict]:
@@ -34,7 +34,7 @@ def follow(places: list[dict], grey: np.ndarray, window: Window = INDIA) -> list
     nobody, lights = Around([]), []
     for number, place in enumerate(places):
         x, y, bright = find(grey, place["lat"], place["lon"], nobody, window)
-        about = {key: place[key] for key in ("name", "kind", "opened")}
+        about = {key: place[key] for key in ("name", "kind", "opened")} | {"example": "example" in place}
         lights.append({"id": FIRST + number, "x": x, "y": y, "light": round(bright, 2), **about})
     return lights
 
@@ -51,8 +51,9 @@ def compare(lights: list[dict], years: dict) -> tuple[list[dict], bool]:
         else:
             right = isinstance(since, int) and abs(since - int(opened[:4])) <= AWAY
         rows.append(light | {"since": since, "slowly": said[light["id"]]["slowly"], "right": right})
-    openings = [row["right"] for row in rows if row["opened"] not in (None, BEFORE_2012)]
-    others = [row["right"] for row in rows if row["opened"] in (None, BEFORE_2012)]
+    judges = [row for row in rows if not row["example"]]
+    openings = [row["right"] for row in judges if row["opened"] not in (None, BEFORE_2012)]
+    others = [row["right"] for row in judges if row["opened"] in (None, BEFORE_2012)]
     return rows, sum(openings) >= math.ceil(ENOUGH * len(openings)) and all(others)
 
 
@@ -63,14 +64,15 @@ def main(arguments: list[str] | None = None) -> int:
     if parser.parse_args(arguments).step == "follow":
         grey = np.asarray(Image.open(work() / "eras" / "late.png"))
         lights = follow(json.loads(PLACES.read_text(encoding="utf-8"))["places"], grey)
-        write(file, {"made": date.today().isoformat(), "lights": lights})
+        write(file, {"made": date.today().isoformat(), "credit": CREDIT, "lights": lights})
         print(f"{len(lights)} places with a known year in {file}")
         return 0
     years = json.loads((work() / "history" / "years.json").read_text())
     rows, passed = compare(json.loads(file.read_text())["lights"], years)
     for row in rows:
-        verdict, slowly = "right" if row["right"] else "WRONG", ", slowly" if row["slowly"] else ""
-        print(f"{verdict}  {row['name']}: opened {row['opened']}, lit since {row['since']}{slowly}")
+        verdict = "right" if row["right"] else "WRONG"
+        remarks = ", slowly" * row["slowly"] + " (only an example)" * row["example"]
+        print(f"{verdict}  {row['name']}: opened {row['opened']}, lit since {row['since']}{remarks}")
     print("passed" if passed else "failed")
     return 0 if passed else 1
 

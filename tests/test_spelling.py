@@ -1,6 +1,6 @@
 import pytest
 
-from pipeline.spelling import alike, in_script, plain, same_sound, sound
+from pipeline.spelling import alike, has_remark, in_script, plain, same_sound, sound
 
 
 @pytest.mark.parametrize(
@@ -92,3 +92,39 @@ def test_a_name_in_an_indian_script_sounds_like_its_town(name, spellings):
 @pytest.mark.parametrize("name, spellings", [("ರಾಯಚೂರು", ["Hosapete", "Hospet"]), ("कर्नाटक", ["Bengaluru"])])
 def test_the_name_of_something_else_is_noticed(name, spellings):
     assert not same_sound(name, spellings)
+
+
+@pytest.mark.parametrize(
+    "name, spelling",
+    [
+        ("साँची का स्तूप", "Sanchi"),
+        ("फकिराग्राम जंक्शन रेलवे स्टेशन", "Fakiragram"),
+        ("रोहट किला", "Rohat"),
+        ("ಪುಲ್ವಾಮಾ ತೆಹಸೀಲ್", "Pulwama"),
+        ("ಮಹಾಬಲಿಪುರಂನ ಸ್ಮಾರಕಗಳ ಸಮೂಹ", "Mahabalipuram"),
+        ("ಸಿರ್ಸಿ ಸಿದ್ದಾಪುರ", "Siddapura"),
+        ("लखीमपुर-खीरी", "Lakhimpur"),
+    ],
+)
+def test_a_name_that_fits_better_without_some_of_its_words_means_something_else(name, spelling):
+    assert has_remark(name, spelling, [spelling, "Somewhere"])
+
+
+@pytest.mark.parametrize(
+    "name, spelling",
+    [
+        ("ಖರಗ್ ಪುರ", "Kharagpur"),
+        ("ಕಲ್ಯಾಣ ದುರ್ಗ", "Kalyandurgam"),
+        ("मंदिर हसौद", "Mandir Hasaud"),
+        ("अटल नगर-नवा रायपुर", "Atal Nagar-Nava Raipur"),
+        ("ಯ.ನಾ.ಹೊಸಕೋಟೆ", "Y.N. Hosakote"),
+        ("ಹೊಸಪೇಟೆ", "Hosapete"),
+    ],
+)
+def test_a_name_in_more_words_than_in_english_is_still_the_name(name, spelling):
+    assert not has_remark(name, spelling, [spelling, "Somewhere"])
+
+
+def test_a_name_with_a_translated_word_is_still_the_name():
+    assert not has_remark("नई टिहरी", "New Tehri", ["New Tehri", "Tehri"])
+    assert not has_remark("कल्याण-डोंबिवली", "Kalyan-Dombivli", ["Kalyan-Dombivli", "Kalyan"])

@@ -14,7 +14,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 from PIL import Image
 
 from .near import Around, distance
-from .osm import closed, state_of, write
+from .osm import CREDIT, closed, state_of, write
 from .paths import work
 from .pictures import INDIA, Window, light
 from .spots import BOX, FIRST_FAR, box, meeting
@@ -135,7 +135,8 @@ def main() -> None:
     places = towns["places"] + [{**one, "people": 0} for one in towns["lights"]]
     found, free = find(late, early, eras["steady"]["factor"], places, sites, last)
     nights = {"first": eras["late"][0], "last": eras["late"][-1], "nights": len(eras["late"])}
-    write(file, {"made": date.today().isoformat(), "late": nights, "next_light": free, "lights": found})
+    made = {"made": date.today().isoformat(), "late": nights, "credit": CREDIT}
+    write(file, made | {"next_light": free, "lights": found})
     new = sum(one["light"] >= 4 * one["before"] for one in found)
     print(f"{len(found)} lights far from any town, {new} of them at least four times as bright as in 2012-14")
 

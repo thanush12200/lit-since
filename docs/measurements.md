@@ -107,6 +107,19 @@ at most four points.
 | As measured | 37% | 73% | 49% | 37% |
 | After the correction below | 32% | 70% | 44% | 32% |
 
+The whole picture also holds India's neighbours and the sea, so its 32% is not the share of India. Cut at
+the borders, and after the correction, it is this:
+
+| India | Bihar | Karnataka | Tamil Nadu |
+|---|---|---|---|
+| 40% | 69% | 40% | 43% |
+
+Two things to know before one of these numbers is printed. Values that NASA filled in under clouds count as
+looks here. Without them (see "Was it seen?" below) the boxes have 68% in Bihar, 40% in Tamil Nadu and 30%
+in north Karnataka, and the two halves of the nights still agree: 0.26%, 0.09% and 0.02% are doubtful. And
+the measure is not zero where nothing was built. In the eight cities below, which did not grow, 5% (Nagoya)
+to 19% (Seoul) of the light counts as new.
+
 **Places that did not grow.** Many old cities in rich countries look brighter in 2024–26 too. This is the
 middle ratio of the cells within 60 km that had between 2 and 34, in the same nights:
 
@@ -219,22 +232,33 @@ clear weeks around it, and mist is left for gaps of more than two weeks.
 ## Since when a light is on
 
 The light of a year is the middle value of its clear weeks; a year with fewer than nine of them is
-left out. A year is a **start** when it has at least three times the light of the three years before
-it (their middle value, and never counted as less than 0.5, because open land has 0.2 to 0.7), and
-when the light stays: every later year has at least twice the light from before. One dark year is
-forgiven when the light had been on for two years; two in a row are the end, and a later start
-counts. The first start is the answer. A place without a start is "before 2012" when it was never as
-dark as open land (below 0.75) in its first three years, however much it grew since. A place that
-grew out of the dark step by step has no start: it gets the first year of at least 1.5 from which
-the light stays above 1.0, with the note that it came slowly. In every other case the answer is
-nothing: 2012 was not seen, or the place is as dark as open land today.
+left out. A year is a **start** when three things are true:
+
+- The place was dark before it: no earlier year had 1.5 or more, or the light had gone out again.
+- It has at least three times the light of the three years before it (their middle value, and never
+  counted as less than 0.5, because open land has 0.2 to 0.7).
+- The light stays: every later year has at least twice the light from before. One dark year is
+  forgiven when the light had been on for two years. Two in a row are the end, and a later start
+  counts.
+
+The first start is the answer. A place that grew out of the dark step by step has no start: it gets
+the first year of at least 1.5 from which the light stays above 1.0, with the note that it came
+slowly. A place without either is "before 2012" when it was never as dark as open land (below 0.75)
+in its first three years. In every other case the answer is nothing.
+
+Three rules keep the answer from saying too much:
+
+- A place that had 1.5 or more in 2012 never gets a later year, however much it grew since or however
+  dim it was for a while. It is "before 2012", or nothing if it went out for two years.
+- There is no year when the one before it was not seen: the light may have come on then.
+- No later year can confirm a start in the last one. So it must be twice as bright as any other start.
 
 The rule compares a place with itself. A new factory beside a bright town is "before 2012" when the
 glow of the town was already there and the factory did not triple it. Faint places that had about
 0.8 in 2012 can fall on either side, so the light of all years belongs beside the answer.
 
-With all 15 years, 80 of 111 lights around Ballari and Anantapur and in north Bihar are "before
-2012", 9 have a start, 21 came slowly and one is as dark as open land. The car factory near
+With all 15 years, 82 of 111 lights around Ballari and Anantapur and in north Bihar are "before
+2012", 7 have a start, 21 came slowly and one is as dark as open land. The car factory near
 Penukonda had 0.6 until 2017, 3.3 in 2018 while it was built, 8.8 in 2019 when it opened, and 13
 today: the answer is 2018. Mahua in Bihar had 0.5 in 2012, 0.9 in 2014, 2.0 in 2015 and has 4.5
 today: 2015.
@@ -280,6 +304,17 @@ newest pictures in real light five and six hours.
   complete one. That of 18 December 2026 was complete on the afternoon of 26 December, and in the evening
   8% of its cells were different. Over India no square of 10° had gained or lost more than 1.4% of its
   light, and no town had come or gone.
+
+## Reporting changes by itself did not work well enough
+
+The site was meant to say by itself when a town gets darker or brighter. The test was written down first:
+find eight of ten known cyclones, two festivals and Christmas in the hills, and report at most one town a
+night on 30 ordinary nights. The best rule found five cyclones, both festivals and two of four Christmases,
+with 20 reports on the 30 nights. So the site does not report changes.
+
+The clouds are the reason. By NASA's ground temperature only 388 of the 900 looks behind the reports on the
+five cyclones had a clear sky. The others were filled values, which are close to the normal light of a town
+and hide what the storm did to it.
 
 ## Not every power cut can be seen
 

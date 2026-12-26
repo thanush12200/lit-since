@@ -113,7 +113,7 @@ def middle(pictures: np.ndarray, part: slice = slice(None)) -> np.ndarray:
     """The usual light of every cell: the mean of its nights without the brightest and the darkest sixth.
 
     A value that only repeats the picture before it is not a look and is left out. With `part`, only
-    some of the nights count, but a repeated value is still recognised: two halves share no look.
+    some of the nights count, but a repeated value is still recognised.
     A cell that was never seen is nan.
     """
     result = np.empty(pictures.shape[1:], np.float16)  # exact enough, and all of India stays small

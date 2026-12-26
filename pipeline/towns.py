@@ -21,7 +21,7 @@ from .join import DOUBLE, LEAST, NEAR, Place, join, numbered
 from .near import Around, distance
 from .osm import closed, on_closed_land, sensitive_name, write
 from .paths import site, work
-from .spelling import LANGUAGES, alike, in_script, plain, same_sound
+from .spelling import LANGUAGES, alike, has_remark, in_script, plain, same_sound
 from .wikidata import look_up
 from .wikidata import towns as towns_of_wikidata
 
@@ -56,9 +56,13 @@ def named(place: Place, known: dict[str, dict[str, dict]]) -> dict:
     for language in LANGUAGES:
         record[language] = ""
         for origin, name in (("w", item.get(language)), ("o", place.local.get(language))):
-            if not record[language] and (name := in_script(name, language)) and same_sound(name, spellings):
-                record[language] = name
-                source += origin
+            name = in_script(name, language)
+            if record[language] or not name or not same_sound(name, spellings):
+                continue
+            if has_remark(name, record["name"], spellings):
+                continue
+            record[language] = name
+            source += origin
         source += "" if record[language] else "-"
     seen = {_letters(record["name"])}
     record["other"] = []
@@ -174,7 +178,7 @@ def main() -> None:
     made = {"made": date.today().isoformat(), "late": {"first": nights[0], "last": nights[-1], "nights": len(nights)}}
     if eras.get("provisional"):
         made["provisional"] = True
-    write(file, made | {"next_light": free, "lights": lights, "places": places})
+    write(file, made | CREDIT | {"next_light": free, "lights": lights, "places": places})
     first, second = for_site(places, lights)
     write(site() / "places.json", made | CREDIT | first)
     write(site() / "spellings.json", made | CREDIT | second)

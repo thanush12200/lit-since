@@ -255,6 +255,7 @@
     {
       "candidate": "39",
       "name": "Kia car factory, Erramanchi",
+   "example": "The rule for the year was tried on this factory before the list was made, so it does not count.",
       "kind": "factory",
       "state": "Andhra Pradesh",
       "lat": 14.1617,
