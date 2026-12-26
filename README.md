@@ -24,6 +24,7 @@ python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev,osm]'
 .venv/bin/python -m pipeline.history 2013   # one year, one night a week
 .venv/bin/python -m pipeline.years          # all years of every light, and since when it has been on
 .venv/bin/python -m pipeline.lastnight      # last night's photo for a lock screen, in web/public/data/wallpaper
+.venv/bin/python -m pipeline.morning        # the same, and publishes it on the branch last-night. GitHub runs this
 ```
 
 No account and no key is needed. The first run of `eras` downloads about 5 GB, and NASA asks for

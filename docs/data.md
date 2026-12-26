@@ -97,6 +97,7 @@ then the year it could be told from open land, and no year in which it "came on"
 | `changes.json` | `changes` | what became darker or brighter, and why |
 | `wallpaper/phone.jpg`, `wallpaper/mac.jpg`, `wallpaper/small.jpg` | `lastnight` | last night's photo for a phone (1170 × 2532) and a computer (2560 × 1600), and the first one again for the website (780 × 1688) |
 | `wallpaper/last-night.json` | `lastnight` | the facts about these photos |
+| `wallpaper/mornings.json` | `morning` | when each photo of the last 60 mornings came |
 
 ### `towns.json` (in `work/`)
 
@@ -394,3 +395,12 @@ enough. The photo is made from these layers of NASA's map server:
 | `VIIRS_…_GapFilled_BRDF_Corrected_DayNightBand_Radiance` | where there are lamps, from the newest moonless night |
 | `VIIRS_…_Brightness_Temp_BandI5_Night` | cold clouds, when there is no moonlight |
 | `VIIRS_NOAA20_Clear_Sky_Confidence_Night` | the share under cloud, and where the warmth of the ground can be seen |
+
+**Every morning** `.github/workflows/morning.yml` starts `python -m pipeline.morning` several times. It
+puts each new photo on the branch `last-night` as soon as it is there, together with `last-night.json`
+and `mornings.json`. The branch holds nothing else and has no history, because a year of photos would
+weigh 800 MB. `mornings.json` tells when each photo came, in Indian time:
+
+```json
+{"2026-12-27": {"phone.jpg": "06:21", "small.jpg": "06:21", "mac.jpg": "06:36"}}
+```
