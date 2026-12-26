@@ -30,6 +30,55 @@ Rules for every file:
 | `history/2013.png` | `history` | middle value of the year for every cell, 0 over water and where nothing was seen |
 | `history/years.json` | `years` | the light of every year for each light, and since when it has been on |
 | `lights.json` | `lights` | bright lights far from any town, with the year each one came on |
+| `lastnight/*.png` | `lastnight` | NASA's pictures of the last night, in the shape of the two screens. Removed after three days |
+
+### `history/2013.npz`
+
+One night a week, the Tuesdays from 24 January 2012 to 27 October 2026, 771 in all. A year is about
+10 MB and its picture 11 to 15 MB.
+
+| Name | Size | Content |
+|---|---|---|
+| `nights` | weeks | the evening of each night |
+| `lights` | lights × 3 | number, column and row of each light, from `towns.json` and `lights.json` |
+| `slices` | weeks × lights × 48 | grey steps from west to east through the light, the mean of three rows, 0 for no data |
+| `light` | weeks × lights | the mean light of the 9 × 9 cells around it |
+| `seen` | weeks × lights | the sky was clear over at least half of these cells |
+| `looks` | 480 × 448 | how many clear weeks are behind the picture of the year, in blocks of 16 × 16 cells |
+
+The box of a town in the picture of the year is 3 to 6% darker than the middle of its weekly boxes,
+so take all years from the same one of the two.
+
+The pictures of all years are about 20 GB. The workflow `History` therefore makes the years on
+GitHub's machines, three at a time. The release `history` is its store: the list of lights goes in
+by hand, because it is not in git, and the finished years come out.
+
+```bash
+gh release create history --prerelease --title "History" --notes "Made from NASA's night pictures." work/towns.json
+gh workflow run history.yml -f years="[2013]"    # one year, to try it
+gh workflow run history.yml                      # all years, about an hour and a half
+gh release download history --pattern river.tar.gz --output - | tar -xz -C web/public/data
+```
+
+A year that is in the release is not done again. When a light was added or moved, upload the new list
+(`gh release upload history work/towns.json work/lights.json --clobber`) and start the workflow
+again. It then makes every year again, because a new river needs all pictures.
+
+### `history/years.json`
+
+```json
+{
+  "made": "2026-12-26", "first": 2012, "years": [2012, 2013, 2014],
+  "lights": [{"id": 236, "light": [14.76, 15.57, 16.89], "nights": [23, 26, 20], "since": "before 2012", "slowly": false}]
+}
+```
+
+`years` are the years that were joined. `light` and `nights` have 15 values, from 2012 to 2026
+(three of them are shown): the middle of the clear weeks of a year, null when there are fewer than
+nine, and how many there were. `since` is explained in [the
+measurements](measurements.md#since-when-a-light-is-on): a year, `"before 2012"`, or null when the
+pictures do not say. `slowly` is true when the place grew out of the dark step by step: `since` is
+then the year it could be told from open land, and no year in which it "came on".
 
 ### `history/2013.npz`
 
@@ -89,7 +138,8 @@ then the year it could be told from open land, and no year in which it "came on"
 | `river/<light>.webp`, `river/<light>.json` | `years` | one line of 48 cells a week since 2012, and which weeks were seen |
 | `new-lights.json`, `daylight/<light>-*.webp` | `lights`, `daylight` | the daily place |
 | `changes.json` | `changes` | what became darker or brighter, and why |
-| `wallpaper/*.jpg` | `lastnight` | last night's photo for the lock screen |
+| `wallpaper/phone.jpg`, `wallpaper/mac.jpg`, `wallpaper/small.jpg` | `lastnight` | last night's photo for a phone (1170 × 2532) and a computer (2560 × 1600), and the first one again for the website (780 × 1688) |
+| `wallpaper/last-night.json` | `lastnight` | the facts about these photos |
 
 ### `towns.json` (in `work/`)
 
@@ -279,3 +329,41 @@ Ask with `pipeline.osm.closed(lat, lon)`, which gives the reason, or nothing whe
 shown. For a town ask `closed(lat, lon, sites=False)`, because a town is not closed when there are
 barracks in it. All towns can be searched, also those in closed states. No light of a town stands on
 closed land, unless the town itself does.
+
+### `wallpaper/last-night.json`
+
+```json
+{
+  "made": "2026-12-26",
+  "night": "2026-12-25",
+  "morning": "2026-12-26",
+  "seen": "2026-12-26T01:30",
+  "satellites": ["NOAA20", "NOAA21"],
+  "known": "2026-12-18",
+  "cloud": 0.8,
+  "moon": 0.97,
+  "moonlit": true,
+  "files": ["phone.jpg", "small.jpg", "mac.jpg"]
+}
+```
+
+`morning` is the date that is written on the photo, and `seen` is about when the satellites passed, in
+Indian time. `known` is the night of the corrected picture that says where there are lamps. `cloud`
+is the share of the lit land between 8 and 31 N, 72 and 88 E that NASA's cloud mask calls cloudy. Thin
+cloud counts too, and large towns shine through it. It is `null` when there is no mask. `moon` is the
+lit part of the moon, and `moonlit` says whether its light was there: a half moon may have set before
+the satellites came. `files` are the photos of this night. One that is missing there is older.
+
+The files of a night are written together at the end, each beside the old one and then renamed. When
+NASA's pictures are not complete yet, the old photo stays, it shows its own date, and the program ends
+with exit code 3. On a night without moonlight that includes the pictures of the heat. Without them
+nobody would see the clouds, and the towns below them would look dark. One of the two satellites is
+enough. The photo is made from these layers of NASA's map server:
+
+| Layer | Used for |
+|---|---|
+| `VIIRS_…_DayNightBand` | the light of the night, a few hours old, in greys that are stretched anew every night |
+| `VIIRS_…_DayNightBand_At_Sensor_Radiance` | real light of the same night in America, which gives the meaning of the greys |
+| `VIIRS_…_GapFilled_BRDF_Corrected_DayNightBand_Radiance` | where there are lamps, from the newest moonless night |
+| `VIIRS_…_Brightness_Temp_BandI5_Night` | cold clouds, when there is no moonlight |
+| `VIIRS_NOAA20_Clear_Sky_Confidence_Night` | the share under cloud, and where the warmth of the ground can be seen |

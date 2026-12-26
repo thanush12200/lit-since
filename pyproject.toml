@@ -19,7 +19,7 @@ build-backend = "setuptools.build_meta"
 packages = ["pipeline"]
 
 [tool.setuptools.package-data]
-pipeline = ["*.json"]
+pipeline = ["*.json", "fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

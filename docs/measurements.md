@@ -239,6 +239,48 @@ Penukonda had 0.6 until 2017, 3.3 in 2018 while it was built, 8.8 in 2019 when i
 today: the answer is 2018. Mahua in Bihar had 0.5 in 2012, 0.9 in 2014, 2.0 in 2015 and has 4.5
 today: 2015.
 
+## The pictures of last night
+
+The corrected pictures come days later. The photo of last night is made from the quick ones. On the
+afternoon of 26 December 2026 the newest of them on the map server were one and two hours old, and the
+newest pictures in real light five and six hours.
+
+- **The greys of a quick picture can be read as light.** NASA stretches them anew every night, but with
+  one rule for the whole Earth. America is photographed about twelve hours before India on the same
+  date, and by the morning its real light is on the server too. There the light behind each grey can be
+  read. On eight nights the same rule was found in the Far East, up to grey 250. Above that it differs
+  by up to 40% on moonless nights.
+- **The middle grey says whether the moon was up.** Grey 128 stands for 13 nW/cm²/sr under a full moon
+  and for 0.25 without moonlight. The phase does not tell: on 29 November 2026 the moon was 73% lit and
+  shone (2.25), on 18 December it was 71% lit and had set (0.25).
+- **The edge of a pass can be calculated.** A satellite sees India in two or three strips, and light and
+  heat jump where they meet. That line is a copy of the track over the ground. It moves 4.76° east every
+  night and is back after 16 days, 227 orbits. With one starting place for each satellite, eight lines
+  read from pictures of 2025 and 2026 lie within 0.5° of the calculation. The lines of NOAA-20 and
+  NOAA-21 are half a strip apart, so one satellite always sees well what the other one sees at its edge.
+- **Nights in June are too bright in the north.** From the end of May to the beginning of July the quick
+  pictures have no data north of about 50° N, because the sun is not far enough below the horizon. On 21
+  June 2026 one satellite filled 96% of the frame for the phone, and all of it south of 50° N. There
+  the photo shows what the other satellite saw. Where both have nothing, far north of India, it goes on
+  with the brightness around the gap. The last cells before the edge of the data are much too bright and
+  are not used.
+- **Clouds are found by their cold when there is no moon.** They are compared with the ground, whose
+  warmth comes from places that NASA's cloud mask calls clear. When the mask is missing, a ground that is
+  up to 16 nights old draws false cloud over at most 2% of India. One from August used in December draws
+  it over 43% of the frame.
+- **A lamp is drawn only where a satellite saw light.** Real light of the same passes, published hours
+  later, was compared with the lamps in the photos of two nights that were not used to make the rules, 10
+  and 21 December 2026. Where the known light is above 10 nW/cm²/sr, fewer than 0.1% of the lamps stood
+  at a place with hardly more light than the ground around it. Between 3 and 10 it was 1 to 2%, and in
+  villages below 3 about 6%.
+- **Clouds hide towns, and the photo shows that.** In the photos of 24 nights every one of 40 large
+  cities that lay under a clear sky can be found. In all it was 38 to 40 of them on 18 nights, and 27 in
+  the worst one, with a cyclone over the land.
+- **A corrected picture can still change.** The photo takes the places of the lamps from the newest
+  complete one. That of 18 December 2026 was complete on the afternoon of 26 December, and in the evening
+  8% of its cells were different. Over India no square of 10° had gained or lost more than 1.4% of its
+  light, and no town had come or gone.
+
 ## Not every power cut can be seen
 
 Aska in Odisha lost its supply in Cyclone Arnab. On the first clear night after it, 31 October

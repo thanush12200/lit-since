@@ -1,0 +1,6 @@
+# Only what the image needs. work/ alone can hold many gigabytes.
+*
+!pyproject.toml
+!LICENSE
+!pipeline/
+**/__pycache__/
