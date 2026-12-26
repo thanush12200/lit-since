@@ -116,6 +116,59 @@ no drift: ground without lamps reads about the same in both periods (Tibet 0.28 
 the factor is known to about 0.1. That is little beside the growth in India: the light of the box in Bihar
 grew 3.6 times, in Tamil Nadu 2.0 times and in north Karnataka 1.5 times.
 
+## Whose light is it?
+
+Some positions of towns are wrong by a few kilometres, and many small towns lie on the slope of a large
+one. The brightest box within 3 km is then the light of a neighbour. So `pipeline/spots.py` looks
+further: when the light still rises beyond the 3 km, and another place lives nearer to its top, it is
+the light of that place. The town then gets the brightest top near it, or the box where it stands.
+
+This was tested on 1,803 bright towns that had no part in choosing the rule. Each was moved in a random
+direction, and we looked whether it still found its own light, or that of another town:
+
+| Position wrong by | Brightest box: own, another's | With this rule: own, another's |
+|---|---|---|
+| 0 km | 100%, 0.0% | 99.5%, 0.1% |
+| 2 km | 97.9%, 0.4% | 97.4%, 0.1% |
+| 3 km | 95.7%, 0.8% | 93.0%, 0.8% |
+| 4 km | 91.1%, 2.4% | 88.3%, 1.0% |
+| 6 km | 63.0%, 5.0% | 59.5%, 3.2% |
+
+The rule more often finds nothing, and less often something wrong. The others got a spot between the
+towns or a dark one.
+
+Of the 11,702 places in `towns.json`, 1,779 are too dark to follow through the years: their light is
+under 1.3 nW/cm²/sr. Of the 2,831 places with more than 20,000 people it is 24.
+
+Places whose boxes meet share the light of the brightest one. So 515 of the 9,846 places that have some
+light of their own show more than one and a half times of it.
+
+When the picture was made from quite other nights, one a week in 2025, 98% of the 9,374 lights kept
+their cell and their number.
+
+## What shines outside the towns
+
+Not everything on the map has lamps. The table says how many sites of each kind have light of their own,
+at least 1 nW/cm²/sr more than the land around them. Only sites more than 8 km from the next town were
+counted, at most 1,500 of a kind. Of 1,500 random points in the same land 2% have so much light.
+
+| Kind | Share | Kind | Share |
+|---|---|---|---|
+| refinery (only 9) | 100% | toll plaza | 46% |
+| factory | 79% | power station | 43% |
+| oil and gas (only 9) | 78% | airport | 39% |
+| construction site | 67% | place of worship | 35% |
+| industrial area | 65% | substation | 32% |
+| steel works (only 25) | 64% | mine | 29% |
+| harbour (only 27) | 63% | quarry | 16% |
+| railway yard | 62% | solar park | 16% |
+| cement works | 56% | dam | 4% |
+| university | 55% | wind park | 1% |
+| stadium | 54% | | |
+
+So the nearest site on the map is not always the one that shines. A dam or a wind park is never a good
+answer when anything else stands near.
+
 ## Not every power cut can be seen
 
 Aska in Odisha lost its supply in Cyclone Arnab. On the first clear night after it, 31 October

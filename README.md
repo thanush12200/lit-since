@@ -11,7 +11,7 @@ light.
 ## Run it
 
 ```bash
-python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev]'
+python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev,osm]'
 .venv/bin/python -m pytest              # without the internet
 .venv/bin/python -m pytest -m network   # asks NASA for one small picture
 ```
@@ -31,4 +31,12 @@ The first run downloads about 5 GB, and NASA asks for patience: three pictures a
 ## Credits
 
 Night pictures: NASA Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and
-Information System. Code: MIT.
+Information System.
+
+Names and places: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under the
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), the extract by
+[Geofabrik](https://download.geofabrik.de/asia/india.html); [GeoNames](https://www.geonames.org/),
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); [Wikidata](https://www.wikidata.org/),
+CC0. The files `places.json` and `spellings.json` are offered under the ODbL 1.0 again.
+
+Code: MIT.
