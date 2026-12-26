@@ -18,6 +18,13 @@ python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 
 No account and no key is needed.
 
+```bash
+.venv/bin/python -m pipeline.eras       # the amber and white map: 134 nights of India, 12 of its neighbours
+.venv/bin/python -m pipeline.preview    # draws the finished map files into work/eras/preview
+```
+
+The first run downloads about 5 GB, and NASA asks for patience: three pictures at a time.
+
 - [What the pictures can and cannot show](docs/measurements.md)
 - [Files](docs/data.md)
 

@@ -20,8 +20,9 @@ Rules for every file:
 | File | Made by | Content |
 |---|---|---|
 | `nasa/*.png` | `pictures.fetch(folder=…)` | pictures as NASA sent them |
-| `eras/early.png`, `eras/late.png` | `eras` | middle value of 18 moonless nights in 2012–14 and 2024–26 |
-| `eras/eras.json` | `eras` | the nights, and how well two halves agree |
+| `eras/early.png`, `eras/late.png` | `eras` | usual light of every cell in 2012–14 and in 2024–26: about 70 moonless nights each, the mean without the brightest and the darkest sixth |
+| `eras/eras.json` | `eras` | the nights, how sure the light is, and how much brighter the satellite reads today |
+| `eras/around.npz` | `eras` | the light around India in both periods, in cells of 8 × 8, from six nights each |
 | `osm/places.json`, `osm/sites.json`, `osm/closed.json` | `osm` | towns with their names, sites that shine at night, areas that are never shown |
 | `towns.json` | `towns` | every place with its names, its light and the light it shares with others |
 | `history/2013.npz` | `history` | one year, one night a week: for each light the slice, the brightness, seen or not |
@@ -55,19 +56,44 @@ A light is the brightest spot of one or more places: `x` and `y` are its cell in
 `light` is the mean of the 9 × 9 cells around it. The number of a light never changes once it is
 published, because the files of its river are named after it.
 
+### `eras/eras.json` (in `work/`)
+
+```json
+{
+  "made": "2026-12-26",
+  "satellite": "SNPP",
+  "early": ["2012-01-23", "…"],
+  "late": ["2024-01-02", "…"],
+  "spread": {"early": ["2012-01-23", "…"], "late": ["2024-01-10", "…"]},
+  "steady": {"factor": 1.116, "places": {"Osaka": 1.126, "Madrid": 1.034}},
+  "drawn": {"Bihar": {"bright_cells": 72831, "dark_then": 0.433, "new_light": 0.6951, "halves_disagree": 0.0011}},
+  "measured": {"Bihar": {"bright_cells": 72831, "dark_then": 0.5422, "new_light": 0.7256, "halves_disagree": 0.0011}}
+}
+```
+
+- `early` and `late` are all nights of a period. `spread` are the 33 of them that are spread evenly over
+  the months and over the sides from which the satellite looks. They are enough for the places far away
+  and, six of them, for the countries around India.
+- `steady.factor` says how much brighter places that did not grow look today (see
+  [measurements](measurements.md)). `drawn` compares the light now with the early light times this factor,
+  as the map does. `measured` compares the two as they are, like `early.png` and `late.png`.
+- For each box: how many cells are bright now (1.3 or more), the share of these that was dark then (under
+  0.5), the share of today's light that is new, and the share of bright cells that one half of the nights
+  calls new while the other half clearly does not.
+
 ### `map/map.json`
 
 ```json
 {
   "made": "2026-12-26",
-  "early": {"first": "2012-01-22", "last": "2014-12-22", "nights": 18},
-  "late": {"first": "2024-01-11", "last": "2026-04-17", "nights": 18},
+  "early": {"first": "2012-01-23", "last": "2014-12-30", "nights": 69},
+  "late": {"first": "2024-01-02", "last": "2026-04-21", "nights": 65},
   "pictures": [
-    {"name": "around", "file": "around.webp", "west": 40, "north": 60, "east": 125, "south": -15, "width": 2400, "height": 2100},
-    {"name": "india", "file": "india.webp", "west": 67.5, "north": 38.25, "east": 99, "south": 4.5, "width": 1792, "height": 1920},
-    {"name": "fine", "file": "fine.webp", "west": 67.5, "north": 38.25, "east": 99, "south": 4.5, "width": 3584, "height": 3840}
+    {"name": "around", "file": "around.webp", "west": 39.9375, "north": 60.1875, "east": 125.4375, "south": -15.1875, "width": 2432, "height": 2144},
+    {"name": "india", "file": "india.webp", "west": 67.5, "north": 38.25, "east": 99.0, "south": 4.5, "width": 1792, "height": 1920},
+    {"name": "fine", "file": "fine.webp", "west": 67.5, "north": 38.25, "east": 99.0, "south": 4.5, "width": 3584, "height": 3840}
   ],
-  "tiles": {"folder": "tiles", "size": 512, "columns": 14, "rows": 15, "west": 67.5, "north": 38.25, "degrees": 2.25}
+  "tiles": {"folder": "tiles", "size": 512, "columns": 14, "rows": 15, "west": 67.5, "north": 38.25, "degrees": 2.25, "empty": ["1-7"]}
 }
 ```
 
@@ -76,6 +102,17 @@ Each picture is grey and holds two maps, one above the other: the upper half is 
 `tiles/<row>-<column>.webp`, built in the same way, with a border of two extra cells on every side
 of both halves, so that neighbours join without a seam: 516 cells wide, 2 × 516 high. Tiles without
 light are left out and listed under `"empty"`. A grey value g stands for the light 10^((g − 0.5) / 159.3) − 1.
+
+- The upper half is already on the scale of today: the early light times `steady.factor`. Amber is the
+  smaller of the two halves, white is what the lower half has more.
+- Light under about 0.5 is the glow of the ground, thin cloud or noise. Do not draw it.
+- When cells are put together, the light of the new cell is the root of the mean of the squares. So a lone
+  lamp stays a visible point and a city does not grow. In `around`, the last step is a plain average, which
+  gives it the brightness of `india` where the two meet.
+- `around` is black inside India, except for a rim of 1.6 degrees. Lay `india` over it, blended over at most
+  that much.
+- `fine` is 7,680 rows high with both halves. Many phones take at most 4,096 in one texture, so load the
+  halves one after the other.
 
 ### `places.json`
 
