@@ -20,7 +20,7 @@ import numpy as np
 import requests
 from PIL import Image
 
-SERVER = "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi"
+SERVER = "https://gibs.earthdata.nasa.gov/wms/{}/best/wms.cgi"
 CORRECTED = "VIIRS_{}_GapFilled_BRDF_Corrected_DayNightBand_Radiance"
 
 # First and last night with a corrected picture of India. None: the satellite is still working.
@@ -120,24 +120,50 @@ def fetch(
     if night < first or (last and night > last):
         raise NoPicture(f"{satellite} has no picture of {night}")
 
-    kept = None
     name = layer.format(satellite)
+    kept = None
     if folder:
         size = f"{window.column}-{window.row}-{window.width}x{window.height}"
         kept = Path(folder) / f"{name}_{night}_{size}.png"
-        if kept.exists():
-            return _read(kept.read_bytes())
+    box = (window.west, window.south, window.east, window.north)
+    grey = ask(name, night, box, (window.width, window.height), session=session, kept=kept, tries=tries, wait=wait)[
+        ..., 0
+    ].copy()
+    if not grey.any():
+        raise NoPicture(f"{name} is empty on {night}")
+    return grey
 
-    ask = {
+
+def ask(
+    layer: str,
+    night: date,
+    box: tuple[float, float, float, float],
+    size: tuple[int, int],
+    *,
+    srs: str = "EPSG:4326",
+    session=None,
+    kept: Path | None = None,
+    tries: int = 4,
+    wait: float = 3,
+) -> np.ndarray:
+    """Any layer of NASA's map server as red, green, blue and alpha. Alpha is 0 where there is no data.
+
+    `box` is west, south, east, north, and `size` is width, height. With `kept`, the file is saved
+    there and used the next time. A picture without any data is an answer too: look at alpha.
+    """
+    if kept and kept.exists():
+        return _read(kept.read_bytes())
+    question = {
         "SERVICE": "WMS",
         "REQUEST": "GetMap",
         "VERSION": "1.1.1",
-        "LAYERS": name,
-        "SRS": "EPSG:4326",
-        "BBOX": f"{window.west!r},{window.south!r},{window.east!r},{window.north!r}",
-        "WIDTH": window.width,
-        "HEIGHT": window.height,
+        "LAYERS": layer,
+        "SRS": srs,
+        "BBOX": ",".join(repr(edge) for edge in box),
+        "WIDTH": size[0],
+        "HEIGHT": size[1],
         "FORMAT": "image/png",
+        "TRANSPARENT": "TRUE",
         "TIME": night.isoformat(),
     }
     problem = ""
@@ -146,31 +172,33 @@ def fetch(
             time.sleep(wait * attempt)
         try:
             with _turn():
-                reply = (session or requests).get(SERVER, params=ask, timeout=120)
+                reply = (session or requests).get(SERVER.format(srs.lower().replace(":", "")), params=question, timeout=120)
             if reply.status_code != 200:
                 problem = f"the server answered {reply.status_code}"
                 continue
-            grey = _read(reply.content)
+            picture = _read(reply.content)
         except (requests.RequestException, OSError, SyntaxError) as error:
             problem = f"{type(error).__name__}: {error}"
             continue
-        if grey.shape != (window.height, window.width):
-            problem = f"asked for {window.width}x{window.height}, got {grey.shape[1]}x{grey.shape[0]}"
+        if picture.shape[:2] != (size[1], size[0]):
+            problem = f"asked for {size[0]}x{size[1]}, got {picture.shape[1]}x{picture.shape[0]}"
             continue
-        if not grey.any():
-            raise NoPicture(f"{name} is empty on {night}")
         if kept:
             kept.parent.mkdir(parents=True, exist_ok=True)
             part = kept.with_suffix(f".{os.getpid()}.part")
             part.write_bytes(reply.content)
             part.replace(kept)
-        return grey
-    raise NoPicture(f"{name} on {night}: {problem}")
+        return picture
+    raise NoPicture(f"{layer} on {night}: {problem}")
 
 
 @contextmanager
-def _turn(places: int = 3):
-    """NASA asks everyone to stay under 50 Mbit/s: three downloads at a time on this computer."""
+def _turn():
+    """NASA asks everyone to stay under 50 Mbit/s: three downloads at a time on this computer.
+
+    LIT_DOWNLOADS changes the number, for example to 1 when several machines share the work.
+    """
+    places = int(os.environ.get("LIT_DOWNLOADS") or 3)
     while True:
         for place in range(places):
             with open(Path(tempfile.gettempdir()) / f"lit-since-download-{place}", "w") as door:
@@ -185,7 +213,7 @@ def _turn(places: int = 3):
 
 def _read(content: bytes) -> np.ndarray:
     with Image.open(io.BytesIO(content)) as picture:
-        return np.asarray(picture.convert("RGBA"))[..., 0].copy()
+        return np.asarray(picture.convert("RGBA"))
 
 
 def fresh(grey: np.ndarray, earlier: list[np.ndarray]) -> np.ndarray:

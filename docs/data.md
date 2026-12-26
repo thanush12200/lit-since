@@ -39,6 +39,22 @@ Rules for every file:
 | `changes.json` | `changes` | what became darker or brighter, and why |
 | `wallpaper/*.jpg` | `lastnight` | last night's photo for the lock screen |
 
+### `towns.json` (in `work/`)
+
+```json
+{
+  "made": "2026-12-26",
+  "lights": [{"id": 236, "lat": 15.2688, "lon": 76.3879, "x": 2022, "y": 5229, "light": 24.45,
+              "state": "Karnataka", "name": "Hosapete", "places": [1269935]}],
+  "places": [{"id": 1269935, "name": "Hosapete", "kannada": "ಹೊಸಪೇಟೆ", "hindi": "होसपेट", "other": ["Hospet"],
+              "state": "Karnataka", "lat": 15.2695, "lon": 76.3871, "people": 206167, "light": 236}]
+}
+```
+
+A light is the brightest spot of one or more places: `x` and `y` are its cell in the window `INDIA`,
+`light` is the mean of the 9 × 9 cells around it. The number of a light never changes once it is
+published, because the files of its river are named after it.
+
 ### `map/map.json`
 
 ```json
@@ -57,8 +73,9 @@ Rules for every file:
 
 Each picture is grey and holds two maps, one above the other: the upper half is the light of
 2012–14, the lower half the light of 2024–26. `width` and `height` are those of one half. A tile is
-`tiles/<row>-<column>.webp`, built in the same way; tiles without light are left out and listed
-under `"empty"`. A grey value g stands for the light 10^((g − 0.5) / 159.3) − 1.
+`tiles/<row>-<column>.webp`, built in the same way, with a border of two extra cells on every side
+of both halves, so that neighbours join without a seam: 516 cells wide, 2 × 516 high. Tiles without
+light are left out and listed under `"empty"`. A grey value g stands for the light 10^((g − 0.5) / 159.3) − 1.
 
 ### `places.json`
 

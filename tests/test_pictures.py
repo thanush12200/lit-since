@@ -9,7 +9,7 @@ import pytest
 import requests
 from PIL import Image
 
-from pipeline.pictures import CAP, CELL, INDIA, NoPicture, Window, fetch, fresh, light, to_grey
+from pipeline.pictures import CAP, CELL, INDIA, NoPicture, Window, ask, fetch, fresh, light, to_grey
 
 
 def png(grey):
@@ -24,9 +24,11 @@ class Server:
     def __init__(self, *answers):
         self.answers = list(answers)
         self.asked = []
+        self.addresses = []
 
     def get(self, url, params, timeout):
         self.asked.append(params)
+        self.addresses.append(url)
         answer = self.answers.pop(0)
         if isinstance(answer, Exception):
             raise answer
@@ -165,7 +167,26 @@ def test_a_steady_cell_among_changed_neighbours_is_fresh_and_no_data_never_is():
     assert seen[4, 4] and not seen[8, 8]
 
 
-def test_never_more_than_three_pictures_are_asked_for_at_the_same_time():
+def test_any_layer_can_be_asked_for_with_its_colours_and_its_empty_cells():
+    colours = np.zeros((2, 3, 4), np.uint8)
+    colours[0] = [10, 20, 30, 255]
+    file = io.BytesIO()
+    Image.fromarray(colours).save(file, "PNG")
+    server = Server((200, file.getvalue()))
+    box = (7458406, -251922, 10964970, 7336642)
+    got = ask("VIIRS_NOAA21_DayNightBand", date(2026, 12, 25), box, (3, 2), srs="EPSG:3857", session=server)
+    assert np.array_equal(got, colours)
+    asked = server.asked[0]
+    assert (asked["SRS"], asked["TRANSPARENT"], asked["WIDTH"], asked["HEIGHT"]) == ("EPSG:3857", "TRUE", 3, 2)
+    assert asked["BBOX"] == "7458406,-251922,10964970,7336642"
+    assert "epsg3857" in server.addresses[0]
+
+
+@pytest.mark.parametrize("setting, most", [(None, 3), ("1", 1)])
+def test_only_a_few_pictures_are_asked_for_at_the_same_time(monkeypatch, setting, most):
+    if setting:
+        monkeypatch.setenv("LIT_DOWNLOADS", setting)
+
     class Slow:
         lock, now, most = threading.Lock(), 0, 0
 
@@ -183,7 +204,7 @@ def test_never_more_than_three_pictures_are_asked_for_at_the_same_time():
     server = Slow()
     with ThreadPoolExecutor(12) as threads:
         list(threads.map(lambda _: fetch("SNPP", date(2026, 2, 17), SMALL, session=server), range(12)))
-    assert server.most == 3
+    assert server.most == most
 
 
 @pytest.mark.network
