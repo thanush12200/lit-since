@@ -2,7 +2,7 @@ name: Tests
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "try-*"] # a push to try-something tests unfinished work here instead of on a laptop
 permissions:
   contents: read
 concurrency:
