@@ -1,0 +1,217 @@
+@font-face {
+  font-family: Anek;
+  src: url('@fontsource-variable/anek-latin/files/anek-latin-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --amber: #ff8900;
+  --white: #fdf9ff;
+  background: #000;
+  color: #efe6dc;
+  font: 500 clamp(21px, 5.9vw, 29px) / 1.18 Anek, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The page itself never moves. Fingers belong to the globe. */
+html,
+body {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+main,
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+main {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The still picture lies under the canvas, which hides it as soon as it has something to show. It is
+   framed like the start position in frames.ts, so that nothing jumps: --lens is the focal length.
+   "npm run stills" prints these numbers. */
+.still {
+  --high: 1vh;
+  --lens: min(402.67vw, 265.95 * var(--high) - 425.53px);
+  position: absolute;
+  left: calc(51vw - 0.170456 * var(--lens));
+  top: calc(79.10 * var(--high) - 118.56px - 0.300902 * var(--lens));
+  width: calc(0.334228 * var(--lens));
+  pointer-events: none;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .still {
+    --lens: min(212.97vw, 211.09 * var(--high));
+    left: calc(51vw - 0.386562 * var(--lens));
+    top: calc(75.64 * var(--high) - 0.358327 * var(--lens));
+    width: calc(0.757964 * var(--lens));
+  }
+}
+
+@supports (height: 1dvh) {
+  .still {
+    --high: 1dvh;
+  }
+}
+
+canvas {
+  display: block;
+  opacity: 0;
+  cursor: grab;
+}
+
+canvas:active {
+  cursor: grabbing;
+}
+
+[data-state='ready'] canvas {
+  opacity: 1;
+  transition: opacity 0.7s;
+}
+
+[data-state='film'] canvas {
+  opacity: 1;
+}
+
+.words {
+  position: absolute;
+  left: max(22px, env(safe-area-inset-left));
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  max-width: 460px;
+  pointer-events: none;
+}
+
+.words p {
+  margin: 0 0 4px;
+}
+
+/* Letters stay readable above a bright city. */
+.words p,
+.words .line {
+  text-shadow: 0 0 2px #000, 0 0 6px #000, 0 0 14px #000;
+}
+
+.words p span {
+  display: block;
+  transition: opacity 0.6s;
+}
+
+.amber {
+  color: var(--amber);
+}
+
+.white {
+  color: var(--white);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  visibility: hidden;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+[data-state='film'] .line,
+[data-state='ready'] .line {
+  visibility: visible;
+}
+
+.line input {
+  --now: 1;
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  color: inherit;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.line input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: currentColor;
+}
+
+.line input::-moz-range-track {
+  height: 2px;
+  background: currentColor;
+}
+
+.line input::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -11px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--amber), var(--white) calc(var(--now) * 100%));
+  -webkit-appearance: none;
+}
+
+.line input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--amber), var(--white) calc(var(--now) * 100%));
+}
+
+.line input:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -8px;
+}
+
+.dark .still,
+.dark .words {
+  animation: late 0.8s 2.5s both;
+}
+
+@keyframes late {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-words='none'] .words span,
+[data-words='amber'] .white {
+  opacity: 0;
+}
+
+.report {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: 14px;
+  max-height: 80%;
+  margin: 0;
+  overflow: auto;
+  font: 14px / 1.3 system-ui, sans-serif;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state='ready'] canvas {
+    transition-duration: 1.5s;
+  }
+}

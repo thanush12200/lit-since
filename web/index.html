@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lit Since</title>
+    <meta name="description" content="India at night. Amber: lit by 2014. White: lit since." />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="data/map/map.json" as="fetch" crossorigin />
+    <script>
+      // The opening begins in the dark. If the globe is not there in time, the still picture comes up.
+      if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.className = 'dark'
+      }
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <picture>
+        <source media="(min-aspect-ratio: 1/1)" srcset="/src/still-wide.webp" />
+        <img
+          class="still"
+          src="/src/still-tall.webp"
+          alt="India at night from space, under the curve of the horizon. Old lights are amber, newer ones are white."
+        />
+      </picture>
+      <canvas></canvas>
+    </main>
+    <div class="words">
+      <p><span class="amber">Amber: lit by 2014.</span> <span class="white">White: lit since.</span></p>
+      <div class="line">
+        <span>2012–14</span>
+        <input type="range" min="0" max="1" step="0.001" value="1" aria-label="Time, from 2012–14 to now" />
+        <span>now</span>
+      </div>
+    </div>
+  </body>
+</html>

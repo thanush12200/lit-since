@@ -3,10 +3,10 @@
 India at night, 2012 to today. When did the lights come on in your town?
 
 NASA's weather satellites have photographed every town in India on every clear night since 2012.
-This project turns those pictures into one map: amber was already lit in 2012, white came later.
+This project turns those pictures into one map: amber was lit by 2014, white came later.
 
 It is being built. The programs that make the map, the list of towns, the history and the photo of last
-night work. The website is next.
+night work, and the website shows the globe. The search for a town is next.
 
 ## Run it
 
@@ -29,6 +29,31 @@ patience: three pictures at a time.
 - [What the pictures can and cannot show](docs/measurements.md)
 - [Files](docs/data.md)
 
+## The website
+
+A globe at night, drawn with WebGL2 and without a map library. For every pixel a ray meets the Earth,
+finds its latitude and longitude there and reads the light. It needs Node 24.
+
+```bash
+cd web
+npm ci
+npm run dev                                                     # http://127.0.0.1:5173
+npm test                                                        # the mathematics
+npx playwright install chromium && npm run test:browser         # the page, with a map made up for the test
+```
+
+`npm run dev` shows the globe when the files of the map are in `web/public/data/map` (see
+[Files](docs/data.md)). Without them, without WebGL2 or without JavaScript a still picture stays.
+`npm run stills` takes that picture again. Do so when the map, the colours or the start position change.
+
+| Address | Shows |
+|---|---|
+| `?view=down`, `?view=low` | other start positions: straight from above, and a low flight from the south |
+| `?at=25.6,85.1,300` | a place, with 300 km across the shorter side of the window |
+| `?film=2.5` | the opening, stopped after 2.5 seconds |
+| `?fps` | how long the pictures take, their resolution and the name of the graphics chip |
+| `?bench` | a flight of 20 seconds. The result is JSON, on the page and in `window.__bench` |
+
 ## Credits
 
 Night pictures: NASA Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and
@@ -40,7 +65,7 @@ Names and places: © [OpenStreetMap](https://www.openstreetmap.org/copyright) co
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); [Wikidata](https://www.wikidata.org/),
 CC0. The files `places.json` and `spellings.json` are offered under the ODbL 1.0 again.
 
-The date on the wallpaper is set in Anek Latin by The Anek Project Authors, under the SIL Open Font
-License (`pipeline/fonts/OFL.txt`).
+The website and the date on the wallpaper are set in Anek Latin by The Anek Project Authors, under the
+SIL Open Font License 1.1 ([text](web/public/licences/anek.txt)).
 
 Code: MIT.
