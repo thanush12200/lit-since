@@ -59,7 +59,7 @@ export class Stock {
    * be light, and that picture weighs more than all the rest.
    */
   ask(view: View, screen: Screen, ratio: number, first: boolean): void {
-    if (!first && nearestGround(view, screen) / screen.lens / ratio < COARSE && !this.failed.has('fine')) {
+    if (!first && !this.asked.has('fine') && nearestGround(view, screen) / screen.lens / ratio < COARSE) {
       // Without "fine" the globe still works, only softer.
       this.fetch('fine').then(this.changed, () => this.failed.add('fine'))
     }

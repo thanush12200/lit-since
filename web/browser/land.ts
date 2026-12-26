@@ -4,11 +4,14 @@ import type { MapFile, Picture } from '../src/map'
 
 // A made-up land for the tests. On every full degree from 9 to 36 N and from 68 to 97 E stands a town.
 // Where the sum of the two numbers is even, the town was lit in 2012 already. The others came later.
-// One more stands right on the western rim of the picture of India.
+// Two more stand between them: one right on the western rim of the picture of India, and one that has
+// grown. A bit less than half of its light was there in 2012.
 
 export const HARBOUR = { lat: 24.5, lon: 67.5 }
+export const GROWN = { lat: 21.5, lon: 79.5 }
 
 const TOWN = 22 // nW in the middle of a town
+const GREW = 0.45 // so much of the light of GROWN is old
 const WIDE = 0.045 // degrees
 
 const old = (lat: number, lon: number) => (lat + lon) % 2 === 0
@@ -17,7 +20,7 @@ function light(lat: number, lon: number, now: boolean): number {
   const lamp = (y: number, x: number) => TOWN * Math.exp(-((lat - y) ** 2 + (lon - x) ** 2) / (2 * WIDE * WIDE))
   const [y, x] = [Math.round(lat), Math.round(lon)]
   const town = y >= 9 && y <= 36 && x >= 68 && x <= 97 && (now || old(y, x))
-  return (town ? lamp(y, x) : 0) + lamp(HARBOUR.lat, HARBOUR.lon)
+  return (town ? lamp(y, x) : 0) + lamp(HARBOUR.lat, HARBOUR.lon) + lamp(GROWN.lat, GROWN.lon) * (now ? 1 : GREW)
 }
 
 /** Two maps one above the other, 2012-14 and today, as a PNG in shades of grey. */

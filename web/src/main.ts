@@ -184,8 +184,8 @@ class App implements Globe {
 
   /** ?at=25.6,85.1,300 opens with 300 km across the shorter side of the window. */
   private go(at: string | null) {
-    const [lat, lon, across] = (at ?? '').split(',').map(Number)
-    if (lat === undefined || lon === undefined || !across) return
+    const [lat = NaN, lon = NaN, across = NaN] = (at ?? '').split(',').map(Number)
+    if (!Number.isFinite(lat + lon + across) || across <= 0) return
     const { width, height, lens } = this.screen
     const distance = (across * lens) / Math.min(width, height)
     this.camera = limit({ ...this.camera, lat, lon, distance }, this.screen)

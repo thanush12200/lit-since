@@ -24,7 +24,7 @@ TILE, BORDER = 512, 2
 STRIP = 512  # rows held in memory at once
 NOTHING = 0.5  # less light than this is the glow of the ground, or noise
 RIM = 1.6  # degrees of India in the wide picture. The website blends it with India's own over one degree
-LARGEST = {"around": 430_000, "india": 250_000, "fine": 1_300_000, "tiles": 45_000}  # bytes
+LARGEST = {"around": 430_000, "india": 370_000, "fine": 1_300_000, "tiles": 45_000}  # bytes
 QUALITIES = range(1, 81)  # above 80 the files grow fast and the eye sees no difference
 
 

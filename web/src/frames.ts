@@ -3,10 +3,14 @@ import { horizonAbove, type Screen, toScreen } from './globe'
 
 export type Name = 'start' | 'down' | 'low'
 
-/** Pixels at the bottom of an upright window that belong to the words and the line of time. */
+/** Pixels at the bottom of the window that belong to the words and the line of time. */
 export const CONTROLS = 140
-/** Free pixels between them and the south of India. */
+/** Free pixels between them and India. */
 export const GAP = 12
+/** Whether the words stand below India. In a wide window they stand beside it. style.css has the same rule. */
+export const below = (width: number, height: number): boolean => width < 1.3 * height
+/** Where the words of a wide window end, with the gap. */
+export const beside = (width: number): number => 22 + Math.min(380, 0.48 * width) + GAP
 
 type Point = [lat: number, lon: number]
 
@@ -66,12 +70,13 @@ export function edges(name: Name, tall: boolean) {
 
 /** The camera and the lens for a view, so that its edges fit into the window. */
 export function frame(name: Name, width: number, height: number): { camera: Camera; screen: Screen } {
-  const tall = width < height
-  const { camera, above, left, right, top, bottom } = edges(name, tall)
-  const room = height * (1 - above) - (tall ? CONTROLS + GAP : 0.05 * height)
+  const { camera, above, left, right, top, bottom } = edges(name, width < height)
+  const under = below(width, height)
+  const room = height * (1 - above) - (under ? CONTROLS + GAP : 0.05 * height)
   const lens = Math.min((0.92 * width) / (right - left), room / (bottom - top))
   const rest = room - lens * (bottom - top)
-  const x = 0.51 * width - (lens * (left + right)) / 2
+  const middle = 0.51 * width - (lens * (left + right)) / 2
+  const x = under ? middle : Math.max(middle, Math.min(beside(width) - lens * left, 0.97 * width - lens * right))
   const y = above * height + 0.78 * rest - lens * top
   return { camera, screen: { width, height, lens, x, y } }
 }

@@ -77,6 +77,29 @@ export async function look(page: Page, clip: { x: number; y: number; width: numb
   }, picture)
 }
 
+/** Where the middle of a light lies in the window: the mean place of what shines in a square around x, y. */
+export async function middle(page: Page, x: number, y: number, half = 30): Promise<{ x: number; y: number }> {
+  const clip = { x: Math.round(x) - half, y: Math.round(y) - half, width: 2 * half, height: 2 * half }
+  const picture = (await page.screenshot({ clip })).toString('base64')
+  const [right, down] = await page.evaluate(async (base64) => {
+    const image = new Image()
+    image.src = `data:image/png;base64,${base64}`
+    await image.decode()
+    const pen = new OffscreenCanvas(image.width, image.height).getContext('2d')!
+    pen.drawImage(image, 0, 0)
+    const { data } = pen.getImageData(0, 0, image.width, image.height)
+    const sum = [0, 0, 0]
+    for (let i = 0; i < data.length; i += 4) {
+      const [column, row] = [(i / 4) % image.width, Math.floor(i / 4 / image.width)]
+      sum[0]! += data[i]! * (column + 0.5)
+      sum[1]! += data[i]! * (row + 0.5)
+      sum[2]! += data[i]!
+    }
+    return [sum[0]! / sum[2]!, sum[1]! / sum[2]!] as const
+  }, picture)
+  return { x: clip.x + right, y: clip.y + down }
+}
+
 /** The view that ?at=lat,lon,across opens in a window. */
 export function at(page: Page, lat: number, lon: number, across: number): { view: View; screen: Screen; address: string } {
   const { width, height } = page.viewportSize()!

@@ -10,7 +10,7 @@
   --white: #fdf9ff;
   background: #000;
   color: #efe6dc;
-  font: 500 clamp(21px, 5.9vw, 29px) / 1.18 Anek, system-ui, sans-serif;
+  font: 500 clamp(21px, min(5.9vw, 6vh), 29px) / 1.18 Anek, system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -55,10 +55,21 @@ main {
 
 @media (min-aspect-ratio: 1/1) {
   .still {
-    --lens: min(212.97vw, 211.09 * var(--high));
-    left: calc(51vw - 0.386562 * var(--lens));
-    top: calc(75.64 * var(--high) - 0.358327 * var(--lens));
+    --lens: min(212.97vw, 223.09 * var(--high) - 364.61px);
+    left: calc(51vw - 0.433905 * var(--lens));
+    top: calc(79.54 * var(--high) - 118.56px - 0.358327 * var(--lens));
     width: calc(0.757964 * var(--lens));
+  }
+}
+
+/* Here the words stand beside India, not below. */
+@media (min-aspect-ratio: 13/10) {
+  .still {
+    --lens: min(212.97vw, 211.09 * var(--high));
+    --middle: 51vw - 0.000151 * var(--lens);
+    --beside: min(34px + min(380px, 48vw) + 0.215839 * var(--lens), 97vw - 0.216141 * var(--lens));
+    left: calc(max(var(--middle), var(--beside)) - 0.433753 * var(--lens));
+    top: calc(75.64 * var(--high) - 0.358327 * var(--lens));
   }
 }
 
@@ -94,6 +105,25 @@ canvas:active {
   bottom: max(14px, env(safe-area-inset-bottom));
   max-width: 460px;
   pointer-events: none;
+  isolation: isolate;
+}
+
+@media (min-aspect-ratio: 13/10) {
+  .words {
+    right: auto;
+    width: calc(22px + min(380px, 48vw) - max(22px, env(safe-area-inset-left)));
+  }
+}
+
+/* The ground behind the words is dark, so that they can be read above a bright city too. */
+.words::before {
+  content: '';
+  position: absolute;
+  inset: -60px -70px -40px -40px;
+  z-index: -1;
+  background: rgb(0 0 0 / 0.8);
+  mask: linear-gradient(transparent, #000 60px), linear-gradient(to left, transparent, #000 70px);
+  mask-composite: intersect;
 }
 
 .words p {
@@ -177,9 +207,16 @@ canvas:active {
   background: color-mix(in srgb, var(--amber), var(--white) calc(var(--now) * 100%));
 }
 
-.line input:focus-visible {
-  outline: 2px solid var(--white);
-  outline-offset: -8px;
+.line input {
+  outline: none;
+}
+
+.line:not(.held) input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px #000, 0 0 0 7px var(--white);
+}
+
+.line:not(.held) input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px #000, 0 0 0 7px var(--white);
 }
 
 .dark .still,

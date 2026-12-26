@@ -17,9 +17,12 @@ export class Line {
       this.show(share < 0.03 ? 0 : share > 0.97 ? 1 : share)
       moved(this.now)
     }
+    // A browser takes the focus that code has set for one of the keyboard, and would draw a ring.
+    for (const over of ['keydown', 'blur']) this.input.addEventListener(over, () => root.classList.remove('held'))
     root.addEventListener('pointerdown', (event) => {
       if (event.button !== 0) return
       event.preventDefault()
+      root.classList.add('held')
       this.input.focus({ preventScroll: true })
       root.setPointerCapture(event.pointerId)
       take(event)

@@ -3,7 +3,7 @@
 India at night, 2012 to today. When did the lights come on in your town?
 
 NASA's weather satellites have photographed every town in India on every clear night since 2012.
-This project turns those pictures into one map: amber was lit by 2014, white came later.
+This project turns those pictures into one map: amber is the light of 2012–14, white is what was added since.
 
 It is being built. The programs that make the map, the list of towns, the history and the photo of last
 night work, and the website shows the globe. The search for a town is next.

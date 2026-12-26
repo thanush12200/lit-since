@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { viewOf } from '../src/camera'
-import { CONTROLS, frame, type Name } from '../src/frames'
+import { below, beside, CONTROLS, frame, type Name } from '../src/frames'
 import { horizonAbove, seen, toScreen } from '../src/globe'
 
 const windows = {
@@ -10,12 +10,18 @@ const windows = {
   'very small phone': [320, 568],
   'tablet upright': [768, 1024],
   'square': [900, 900],
+  'nearly square': [1000, 800],
   'laptop': [1440, 900],
   'large screen': [1920, 1080],
   'phone on its side': [844, 390],
+  'small phone on its side': [667, 375],
+  'tablet on its side': [1024, 768],
+  'low laptop': [1280, 640],
   'very wide': [2560, 1080],
 } as const
 
+/** The west coast from Diu to the southern tip. */
+const coast = [[20.7, 70.9], [19, 72.8], [15.4, 73.8], [12.9, 74.8], [9.97, 76.2], [8.07, 77.55]] as const
 const ends = { west: [23.7, 68.1], east: [28.2, 97.4], south: [8.07, 77.55], north: [37.1, 74.5] } as const
 
 function look(name: Name, width: number, height: number) {
@@ -44,8 +50,12 @@ describe.each(Object.entries(windows))('the first view on %s', (_, [width, heigh
   })
 
   it('does not hide the south of India behind the words', () => {
-    const free = width < height ? CONTROLS : 0.04 * height
-    expect(at(ends.south).y).toBeLessThan(height - free)
+    if (below(width, height)) return expect(at(ends.south).y).toBeLessThan(height - CONTROLS)
+    expect(at(ends.south).y).toBeLessThan(0.96 * height)
+    for (const place of coast) {
+      const spot = at(place)
+      if (spot.y > height - CONTROLS) expect(spot.x).toBeGreaterThan(beside(width))
+    }
   })
 })
 
