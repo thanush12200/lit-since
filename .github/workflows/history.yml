@@ -3,6 +3,9 @@ name: History
 # Started by hand. One job reads NASA's weekly pictures of one year, the last one joins the years.
 # The release "history" holds the list of lights and every finished year: docs/data.md says how to
 # prepare it. A year that is in the release is not done again.
+#
+# Only for a private repository. The list has the positions of lights that nobody has named yet, and one of
+# them could be a place that must not be shown. In a public repository everybody can load the release.
 on:
   workflow_dispatch:
     inputs:
@@ -23,6 +26,7 @@ env:
 jobs:
   year:
     name: ${{ matrix.year }}
+    if: github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -59,7 +63,7 @@ jobs:
 
   join:
     needs: year
-    if: ${{ !cancelled() }} # one year that failed must not cost the others
+    if: ${{ !cancelled() && github.event.repository.private }} # one year that failed must not cost the others
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
