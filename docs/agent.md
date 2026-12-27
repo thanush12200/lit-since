@@ -90,6 +90,8 @@ them, where every name is wrong. This is what each version did, with the same mo
 | The model calls every tool itself, three rounds | 2, 2, 3 | 2, 2, 1 | 1, 1, 1 |
 | The program looks things up, the model only decides, two rounds | 3, 5 | 0, 0 | 2, 0 |
 | The same, and the model thinks first, one round | 5 | 0 | 0 |
+| The same after a review, three rounds | 3, 3, 4 | 0, 0, 0 | 2, 2, 1 |
+| The same, and a missing year is no reason to give up, three rounds | 5, 5, 5 | 0, 0, 0 | 0, 0, 0 |
 | `careful`, a program without a model | 5 | 0 | 0 |
 
 In the hills every version gave up in the end, as it should.
@@ -99,6 +101,11 @@ one. It compared years and forgot the distance: it named a cement works 1.6 km a
 light lies inside another one whose year fits too. In the empty hills it wanted to answer with an economic corridor in
 another country, and the checks refused that. The model is good at judging what lies before it, and bad at planning a
 search. So the program does the searching now.
+
+One round says little. The version that thinks knew all five in its first one, and three or four of them in the next
+three. It took the years of the light for something that has to be proven. So it looked for the opening of a factory
+on Wikipedia, found nothing, and gave up, although the factory stood right there in its records. Now the instructions
+say that most records have no year, and that a search that finds nothing says nothing against them.
 
 Five places prove nothing. They are also easier than the test, because the atlas has the right record for each of them.
 They only showed what to change next.
@@ -127,7 +134,7 @@ there. The results are published in every case.
 - The person who wrote the rules of the programs and the instructions of the agent had read the proven answers
   of all lights before, also of the 40, and had seen what the two programs say about 55 of them. Nothing was
   changed after that because of what was seen there. What was still changed are mistakes that a reviewer found
-  who had not seen these answers.
+  who had not seen these answers, and the instruction about missing years, because of the practice places.
 - Lights that nobody could name are not in it. There the agent would be needed most, and there it may be worse.
 - Two in five of the named lights are roads. That is why `careful` knows roads, although the first plan had only
   `nearest`.
