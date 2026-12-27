@@ -1,0 +1,38 @@
+name: Website
+
+# Puts the photographs of last night on https://thanush.app/lit-since/last-night/. pipeline/morning.py
+# starts it after every new photograph.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: website
+  queue: max
+
+jobs:
+  online:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+      pages: write
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v5
+      - name: Take the photographs from their branch
+        run: |
+          mkdir -p site/last-night
+          git fetch --quiet --depth 1 origin last-night
+          git archive FETCH_HEAD | tar -x -C site/last-night
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        id: first
+        continue-on-error: true
+      - uses: actions/deploy-pages@v5 # GitHub Pages has a bad minute now and then
+        if: steps.first.outcome == 'failure'

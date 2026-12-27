@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 from datetime import datetime
 
@@ -52,6 +53,15 @@ def start(monkeypatch, tmp_path):
     for name in ("AUTHOR", "COMMITTER"):
         monkeypatch.setenv(f"GIT_{name}_NAME", "test")
         monkeypatch.setenv(f"GIT_{name}_EMAIL", "test@example.org")
+    # Stands for GitHub's command: it notes what it was asked, and which photographs were there by then.
+    gh, asked = tmp_path / "tools" / "gh", tmp_path / "asked"
+    gh.parent.mkdir()
+    gh.write_text(f"""#!/bin/sh
+echo "$* | $(git -C '{remote}' ls-tree --name-only last-night | grep jpg | xargs)" >>'{asked}'
+[ -z "$GH_FAILS" ] || {{ echo "HTTP 502" >&2; exit 1; }}
+""")
+    gh.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{gh.parent}:{os.environ['PATH']}")
     clock, copies = Clock(), []
 
     def run(*looks, arguments=()):
@@ -69,6 +79,7 @@ def start(monkeypatch, tmp_path):
         return code
 
     run.remote, run.clock = remote, clock
+    run.asked = lambda: asked.read_text().splitlines() if asked.exists() else []
     return run
 
 
@@ -84,6 +95,23 @@ def test_the_photographs_are_published_on_their_own_branch(start):
     assert start(BOTH) == 0
     assert names(start) == ["last-night.json", "mac.jpg", "mornings.json", "phone.jpg", "small.jpg"]
     assert published(start, "phone.jpg") == "phone.jpg of 2026-12-26 at 1"
+
+
+def test_the_website_gets_every_photograph_as_soon_as_it_is_there(start):
+    start(["phone.jpg", "small.jpg"], BOTH, arguments=["--until", "07:00"])
+    assert start.asked() == [
+        "workflow run deploy.yml | phone.jpg small.jpg",
+        "workflow run deploy.yml | mac.jpg phone.jpg small.jpg",
+    ]
+    start()
+    assert len(start.asked()) == 2, "nothing was new"
+
+
+def test_the_photographs_stay_when_the_website_cannot_be_asked(start, monkeypatch, capfd):
+    monkeypatch.setenv("GH_FAILS", "1")
+    assert start(BOTH) == 0
+    assert "phone.jpg" in names(start)
+    assert "HTTP 502" in capfd.readouterr().out
 
 
 def test_the_branch_has_no_history(start):

@@ -405,7 +405,7 @@ enough. The photo is made from these layers of NASA's map server:
 
 **Every morning** `.github/workflows/morning.yml` runs `python -m pipeline.morning` ([how it starts in
 time](morning.md)). It puts each new photo on the branch `last-night` as soon as it is there, together with `last-night.json`
-and `mornings.json`. The branch holds nothing else and has no history, because a year of photos would
+and `mornings.json`. From there `deploy.yml` takes these files to `last-night/` on the website. The branch holds nothing else and has no history, because a year of photos would
 weigh 800 MB. `mornings.json` tells when each photo came, in Indian time:
 
 ```json

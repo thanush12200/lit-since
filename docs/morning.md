@@ -31,11 +31,23 @@ on to 09:13, for days on which NASA is late, and to the next morning. That takes
 - **It cannot race.** When a room lets it through too early, it stops. Without that, a missing wait timer
   would make it start itself every few seconds.
 
-The rooms are settings of the repository, so a copy needs them once:
+## Where a phone finds the photo
+
+At <https://thanush.app/lit-since/last-night/phone.jpg>, about two minutes after it is made. A phone could also load
+it from the branch, at raw.githubusercontent.com, but [several networks in India have blocked that
+address](https://torrentfreak.com/site-blocking-fallout-keeps-github-unusable-for-some-indians/). So `deploy.yml`
+puts each new photo on GitHub Pages.
+
+## In a copy of this repository
+
+The rooms and the website are settings, which a copy needs once:
 
 ```bash
 python -m pipeline.alarm rooms
+gh api --method POST 'repos/{owner}/{repo}/pages' --field build_type=workflow
 ```
+
+## How it was tried
 
 `tests/test_alarm.py` plays 60 days of this with a timer that comes up to 17 hours late or not at all. The
 first ring was never later than 05:27. When one run in fifty dies, the clock still rang in time on 57 of 60

@@ -2,8 +2,8 @@
 
     python -m pipeline.morning [--until 07:15]
 
-Runs pipeline.lastnight and puts every new photograph on the branch last-night at once, from where the
-phone and the website load it. The branch holds only these files and has no history. A night that is
+Runs pipeline.lastnight and puts every new photograph on the branch last-night at once, from where
+deploy.yml takes it to the website. The branch holds only these files and has no history. A night that is
 there already is not made again, so this may be started as often as one likes. If a photograph is still
 missing at the end, the exit code is 3.
 """
@@ -54,6 +54,13 @@ def publish(folder: Path, title: str) -> None:
     git("push", "--quiet", "--force", "origin", f"{commit}:refs/heads/{BRANCH}")
 
 
+def renew_website() -> None:
+    """The photograph is on its branch already, so a website that cannot be asked now is no reason to stop."""
+    asked = subprocess.run(["gh", "workflow", "run", "deploy.yml"], capture_output=True, text=True)
+    if asked.returncode:
+        print(f"the website does not have the new photograph: {asked.stderr.strip()}")
+
+
 def photographs(folder: Path, night: date) -> list[str]:
     """Those of this night that are in the folder."""
     facts = folder / "last-night.json"
@@ -86,6 +93,7 @@ def main(arguments: list[str] | None = None) -> int:
         if new := [name for name in files if name not in published]:
             note(folder, india_now(), new)
             publish(folder, f"The night of {night}")
+            renew_website()
             published = files
         if wanted <= set(published):
             break
