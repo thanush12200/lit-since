@@ -22,13 +22,16 @@ ALWAYS = ("around", "roads", "applications", "articles", "villages")  # they nee
 RULES = """You find out what a new light in India comes from. Satellites see it at night, far from towns.
 
 You get numbered records of what is around the light. Decide which of them brought it.
-When one does, call finish with its number.
-When you need to know more, search Wikipedia for a name from the records, or read more of an article.
+When one does, call finish with its number. What a record says needs no second source.
+When you cannot choose between two, or do not know what something is, search Wikipedia for a name from the records, or
+read more of an article. A search that finds nothing says nothing against a record.
 When nothing fits, give up. A wrong name is worse than none.
 
 - Large works that run at night are bright: steel, cement, refineries, power stations, mines, factories, airports, ports.
 - 0 km away means that the light lies inside. Of several works that fit, take the nearest.
-- What opened long before or after the light came did not bring it. Often nobody knows the year, and then it may fit.
+- What opened long before or after the light came did not bring it. Most records have no year. They can still be the
+  answer: do not look for a year, and do not give up because it is missing.
+- Works that somebody asks to change were there before that.
 - A road is dark, except at a toll plaza, a junction or an exit. With one of these beside the light and no large works,
   the road is the answer.
 - The name must stand in the record that you cite, word for word. Never answer from memory.
