@@ -1,0 +1,3599 @@
+{
+  "lights": [
+    {
+      "id": 100085,
+      "name": "Kia car factory",
+      "kind": "factory",
+      "answer": "A car factory",
+      "land": "fields",
+      "about": "Kia builds cars here. Only 14 months after building began, the first test cars were made. The first car for sale in India left the plant in August 2019. More than 300 robots work in the press, body and paint shops.",
+      "lat": 14.1617,
+      "lon": 77.621,
+      "map": "https://www.openstreetmap.org/way/996559461",
+      "building_began": "2017-11",
+      "opened": "2019-08",
+      "order": 1,
+      "sources": [
+        {
+          "publisher": "The News Minute",
+          "date": "2019-08-09",
+          "url": "https://www.thenewsminute.com/amp/story/andhra-pradesh/seltos-kia-motors-first-car-manufactured-india-rolls-out-andhra-plant-106902",
+          "quote": "Seltos, the first car manufactured for India by South Korean auto major Kia Motors, rolled out of its plant in Andhra Pradesh's Anantapur district on Thursday.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "The Hans India",
+          "date": "2019-01-30",
+          "url": "https://www.thehansindia.com/posts/index/Andhra-Pradesh/2019-01-30/Made-in-Andhra-Kia-car-ready/484671",
+          "quote": "Anantapur: Andhra Pradesh took a big leap in manufacturing sector with South Korean carmaker Kia Motors kicking off trial production at its much-awaited, $1.1 billion (nearly Rs 7,800 crore) car manufacturing plant near Penukonda in this backward district.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "The Hans India",
+          "date": "2019-01-30",
+          "url": "https://www.thehansindia.com/posts/index/Andhra-Pradesh/2019-01-30/Made-in-Andhra-Kia-car-ready/484671",
+          "quote": "\"We started construction of the site just 14 months ago and to have started manufacturing operations here so soon is testament to our bold plans and strong commitment to India,\" Kookhyun Shim, Managing Director & CEO, Kia Motors India, said at the inaugural ceremony.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "The News Minute",
+          "date": "2019-01-29",
+          "url": "https://www.thenewsminute.com/andhra-pradesh/kia-motors-begins-trial-production-plant-andhra-rolls-out-its-first-car-95859",
+          "quote": "An integrated automotive production facility, it employs the latest production technologies, with more than 300 robots automating the press, body and paint shops."
+        }
+      ]
+    },
+    {
+      "id": 100065,
+      "name": "Surjagarh iron ore mine",
+      "kind": "mine",
+      "answer": "An iron ore mine on a forest hill",
+      "land": "forest",
+      "about": "Red iron ore has been dug from this hill in large amounts since 2021. It is ground to powder, and as a wet slurry it can flow to a factory through a pipe 85 kilometres long.",
+      "lat": 19.6273,
+      "lon": 80.3631,
+      "map": "https://www.openstreetmap.org/way/1429050991",
+      "opened": "2021",
+      "order": 2,
+      "sources": [
+        {
+          "publisher": "The Hitavada",
+          "date": "2023-08-23",
+          "url": "https://www.thehitavada.com/Encyc/2023/8/23/Not-an-easy-road-to-devpt-of-Gadchiroli-via-Surjagarh.html",
+          "quote": "As one heads towards village Hedari in Etapalli taluka, one starts realising how the iron ore mining at Surjagarh hills is changing the situation in Gadchiroli district.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "The Hitavada",
+          "date": "2023-08-23",
+          "url": "https://www.thehitavada.com/Encyc/2023/8/23/Not-an-easy-road-to-devpt-of-Gadchiroli-via-Surjagarh.html",
+          "quote": "TEPL is running mining activities since 2021.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Indian Bureau of Mines, Government of India",
+          "date": "2024-01-23",
+          "url": "https://ibm.gov.in/writereaddata/files/17180859576667e945b7b9amcdr_rep_Surjagah23012024.pdf",
+          "quote": "Mine Name : SURJAGARH (348.09HA)",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Indian Bureau of Mines, Government of India",
+          "date": "2024-01-23",
+          "url": "https://ibm.gov.in/writereaddata/files/17180859576667e945b7b9amcdr_rep_Surjagah23012024.pdf",
+          "quote": "2020-21 :0.00 T :10,71,600.0 T 2021-22 :2759870.0 T",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Mining Data Online",
+          "url": "https://miningdataonline.com/property/2118/Surjagarh-Mine.aspx",
+          "quote": "Mining commenced in May 2021, establishing the district's first iron ore operation.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Mining Data Online",
+          "url": "https://miningdataonline.com/property/2118/Surjagarh-Mine.aspx",
+          "quote": "Ore is moved to Hedri for slurry preparation and then through the Hedri-Konsari pipeline, whose 10 MTPA capacity forms an integrated evacuation route."
+        },
+        {
+          "publisher": "News On Air (All India Radio)",
+          "date": "2025-07-22",
+          "url": "https://www.newsonair.gov.in/maharashtra-cm-devendra-fadnavis-inaugurates-lays-foundation-stone-of-various-development-projects-in-gadchiroli",
+          "quote": "The projects that are inaugurated today include the 5 million tonne per annum iron ore grinding plant at Headari, the 85-km long slurry pipeline between Headari and Konsari with a capacity of 10 million tonne per annum, and the 4 million tonne per annum pellet plant at Konsari."
+        }
+      ]
+    },
+    {
+      "id": 100306,
+      "name": "Pinnapuram pumped storage plant",
+      "kind": "power station",
+      "answer": "A pumped storage power plant",
+      "land": "hill",
+      "about": "Two new lakes work like a giant battery here. Water is pumped up to the higher one and makes electricity on its way down. The same water is used again and again.",
+      "lat": 15.6072,
+      "lon": 78.2536,
+      "map": "https://www.openstreetmap.org/?mlat=15.6072&mlon=78.2536#map=14/15.6072/78.2536",
+      "building_began": "2022-05",
+      "opened": "2025-06",
+      "order": 3,
+      "sources": [
+        {
+          "publisher": "Greenko",
+          "url": "https://greenkogroup.com/ap01.php",
+          "quote": "The Geographical coordinates of the proposed Pinnapuram upper reservoir are at longitude 78° 15' 13\" East and latitude is 15° 36' 26\" North and that of lower reservoir are 78° 15' 30\" E and 15° 37' 26\" N.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Power Technology",
+          "date": "2023-05-15",
+          "url": "https://www.power-technology.com/projects/pinnapuram-integrated-renewable-energy-project-india/",
+          "quote": "Construction on the pumped storage HEP commenced in May 2022 and commissioning is expected in 2025.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "pv magazine",
+          "date": "2026-12-14",
+          "url": "https://pv-magazine.com/2026/12/14/greenko-begins-construction-of-its-1-6-gw-pumped-storage-project-in-karnataka",
+          "quote": "Hyderabad-based Greenko began partial operations at its 1.68 GW Pinnapuram pumped hydro storage project in Andhra Pradesh in June 2025, according to its 2025-26 integrated annual report.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "International Water Power & Dam Construction",
+          "date": "2024-10-29",
+          "url": "https://www.waterpowermagazine.com/news/greenko-achieves-successful-wet-commissioning-of-unit-1-in-pump-mode-at-pinnapuram/",
+          "quote": "Strategically located in Kurnool District, Andhra Pradesh, the pumped storage component of Pinnapuram IREP utilizes a closed-loop system with two newly constructed reservoirs in natural depressions.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Greenko",
+          "url": "https://greenkogroup.com/ap01.php",
+          "quote": "Water will be lifted one time from existing Gorakallu Reservoir irrigation system and will be stored in the reservoirs to be constructed and used cyclically for energy storage and discharge."
+        }
+      ]
+    },
+    {
+      "id": 100286,
+      "name": "Mulapeta port",
+      "kind": "port",
+      "answer": "A seaport under construction",
+      "land": "coast",
+      "about": "A harbour is being built on a long sandy beach. One of its two walls in the sea is to be almost three kilometres long, to keep the waves out. The port is not open yet.",
+      "lat": 18.536,
+      "lon": 84.334,
+      "map": "https://www.openstreetmap.org/?mlat=18.5360&mlon=84.3340#map=14/18.5360/84.3340",
+      "building_began": "2023-04",
+      "order": 4,
+      "sources": [
+        {
+          "publisher": "Swarajya",
+          "date": "2023-04-19",
+          "url": "https://swarajyamag.com/news-brief/andhra-pradesh-chief-minister-ys-jagan-mohan-reddy-lays-foundation-stone-to-greenfield-mulapeta-port",
+          "quote": "The proposed site for the greenfield port falls under villages of Mulapeta, Rajapuram, Kothalingudu in Santhabommali mandal of Srikakulam district.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Business Standard",
+          "date": "2023-04-19",
+          "url": "https://business-standard.com/amp/india-news/andhra-cm-lays-foundation-stone-for-rs-4-362-cr-mulapeta-port-in-srikakulam-123041900541_1.html",
+          "quote": "Andhra Pradesh Chief Minister Y S Jagan Mohan Reddy on Wednesday laid the foundation stone for the Rs 4,362 crore Mulapeta greenfield port in Srikakulam district, which is expected to completed within two years.",
+          "shows": [
+            "name",
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2025-09-10",
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/mulapeta-port-trial-run-in-december-with-arrival-of-first-ship-1902685",
+          "quote": "There are two breakwaters to protect the harbour-south breakwater, which is 2,855 metres' long, and the 580-metre north breakwater."
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2026-12-11",
+          "url": "https://deccanchronicle.com/southern-states/andhra-pradesh/commissioning-of-mulapeta-port-deferred-to-may-2027-2013071",
+          "quote": "VISAKHAPATNAM: The commissioning of greenfield Mulapeta seaport in Srikakulam region has been deferred to May next year, according to sources in the district administration.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Maritime Gateway",
+          "date": "2026-12-12",
+          "url": "https://www.maritimegateway.com/andhra-pradesh-targets-may-2027-opening-for-%e2%82%b94362-crore-mulapeta-port/",
+          "quote": "By July 2026, first-phase construction had passed 80 per cent, dredging was complete and more than 92 per cent of the breakwater work had been finished."
+        }
+      ]
+    },
+    {
+      "id": 100473,
+      "name": "Pavagada Solar Park",
+      "kind": "solar park",
+      "answer": "A solar park on rented fields",
+      "land": "fields",
+      "about": "Solar panels stand here on 13,000 acres. The land was not bought: 2,300 landowners rent it out. At night the lamps of the substations shine between the panels.",
+      "lat": 14.2817,
+      "lon": 77.4095,
+      "map": "https://www.openstreetmap.org/relation/11250916",
+      "building_began": "2016-10",
+      "opened": "2019-12",
+      "order": 5,
+      "sources": [
+        {
+          "publisher": "Power Technology",
+          "date": "2020-05-14",
+          "url": "https://www.power-technology.com/projects/pavagada-solar-park-karnataka/",
+          "quote": "Pavagada solar park spans a total area of 13,000 acres (53km2) across the villages of Nagalmadike Hobli, including Vallur, Balasamudra, Tirumani, Rayacharlu and Kyataganacharlu in Pavagada.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "World Resources Institute",
+          "date": "2021-04-01",
+          "url": "https://www.wri.org/update/india-large-scale-solar-park-drought-prone-agricultural-land",
+          "quote": "In the State of Karnataka, the Pavagada Solar Park leased 13,000 acres from 2,300 agricultural landowners to develop a 2,000 MW solar park.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "NS Energy",
+          "date": "2020-03-16",
+          "url": "https://www.nsenergybusiness.com/projects/pavagada-solar-park/",
+          "quote": "The 2,050MW Pavagada solar park became fully operational in December 2019.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "NS Energy",
+          "date": "2020-03-16",
+          "url": "https://www.nsenergybusiness.com/projects/pavagada-solar-park/",
+          "quote": "Construction on the £1.6bn ($2bn) mega solar power project was started in October 2016 after receiving approval from the Government of Karnataka in October 2015.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "The South First",
+          "date": "2023-10-19",
+          "url": "https://thesouthfirst.com/karnataka/pavagada-solar-park-in-karnataka-looks-to-reclaim-largest-tag-with-expansion/",
+          "quote": "\"Overall, the entire 2,050-MW capacity was commissioned in December 2019,\" said Amarnath.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "pv magazine India",
+          "date": "2018-03-06",
+          "url": "https://pv-magazine-india.com/2018/03/06/600-mw-now-in-operation-at-2-gw-pavagada-solar-park-in-karnataka",
+          "quote": "The 2 GW Pavagada solar park, located in the Pavagada Taluk, Tumakuru District of Karnataka is spread over a total area of 53 km2.",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100411,
+      "name": "Sangli-Solapur highway, Watambare",
+      "kind": "road",
+      "answer": "A lit highway beside a river",
+      "land": "fields",
+      "about": "This road from Sangli to Solapur is about 195 km long and made of concrete all the way. The part here was opened in March 2022, and cars have paid toll on it since August of that year.",
+      "lat": 17.3704,
+      "lon": 75.0966,
+      "map": "https://www.openstreetmap.org/way/1255965933",
+      "opened": "2022-03",
+      "order": 6,
+      "sources": [
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2022-03-26",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1809976",
+          "quote": "Union Minister for Road Transport and Highways Shri Nitin Gadkari today dedicated to the nation two Highway Projects worth ₹ 2,334 Cr in Sangli, Maharashtra.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2022-03-26",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1809976",
+          "quote": "The Borgaon- Watambare section is a part of the Sangli to Solapur stretch of NH-166.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2022-03-26",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1809976",
+          "quote": "The Highway constructed is of Rigid Pavement for the entire section from Sangli (Km.182/556) to Solapur (Km. 378/100)."
+        },
+        {
+          "publisher": "CRISIL Ratings",
+          "date": "2024-05-10",
+          "url": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatHighwaysInvIT_May%2010_%202024_RR_342896.html",
+          "quote": "GSSHPL was incorporated in 2018 for four-laning of the Sangli-Solapur (Package- III: Watambare to Mangalwedha) Section of NH-166 from existing Ch. Km 272.394 to Ch. km 314.969 (Design Ch. km. 276.000 to Ch. km. 321.600).",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Ministry of Road Transport and Highways (list of toll plazas)",
+          "date": "2023-07-20",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/jul/doc2023720226401.pdf",
+          "quote": "Ankadhal km 274.800 Sangli - Solapur (Pkg-I) Km 182.195 Km 378.100 (HAM) … 12.08.2022"
+        }
+      ]
+    },
+    {
+      "id": 100063,
+      "name": "Tata Electronics factory",
+      "kind": "factory",
+      "answer": "A mobile phone factory",
+      "land": "fields",
+      "about": "Tata makes cases for iPhones here, and since 2025 whole iPhones too. The first plant was built in 11 months and opened in 2021. In 2024, 20,000 people worked here, and more than 15,000 of them were women.",
+      "lat": 12.5509,
+      "lon": 77.9547,
+      "map": "https://www.openstreetmap.org/way/1493006314",
+      "building_began": "2020-10",
+      "opened": "2021",
+      "order": 7,
+      "sources": [
+        {
+          "publisher": "Tata Electronics",
+          "url": "https://www.tataelectronics.com/contact-us",
+          "quote": "EMS - Products … Uddanapalli, Denkanikottai Taluk, Nagamangalam, Krishnagiri, Hosur, Tamil Nadu - 635119",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Business Standard",
+          "date": "2022-09-24",
+          "url": "https://business-standard.com/article/companies/iphone-plant-near-hosur-has-given-an-economic-boost-to-the-area-122092301201_1.html",
+          "quote": "The 550-acre mega unit in Koothanapalli is 7 km from Tata Electronics' existing factory at Uddanapalli.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2024-01-06",
+          "url": "https://www.deccanherald.com/business/tatas-to-invest-rs-7000-crore-in-hosur-plant-shot-in-the-arm-for-tamil-nadu-2837846",
+          "quote": "The Hosur plant, which was built in a year and came into operation in 2021, currently manufactures casings for smartphones, including that of iPhones, and other electronic components that go into the handsets.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Tata Projects",
+          "date": "2024-07-25",
+          "url": "https://tataprojects.com/web/node/2919",
+          "quote": "The construction phase began in October 2020 and the scope covered ~1.2 Million sq. ft. of the manufacturing area.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Tata Electronics",
+          "url": "https://www.tataelectronics.com/our-journey",
+          "quote": "Construction of the Hosur, Tamil Nadu plant completed within 11 months."
+        },
+        {
+          "publisher": "Inc42",
+          "date": "2024-09-28",
+          "url": "https://inc42.com/buzz/tata-to-double-headcount-to-40k-in-its-hosur-iphone-plant",
+          "quote": "Currently, 20,000 people are employed there, and more than 15,000 of them are women."
+        },
+        {
+          "publisher": "BusinessWorld",
+          "date": "2025-04-30",
+          "url": "https://www.bworldonline.com/?p=669542",
+          "quote": "A new Tata Electronics plant in Hosur in south India's Tamil Nadu state started operations in recent days to make older iPhone models on one assembly line, one source said."
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2024-01-06",
+          "url": "https://www.deccanherald.com/business/tatas-to-invest-rs-7000-crore-in-hosur-plant-shot-in-the-arm-for-tamil-nadu-2837846",
+          "quote": "Tatas were allotted 500 acres in the GMR Krishnagiri Special Investment Region, a joint venture of GMR and Tamil Nadu Industrial Development Corporation Limited (TIDCO), in Uddanapalli near Hosur in 2020 for building an electronics ecosystem.",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100082,
+      "name": "Dulanga and Manoharpur coal mines",
+      "kind": "mine",
+      "answer": "A pair of coal mines",
+      "land": "forest",
+      "about": "Two coal mines lie side by side here. The first was opened in September 2018, the second in March 2019. The railway that carries coal from one of them to a power station is called a merry-go-round.",
+      "lat": 21.9529,
+      "lon": 83.7971,
+      "map": "https://www.openstreetmap.org/?mlat=21.9529&mlon=83.7971#map=14/21.9529/83.7971",
+      "opened": "2018-09",
+      "order": 8,
+      "sources": [
+        {
+          "publisher": "World Coal",
+          "date": "2018-09-25",
+          "url": "https://www.worldcoal.com/coal/25092018/indias-dulanga-coal-mine-dedicated-to-nation/",
+          "quote": "The Dulanga coal mine, the maiden coal mine of NTPC in the State of Odisha, was dedicated to the nation by Prime Minister Shri Narendra Modi on 22 September 2018 in Jharsuguda, Odisha.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Orissa Post",
+          "date": "2019-03-01",
+          "url": "https://orissapost.com/cm-inaugurates-two-power-generation-units-of-opgc",
+          "quote": "The Chief Minister also inaugurated a coal mine at Manoharpur in Sundargarh district through video conference.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "JSG Live",
+          "date": "2021-07-28",
+          "url": "https://jsglive.in/2021/07/28/trail-run-of-loco-engine-was-successfully-done-on-opgcs-newly-constructed-mgr-rail-track/",
+          "quote": "For transportation of coal, OPGC has constructed a captive Railway system (Merry GO Round or MGR) from IB Thermal Power Station to Manoharpur Coal block.",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100142,
+      "name": "RSPL soda ash factory, Kuranga",
+      "kind": "factory",
+      "answer": "A soda ash factory",
+      "land": "fields",
+      "about": "Salt and limestone are turned into soda ash here, which goes into washing powder and glass. By its first plan the factory needs 2,580 tonnes of salt every day.",
+      "lat": 22.0218,
+      "lon": 69.183,
+      "map": "https://www.openstreetmap.org/way/894997838",
+      "opened": "2019",
+      "order": 9,
+      "sources": [
+        {
+          "publisher": "DeshGujarat",
+          "date": "2021-01-19",
+          "url": "https://deshgujarat.com/2021/01/19/rspl-soda-ash-plant-at-kuranga-in-devbhumi-dwarka-district-inaugurated/",
+          "quote": "RSPL Soda Ash plant at Kuranga in Devbhumi Dwarka district inaugurated",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "DeshGujarat",
+          "date": "2021-01-19",
+          "url": "https://deshgujarat.com/2021/01/19/rspl-soda-ash-plant-at-kuranga-in-devbhumi-dwarka-district-inaugurated/",
+          "quote": "A 1500 TPD soda-ash plant along with 50 MW Captive power plant is located near Kuranga village.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "The Hans India",
+          "date": "2026-02-06",
+          "url": "https://www.thehansindia.com/karnataka/rspl-groups-soda-ash-manufacturing-unit-doubles-its-production-capacity-1046006",
+          "quote": "SOKA commissioned its soda ash manufacturing facility in 2019 in Gujarat's Dwarka district and today exports globally, to nearly 50 countries across Central America, Africa, and the APAC region.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "RSPL Group",
+          "url": "https://rsplgroup.com/about-us",
+          "quote": "Commissioned in the financial year 2019-20, this facility utilizes the advanced Solvay process developed by M/s.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "RSPL Group (copy of the clearance of the Ministry of Environment)",
+          "date": "2015-11-12",
+          "url": "https://www.rsplgroup.com/pdf/ec_and_crz_clearance_2015.pdf",
+          "quote": "Raw materials i.e. Limestone (2700 TPD) will be sourced from captive limestone mines and from domestic/international market by road/sea; Salt (2580 TPD) from captive saltworks and from market by road/sea"
+        },
+        {
+          "publisher": "Chemical Industry Digest",
+          "date": "2026-02-20",
+          "url": "https://chemindigest.com/rspl-expands-footprint-with-soka-soda-ash-capacity-expansion/",
+          "quote": "*Soda ash light is widely used in detergent manufacturing, water treatment, pulp and paper, and chemical processing."
+        },
+        {
+          "publisher": "The Hans India",
+          "date": "2026-02-06",
+          "url": "https://www.thehansindia.com/karnataka/rspl-groups-soda-ash-manufacturing-unit-doubles-its-production-capacity-1046006",
+          "quote": "Soda Ash Dense, on the other hand, is typically used for glass manufacturing, essential for producing flat, float, and container glass."
+        }
+      ]
+    },
+    {
+      "id": 100215,
+      "name": "Virul interchange, Samruddhi Mahamarg",
+      "kind": "road",
+      "answer": "An expressway exit among the fields",
+      "land": "fields",
+      "about": "Cars leave the expressway from Nagpur to Mumbai here. Its first 520 kilometres opened in December 2022. The state now wants to build a whole new town at this exit.",
+      "lat": 20.7928,
+      "lon": 78.3517,
+      "map": "https://www.openstreetmap.org/node/11020242089",
+      "opened": "2022-12",
+      "order": 10,
+      "sources": [
+        {
+          "publisher": "Pune Pulse",
+          "date": "2025-06-06",
+          "url": "https://www.mypunepulse.com/?p=150073",
+          "quote": "District-wise List of Interchanges: Nagpur & Wardha: Shivmadka, Datala, Vadgaon Bakshi-Seldo, Virul",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2022-12-11",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1882486",
+          "quote": "The Prime Minister, Shri Narendra Modi inaugurated Phase - I of Hindu Hrudaysamrat Balasaheb Thackeray Maharashtra Samruddhi Mahamarg in Nagpur today, which covers a distance of 520 kilometres and connects Nagpur and Shirdi.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "The Metro Rail Guy",
+          "date": "2024-07-08",
+          "url": "https://themetrorailguy.com/msrdc-mumbai-nagpur-expressway-information-route-map-status/",
+          "quote": "IC/04 (57+080): Wardha IC/05 (84+011): Arvi - Pulgaon IC/06 (105+000): Dhamangaon Railway"
+        },
+        {
+          "publisher": "Pune Pulse",
+          "date": "2024-12-28",
+          "url": "https://www.mypunepulse.com/samruddhi-mahamarg-16-locations-along-the-highway-to-be-developed-as-smart-cities/",
+          "quote": "As per the master plan, smart cities will be developed at the following locations: … Virul in Wardha"
+        }
+      ]
+    },
+    {
+      "id": 100170,
+      "name": "Lloyds Metals iron works, Konsari",
+      "kind": "steel works",
+      "answer": "An iron works fed by a pipeline",
+      "land": "fields",
+      "about": "Ground iron ore flows to these works with water through a pipe 85 kilometres long. They began with sponge iron in September 2023. Since June 2025 they also turn the fine ore into small balls for making steel.",
+      "lat": 19.7721,
+      "lon": 79.814,
+      "map": "https://www.openstreetmap.org/way/1549592310",
+      "opened": "2023-09",
+      "order": 11,
+      "sources": [
+        {
+          "publisher": "Lloyds Metals (notice to the stock exchange)",
+          "date": "2023-09-21",
+          "url": "https://bseindia.com/xml-data/corpfiling/AttachHis/77807fa7-76fe-459d-8e67-03b33caee223.pdf",
+          "quote": "Requirements) Regulations, 2015 this is to inform you that the Company has commenced 2 X 95TPD along with a 4MW Power Plant at Konsari, Chamorshi Industrial Area, Gadchiroli District in the State of Maharashtra.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "SteelOrbis",
+          "date": "2025-06-23",
+          "url": "https://www.steelorbis.com/steel-news/latest-news/indias-lmel-commissions-pellet-plant-and-slurry-pipeline-in-maharashtra-1397044.htm",
+          "quote": "India's Lloyds Metal and Energy Limited (LMEL) has commissioned a 4 million mt per year pellet plant at Konsari, in the western state of Maharashtra, and an 85-kilometre iron ore slurry pipeline connecting its Hedri mine to the new plant, a company statement said on Monday, June 23.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "SteelOrbis",
+          "date": "2025-06-23",
+          "url": "https://www.steelorbis.com/steel-news/latest-news/indias-lmel-commissions-pellet-plant-and-slurry-pipeline-in-maharashtra-1397044.htm",
+          "quote": "Designed to convert iron ore fines into high-quality pellets for steelmaking, the Konsari plant complements the company's existing mining operations and aligns with its planned capacity expansions."
+        },
+        {
+          "publisher": "The Hitavada",
+          "date": "2025-07-23",
+          "url": "https://www.thehitavada.com/Encyc/2025/7/23/-window-on-vidarbha.html",
+          "quote": "The CM inaugurated an iron ore grinding plant with a capacity of 5 million tonnes per annum at Hedri, an 85-km-long slurry pipeline between Hedri and Konsari with a capacity of 10 million tonnes per annum, and a pellet plant with a capacity of 4 million tonnes per annum at Konsari.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "The Hitavada",
+          "date": "2025-02-28",
+          "url": "https://www.thehitavada.com/Encyc/2025/2/28/Lloyds-expects-Konsari-pellet-plant-s-Phase-1-to-be-ready-by-March-end.html",
+          "quote": "After Surjagad iron ore mining and inauguration of the Direct Reduced Iron (DRI), now Lloyds Metals and Energy Ltd (LMEL) is expecting to commission the Phase-1 of its pellet plant at Konsari by the end of March 2025.",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100191,
+      "name": "SIPCOT industrial park, Pochampalli",
+      "kind": "industrial area",
+      "answer": "A scooter factory and a shoe factory",
+      "land": "fields",
+      "about": "In 2024, 2,500 women worked in the electric scooter factory here, and its assembly line was run by women only. Next door, 6,000 women made shoes for customers around the world.",
+      "lat": 12.3014,
+      "lon": 78.4115,
+      "map": "https://www.openstreetmap.org/?mlat=12.3014&mlon=78.4115#map=15/12.3014/78.4115",
+      "building_began": "2021-02",
+      "opened": "2021-12",
+      "order": 12,
+      "sources": [
+        {
+          "publisher": "DT Next",
+          "date": "2026-07-23",
+          "url": "https://www.dtnext.in/news/tamilnadu/pochampalli-sipcot-report-flags-economic-distress-among-women",
+          "quote": "The primary objective of establishing the SIPCOT complex in Pochampalli in 1993 was to boost the industrial development of the region.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2023-03-16",
+          "url": "https://www.deccanherald.com/business/ola-to-tn-want-to-lease-more-land-in-krishnagiri-1200435.html",
+          "quote": "The Bengaluru-based electric vehicle (EV) manufacturer has also launched the process of taking on lease from the State Industries Promotion Corporation of Tamil Nadu (SIPCOT) nearly 400 acres of land adjacent to its current plant",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2023-02-18",
+          "url": "https://www.deccanherald.com/business/ola-electric-to-invest-rs-7614-cr-to-make-cars-lithium-ion-cells-in-tamil-nadu-1192547.html",
+          "quote": "The fresh commitment by Ola, which has already invested Rs 2,400 crore in the Pochampalli facility that currently rolls out two-wheelers",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2021-03-07",
+          "url": "https://www.deccanherald.com/business/with-world-s-largest-2-wheeler-factory-ola-gears-up-for-first-ev-roll-out-in-june-959233.html",
+          "quote": "The ground-breaking for the factory was on February 7, 2021.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Business Standard",
+          "date": "2021-12-15",
+          "url": "https://www.business-standard.com/article/companies/ola-electric-commences-deliveries-of-s1-scooter-121121500913_1.html",
+          "quote": "Ola Electric on Wednesday said it has commenced deliveries of its S1 scooter.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Marcellus (long article of Mint)",
+          "date": "2024-04-01",
+          "url": "https://marcellus.in/story/long-read-why-women-once-ignored-are-being-treasured-in-krishnagiri/",
+          "quote": "Ola employs 2,500 women at its plant, called Futurefactory."
+        },
+        {
+          "publisher": "Marcellus (long article of Mint)",
+          "date": "2024-04-01",
+          "url": "https://marcellus.in/story/long-read-why-women-once-ignored-are-being-treasured-in-krishnagiri/",
+          "quote": "Its assembly line is entirely staffed by women, who produce as many as 40,000 e-scooters a month."
+        },
+        {
+          "publisher": "Marcellus (long article of Mint)",
+          "date": "2024-04-01",
+          "url": "https://marcellus.in/story/long-read-why-women-once-ignored-are-being-treasured-in-krishnagiri/",
+          "quote": "Next door, Fairway Enterprises has 6,000 women workers producing shoes for global customers."
+        }
+      ]
+    },
+    {
+      "id": 100247,
+      "name": "Pugalur HVDC station",
+      "kind": "substation",
+      "answer": "A converter station for direct current",
+      "land": "fields",
+      "about": "Direct current arrives here at 800,000 volts from Raigarh, 1,800 kilometres away. The line can carry enough electricity for 80 million people.",
+      "lat": 10.8242,
+      "lon": 77.5372,
+      "map": "https://www.openstreetmap.org/way/657435006",
+      "building_began": "2017",
+      "opened": "2020-09",
+      "work_seen": "2017",
+      "order": 13,
+      "sources": [
+        {
+          "publisher": "T&D India",
+          "date": "2020-09-08",
+          "url": "https://www.tndindia.com/pole-1-raigarh-pugalur-hvdc-link-commissioned/",
+          "quote": "Power Grid Corporation of India has announced that Pole-1 of the HVDC bipole link between Raigarh (Chhattisgarh) and Pugalur (Tamil Nadu) was put in commercial operations on September 6, 2020.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "T&D India",
+          "date": "2020-09-08",
+          "url": "https://www.tndindia.com/pole-1-raigarh-pugalur-hvdc-link-commissioned/",
+          "quote": "The ground-breaking ceremony for this project was held in May 2017.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Central Electricity Regulatory Commission",
+          "date": "2022",
+          "url": "https://cercind.gov.in/2022/orders/243-TT-2021.pdf",
+          "quote": "Pugalur (HVDC Station) - Edayarpalayam (TANTRANSCO) 400 kV D/C (Quad) Line (Coimbatore and Tiruppur districts of Tamil Nadu) … Loc. No. 2/1 (Tiruppur)",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Hitachi Energy",
+          "date": "2021-07",
+          "url": "https://www.hitachienergy.com/content/news/en/press-releases/2021/07/hitachi-abb-power-grids-commissions-groundbreaking-uhvdc-project-in-india",
+          "quote": "The +/-800 kilovolt (kV), 6,000-megawatt (MW) link has the capacity to meet the electricity needs of more than 80 million people and stretches 1,800-kilometers to connect Raigarh in Central India to Pugalur in the southern state of Tamil Nadu.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2021-02-19",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1699479",
+          "quote": "PM Shri Narendra Modi inaugurates POWERGRID's 320 kV 2000 MW Pugalur - Thrissur HVDC project"
+        }
+      ]
+    },
+    {
+      "id": 100462,
+      "name": "Changa industrial parks, Jamnagar",
+      "kind": "industrial area",
+      "answer": "A cluster of small brass factories",
+      "land": "fields",
+      "about": "Around this village small factories now stand on hundreds of plots that used to be fields. Some of them melt old brass and turn it into new parts; the city nearby has nearly 8,000 workshops for brass.",
+      "lat": 22.3458,
+      "lon": 70.042,
+      "map": "https://www.openstreetmap.org/?mlat=22.3458&mlon=70.0420#map=15/22.3458/70.0420",
+      "opened": "2021",
+      "order": 14,
+      "sources": [
+        {
+          "publisher": "Pice (register of tax numbers)",
+          "url": "https://piceapp.com/gst-number-search/sarvottam-brass-industries-24aehfs0728n1zr/",
+          "quote": "The principal place of business is R.S.NO.706, PLOT NO.200, VISION INDUSTRIAL PARK, JAMNAGAR LALPUR ROAD, CHANGA, Jamnagar, Gujarat, 361012.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Pice (register of tax numbers)",
+          "url": "https://piceapp.com/gst-number-search/sarvottam-brass-industries-24aehfs0728n1zr/",
+          "quote": "GSTIN was registered on 29 Jun 2021 as a Partnership in Jamnagar.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Narmadesh Brass Industries, draft prospectus (National Stock Exchange)",
+          "date": "2024-07-16",
+          "url": "https://nsearchives.nseindia.com/emerge/corporates/content/NarmadeshBrassIndustriesLimited_DP.pdf",
+          "quote": "The registered office of our Company situated at Plot No. 5, 8 & 9, Survey No 433 Shree Ganesh Industrial Hub, Changa Village, Jamnagar- 361 012, Gujarat, India.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Explurger",
+          "url": "https://www.explurger.com/pd/j6qhnegfo6barzbx9",
+          "quote": "This is Vision Industrial Park, a significant industrial zone located on the Jamnagar - Lalpur Road in Changa, Gujarat.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Know Your GST",
+          "url": "https://www.knowyourgst.com/gst-number-search/raj-brass-industries-llp-24ABHFR4544C1ZF",
+          "quote": "Vision Industrial Park PLOT NO.340 RS No.706 ROAD NO.2 GIDC Vision Industrial Park Gujarat"
+        },
+        {
+          "publisher": "IANS",
+          "date": "2026-02-18",
+          "url": "https://ianslive.in/gujarat-jamnagar-emerges-as-global-brass-manufacturing-hub-with-msme-support--20260218235202",
+          "quote": "The city hosts nearly 8,000 small and large units involved in brass component manufacturing, providing employment to over 300,000 people."
+        },
+        {
+          "publisher": "Narmadesh Brass Industries, draft prospectus (National Stock Exchange)",
+          "date": "2024-07-16",
+          "url": "https://nsearchives.nseindia.com/emerge/corporates/content/NarmadeshBrassIndustriesLimited_DP.pdf",
+          "quote": "We have no control over the prices of our main raw material, which is Brass Scrap."
+        }
+      ]
+    },
+    {
+      "id": 100237,
+      "name": "Gavner Talegaon exit, Samruddhi Mahamarg",
+      "kind": "road",
+      "answer": "An expressway exit with a toll gate",
+      "land": "fields",
+      "about": "The road from Amravati to Yavatmal meets the expressway from Nagpur to Mumbai here. Cameras filmed leopards and porcupines as they crossed this expressway on bridges built for animals.",
+      "lat": 20.618,
+      "lon": 77.8552,
+      "map": "https://www.openstreetmap.org/way/1265044164",
+      "opened": "2022-12",
+      "order": 15,
+      "sources": [
+        {
+          "publisher": "Pune Pulse",
+          "date": "2025-06-06",
+          "url": "https://www.mypunepulse.com/?p=150073",
+          "quote": "District-wise List of Interchanges: Nagpur & Wardha: Shivmadka, Datala, Vadgaon Bakshi-Seldo, Virul Amravati: Dhamangaon, Gavner, Talegaon",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2022-12-11",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1882486",
+          "quote": "The Prime Minister, Shri Narendra Modi inaugurated Phase - I of Hindu Hrudaysamrat Balasaheb Thackeray Maharashtra Samruddhi Mahamarg in Nagpur today, which covers a distance of 520 kilometres and connects Nagpur and Shirdi.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "The Metro Rail Guy",
+          "date": "2024-07-08",
+          "url": "https://themetrorailguy.com/msrdc-mumbai-nagpur-expressway-information-route-map-status/",
+          "quote": "IC/07 (138+400): Yavatmal - Amravati"
+        },
+        {
+          "publisher": "Autocar India",
+          "date": "2023-02-25",
+          "url": "https://www.autocarindia.com/auto-features/maharashtras-samruddhi-expressway-vs-old-highway-%E2%80%93-how-much-quicker-is-it-427229",
+          "quote": "all other toll collection centres are placed on entry and exit ramps"
+        },
+        {
+          "publisher": "Lokmat Times",
+          "date": "2024-02-13",
+          "url": "https://www.lokmattimes.com/maharashtra/samruddhi-expressway-a-safe-passage-for-wildlife-amidst-smooth-travel-a510",
+          "quote": "During the first month of the monitoring exercise by the Wildlife Institute of India (WII), video footage captured these animals utilizing the dedicated wildlife underpasses and overpasses."
+        },
+        {
+          "publisher": "Lokmat Times",
+          "date": "2024-02-13",
+          "url": "https://www.lokmattimes.com/maharashtra/samruddhi-expressway-a-safe-passage-for-wildlife-amidst-smooth-travel-a510",
+          "quote": "Dr. Bilal Habib, leading the study, highlighted the positive indication of wildlife acceptance of mitigation measures, specifically mentioning Chinkara, Leopard, and Porcupine using the overpasses."
+        }
+      ]
+    },
+    {
+      "id": 100154,
+      "name": "Talaipalli coal mine",
+      "kind": "mine",
+      "answer": "A coal mine with its own railway",
+      "land": "fields",
+      "about": "Digging for coal began here in October 2019. A railway of 65 kilometres was built just to take the coal to a power station. After 20 years the miners are to go on underground.",
+      "lat": 22.2405,
+      "lon": 83.4607,
+      "map": "https://www.openstreetmap.org/way/966633411",
+      "building_began": "2019-10",
+      "opened": "2023-10",
+      "order": 16,
+      "sources": [
+        {
+          "publisher": "Construction World",
+          "date": "2023-10-03",
+          "url": "https://www.constructionworld.in/energy-infrastructure/coal-and-mining/ntpcs-talaipalli-coal-mining-project-starts-commercial-operations/45116",
+          "quote": "Situated in the Mand-Raigarh Coalfields near Talaipalli village in the Gahrghoda block of Raigarh district, the Talaipalli coal mine is a combination of open-pit and underground mining.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Construction World",
+          "date": "2023-10-03",
+          "url": "https://www.constructionworld.in/energy-infrastructure/coal-and-mining/ntpcs-talaipalli-coal-mining-project-starts-commercial-operations/45116",
+          "quote": "NTPC stated in a regulatory filing, \"We wish to inform that based on achievement of approved norms and due approvals, Talaipalli Coal Mining Project is declared on commercial operation with effect from 00:00 hours of 01.10.2023.\"",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "NS Energy",
+          "url": "https://www.nsenergybusiness.com/projects/talaipalli-coal-mine",
+          "quote": "Partial mining operations at the Talaipalli started in October 2019 which produced only 0.25Mt of coal as of July 2020.",
+          "shows": [
+            "name",
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Swarajya",
+          "date": "2022-11-24",
+          "url": "https://swarajyamag.com/infrastructure/ntpcs-third-coal-block-enters-commercial-production-first-rake-dispatched-from-talaipalli-mines-in-chhattisgarh",
+          "quote": "The 65-km-long MGR system from Talaipalli to Lara will ensure hassle-free coal transportation, enhancing fuel security to the power plant operated by NTPC."
+        },
+        {
+          "publisher": "Construction World",
+          "date": "2023-10-03",
+          "url": "https://www.constructionworld.in/energy-infrastructure/coal-and-mining/ntpcs-talaipalli-coal-mining-project-starts-commercial-operations/45116",
+          "quote": "The Talaipalli coal mine will employ open-cut mining initially, transitioning to underground mining after 20 years of operation."
+        }
+      ]
+    },
+    {
+      "id": 100057,
+      "name": "Chandanvelly Industrial Park",
+      "kind": "industrial area",
+      "answer": "A cluster of factories and data centres",
+      "land": "fields",
+      "about": "The first big factory of this park opened in July 2020. It was built to make up to 40 million square metres of floor covering a year. Data centres, which are big halls full of computers, came after it.",
+      "lat": 17.2242,
+      "lon": 78.1866,
+      "map": "https://www.openstreetmap.org/way/1286829053",
+      "opened": "2020-07",
+      "order": 17,
+      "sources": [
+        {
+          "publisher": "The Hans India",
+          "date": "2020-07-26",
+          "url": "https://www.thehansindia.com/amp/telangana/hyderabad-mega-industrial-park-to-come-up-in-city-soon-635637",
+          "quote": "KTR on Saturday laid foundation stone for Welspun Textile industry and also inaugurated Welspun flooring company established at upcoming Chandanavalli Industrial park.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "India Brand Equity Foundation",
+          "date": "2020-07-27",
+          "url": "https://www.ibef.org/news/welspun-launches-rs-1100-crore-manufacturing-facility-in-telangana",
+          "quote": "Welspun Flooring Ltd, which is Welspun Group's fully integrated and independent vertical, launched a manufacturing facility in Hyderabad, Telangana with a potential capacity of 40 million square metres per annum.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Telugu360",
+          "date": "2023-02-22",
+          "url": "https://www.telugu360.com/?p=274646",
+          "quote": "Inaugurating the Welspun facility, Rama Rao recalled that five years ago when Welspun came to Chandanvelly, there was nothing in the area.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2023-07-14",
+          "url": "https://telanganatoday.com/ktr-moots-japanese-industrial-cluster-at-chandanvelly-breaks-ground-for-daifuku-nicomac-ventures",
+          "quote": "Chandanvelly was fast developing into the most important industrial cluster in the State, with marquee names like Welspun, Microsoft and Amazon already operating from there.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Telugu360",
+          "date": "2023-02-22",
+          "url": "https://www.telugu360.com/?p=274646",
+          "quote": "Microsoft has reportedly acquired 52 acres in Chandanvelly to establish one of the three data centres in Hyderabad."
+        },
+        {
+          "publisher": "Baxtel",
+          "url": "https://baxtel.com/campus/amazon-chandanvelly-campus-hyderabad",
+          "quote": "In 2022, Amazon Web Services (AWS) launched its Chandanvelly Campus, In Hyderabad."
+        }
+      ]
+    },
+    {
+      "id": 100273,
+      "name": "Shree cement works, Kodla",
+      "kind": "cement works",
+      "answer": "A cement works with its own quarry",
+      "land": "fields",
+      "about": "This works can make 6.5 million tonnes of cement a year. That is four sacks of 50 kilograms every second, day and night. The limestone comes from the white pit beside it.",
+      "lat": 17.0418,
+      "lon": 77.2192,
+      "map": "https://www.openstreetmap.org/?mlat=17.0418&mlon=77.2192#map=15/17.0418/77.2192",
+      "opened": "2018-12",
+      "order": 18,
+      "sources": [
+        {
+          "publisher": "Global Cement",
+          "date": "2019-01-02",
+          "url": "https://www.globalcement.com/news/9263-shree-cement-commissions-kodla-plant",
+          "quote": "India: Shree Cement has commissioned its 3Mt/yr integrated plant at Kodla, Kalaburagi in Karnataka state.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Global Cement",
+          "date": "2019-01-02",
+          "url": "https://www.globalcement.com/news/9263-shree-cement-commissions-kodla-plant",
+          "quote": "The cement mill and the clinker line at the line were commissioned at the same time in late December 2018.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Ministry of Environment, Forest and Climate Change",
+          "date": "2024-01-23",
+          "url": "https://parivesh.nic.in/certificates/Shree_Cement_Ltd./229/27579383/IA_KA_IND1_453557_2023_27579388_-signed.pdf",
+          "quote": "The nearest human settlement from the site is Benkanhalli Village located at a distance of 1.5 Kms in the North direction of the project site.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Shree Cement",
+          "date": "2026-03-14",
+          "url": "https://nsearchives.nseindia.com/corporate/SHREECEM_14032026190731_NSE_BSE_Kodla_Cement_150326.pdf",
+          "quote": "With commissioning of the above plant, the total cement capacity of the Company at Kodla, Karnataka now stands at 6.50 MTPA",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "World Cement",
+          "date": "2017-01-31",
+          "url": "https://www.worldcement.com/indian-subcontinent/31012017/shree-cement-approves-new-plant",
+          "quote": "The board of Shree Cement has approved the construction of a new cement plant in the Indian state of Karnataka."
+        },
+        {
+          "publisher": "Indian Bureau of Mines",
+          "date": "2021",
+          "url": "https://ibm.gov.in/writereaddata/files/12212021145402mcdr_rep_RMP_Kodla.pdf",
+          "quote": "entire ROM (limestone above threshold value) excavated is being crushed and properly blended for required grade and utilized for captive consumption in the cement plant."
+        }
+      ]
+    },
+    {
+      "id": 100055,
+      "name": "Malkapur industrial park and fuel terminal",
+      "kind": "industrial area",
+      "answer": "A factory estate and an oil depot",
+      "land": "fields",
+      "about": "There is room for 589 small factories on this estate. On one day in June 2023, two ministers opened 51 of them at once. North of the village, a big fuel terminal shines too.",
+      "lat": 17.2727,
+      "lon": 78.7874,
+      "map": "https://www.openstreetmap.org/?mlat=17.2727&mlon=78.7874#map=14/17.2727/78.7874",
+      "building_began": "2019-11",
+      "order": 19,
+      "sources": [
+        {
+          "publisher": "The Hans India",
+          "date": "2019-11-01",
+          "url": "https://thehansindia.com/telangana/yadadri-bhongir-stone-laid-for-msmegreen-industrial-park-in-dandumalkapur-577505",
+          "quote": "On Friday, along with Telangana State Industrial Infrastructure Corporation chairman Balamallu, Energy Minister G Jagadish Reddy and industrialists laid the foundation stone for Micro, Small and Medium Enterprise (MSME) Green Industrial Park in Dandumalkapur of Yadadri-Bhongir district.",
+          "shows": [
+            "name",
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2022-10-08",
+          "url": "https://telanganatoday.com/skill-development-centre-at-dandumalkapur-industrial-park-by-dec-ktr",
+          "quote": "Spread over 547 acres, the Dandumalkapur MSME Green Industrial Park is constructed to accommodate 589 MSME units.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2021-11-05",
+          "url": "https://telanganatoday.com/apiic-team-visits-dandumalkapur",
+          "quote": "Launched in 2019, already 120 industrial units have completed construction of respective units and the balance units will be ready by December 2022.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2023-06-07",
+          "url": "https://www.deccanchronicle.com/nation/current-affairs/060623/kt-rama-rao-jagadish-reddy-inaugurate-tifs-skill-development-centre.html",
+          "quote": "The ministers also inaugurated 51 industrial units (MSMEs), the Industrial Area Local Authority (IALA) office and the TIF office."
+        },
+        {
+          "publisher": "The Hans India",
+          "date": "2019-02-17",
+          "url": "https://www.thehansindia.com/posts/index/Business/2019-02-17/IOC-gets-green-nod-for-storage-and-distribution-terminal-in-Telangana/496749",
+          "quote": "According to the minutes of the meeting held recently, the proposal involves setting up petroleum storage and distribution terminal comprising 28 tanks with combined capacity of nearly 165 million litres with an investment outlay of Rs 570 crore at Malkapur village, Yadadri district.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "PSU Connect",
+          "date": "2026-05-14",
+          "url": "https://www.psuconnect.in/psu-news/pm-narendra-modi-inaugurates-indianoils-611-crore-malkapur-terminal-in-hyderabad/59478",
+          "quote": "The Malkapur Terminal will cater to fuel requirements across 23 districts in Telangana, ensuring reliable and faster access to petroleum products.",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100320,
+      "name": "Chatrapatti toll plaza",
+      "kind": "road",
+      "answer": "A toll plaza on the way to a hill temple",
+      "land": "fields",
+      "about": "On the way to the hill temple of Palani drivers pay toll here. For the temple festival in winter thousands of people come on foot, and many of them walk for four days or more.",
+      "lat": 10.4805,
+      "lon": 77.637,
+      "map": "https://www.openstreetmap.org/node/12512650534",
+      "building_began": "2020-10",
+      "opened": "2022-09",
+      "order": 20,
+      "sources": [
+        {
+          "publisher": "News24",
+          "date": "2025-02-03",
+          "url": "https://news24online.com/india/good-news-for-commuters-tamil-nadu-to-get-new-963-km-four-lane-nh-roads-details-inside/460765/",
+          "quote": "The Oddanchatram-Madathukulam section is already ready and a toll plaza is now operational at Chatrapatti.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "KNR Constructions",
+          "date": "2023-06-05",
+          "url": "https://nsearchives.nseindia.com/corporate/KNRCON_05062023112422_Transcript.pdf",
+          "quote": "The company has received a provisional completion date as 2nd September 2022 for our Oddanchatram to Madathukulam Highway",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Devdiscourse",
+          "date": "2020-10-06",
+          "url": "https://www.devdiscourse.com/article/science-environment/1241435-knr-constructions-gets-nhai-nod-to-start-work-on-rs-9200-cr-project-in-tn",
+          "quote": "KNR Constructions on Tuesday said its arm has received the appointed date from NHAI",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Devdiscourse",
+          "date": "2020-10-06",
+          "url": "https://www.devdiscourse.com/article/science-environment/1241435-knr-constructions-gets-nhai-nod-to-start-work-on-rs-9200-cr-project-in-tn",
+          "quote": "The company said its arm KNR Palani Infra Private Limited has won the contract for four-laning of Oddanchatram - Madathukulam section of NH - 209 (New NH-83)."
+        },
+        {
+          "publisher": "Goodreturns",
+          "date": "2026",
+          "url": "https://www.goodreturns.in/chatrapatti-toll-plaza-tp1151.html",
+          "quote": "Tamil Nadu Chatrapatti Toll Plaza National Highway (NH) 83",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Hinduism Today",
+          "date": "2026-01-28",
+          "url": "https://www.hinduismtoday.com/hpi/?p=22722",
+          "quote": "Thousands of devotees from various parts of Madurai, Dindigul, Theni and Sivaganga districts are on padayatra (pilgrimage on foot) towards Sri Dhandayuthapani Swamy Temple in Palani for the Thai Poosam festival which is scheduled on February 1."
+        },
+        {
+          "publisher": "Hinduism Today",
+          "date": "2026-01-28",
+          "url": "https://www.hinduismtoday.com/hpi/?p=22722",
+          "quote": "They will reach Palani on February 1."
+        },
+        {
+          "publisher": "Tamil Nadu Tourism",
+          "url": "https://www.tamilnadutourism.tn.gov.in/destinations/arulmigu-dhandayuthapani-swamy-temple-palani",
+          "quote": "The temple is situated on the Sivagiri Hill, the higher of the two hills in Palani."
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2024-08",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc202487368501.pdf",
+          "quote": "Chatrapatti Toll 83 PF Tamil Nadu - - - - 9.20",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100431,
+      "name": "Koyagudem coal mine",
+      "kind": "mine",
+      "answer": "An open coal mine",
+      "land": "fields",
+      "about": "Coal is dug out of an open pit here, planned to go down to 160 metres. The road between two villages used to run right through the middle of the place.",
+      "lat": 17.6663,
+      "lon": 80.487,
+      "map": "https://www.openstreetmap.org/way/986314148",
+      "building_began": "2017",
+      "order": 21,
+      "sources": [
+        {
+          "publisher": "Telangana Today",
+          "date": "2026-08-24",
+          "url": "https://telanganatoday.com/rain-disrupts-coal-production-in-sccl-opencast-mines-in-kothagudem",
+          "quote": "Rainwater accumulation at Koyagudem opencast mine in Tekulapalli mandal resulted in the temporary halting of around 4,000 tonnes of coal production and overburden removal operations.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Singareni Collieries Company",
+          "date": "2017-06-15",
+          "url": "https://environmentclearance.nic.in/writereaddata/Online/TOR/15_Jun_2017_112229687WZT7YND8AnnexureVI-PFR.pdf",
+          "quote": "the remaining coal of 35.21Mt and OB of 144.68M.cum are to be excavated from the year 2017-18",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Singareni Collieries Company",
+          "date": "2017-06-15",
+          "url": "https://environmentclearance.nic.in/writereaddata/Online/TOR/15_Jun_2017_112229687WZT7YND8AnnexureVI-PFR.pdf",
+          "quote": "A public road from Darapadu village to Kistaram village is passing through the middle of the property of Pit-I."
+        },
+        {
+          "publisher": "Singareni Collieries Company",
+          "date": "2017-06-15",
+          "url": "https://environmentclearance.nic.in/writereaddata/Online/TOR/15_Jun_2017_112229687WZT7YND8AnnexureVI-PFR.pdf",
+          "quote": "With this, the geological reserves and extractable reserves were revised and re-estimated as 72.78 Mt and 60.46Mt respectively up to 160m depth."
+        },
+        {
+          "publisher": "Singareni Collieries Company",
+          "date": "2024-11-27",
+          "url": "https://scclmines.com/env/docs/ECS/120051.pdf",
+          "quote": "Total Forest Land involved in the project is about 601.85 ha and mining operations started in the forest land only after diversion of the forest land."
+        },
+        {
+          "publisher": "Singareni Collieries Company",
+          "date": "2024-11-27",
+          "url": "https://scclmines.com/env/docs/ECS/120051.pdf",
+          "quote": "231.84 ha of forest land was diverted vide F. No. 8-22/2014-FC dated 18.04.2017.",
+          "shows": [
+            "building_began"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100608,
+      "name": "Guntakal fuel depot of Indian Oil",
+      "kind": "oil and gas",
+      "answer": "A fuel depot fed by trains",
+      "land": "fields",
+      "about": "Trains bring the fuel to this depot. Its tanks were planned to hold 55 million litres. The Prime Minister opened it from afar in November 2022, while he was in Visakhapatnam.",
+      "lat": 15.1626,
+      "lon": 77.4556,
+      "map": "https://www.openstreetmap.org/way/1478525806",
+      "opened": "2022-11",
+      "order": 22,
+      "sources": [
+        {
+          "publisher": "Telangana Today",
+          "date": "2022-11-12",
+          "url": "https://telanganatoday.com/pm-modi-launches-infra-projects-worth-rs-15233-cr-in-andhra-pradesh",
+          "quote": "The Prime Minister virtually inaugurated the Grass Root petroleum depot at Guntakal built by the Union Ministry of Petroleum and Natural Gas at a cost of Rs 385 crore.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2022-11-12",
+          "url": "https://telanganatoday.com/pm-modi-launches-infra-projects-worth-rs-15233-cr-in-andhra-pradesh",
+          "quote": "the Prime Minister in all launched nine projects worth Rs 15,233 crore in virtual mode from the Andhra University Engineering College grounds"
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2022-11-12",
+          "url": "https://www.deccanherald.com/india/pm-modi-launches-infra-projects-worth-rs-15233-crore-in-andhra-pradesh-1161667.html",
+          "quote": "The Prime Minister virtually inaugurated the Grass Root petroleum depot at Guntakal built by the Union Ministry of Petroleum and Natural Gas at a cost of Rs 385 crore.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "The Hans India",
+          "date": "2020-12-02",
+          "url": "https://www.thehansindia.com/news/cities/vijayawada/indian-oil-vijayawada-plant-to-be-revamped-659735",
+          "quote": "He further said that a new state-of-the-art rail-fed depot was coming up at Nakkanadoddi, Guntakal in over 83 acres of land with a tankage capacity of 55,000 KL at an investment of Rs 385 crore.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Swarajya",
+          "date": "2023-06-30",
+          "url": "https://swarajyamag.com/infrastructure/paradip-hyderabad-pipeline-iocls-rs-3328-crore-project-nears-completion-in-andhra-pradesh",
+          "quote": "Furthermore, a new depot has been constructed at Guntakal, costing Rs 350 crore.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "DST News",
+          "date": "2022-10-20",
+          "url": "https://dst.news/news/fifteen-gati-shakti-cargo-terminal-commissioned-by-railways-so-far/",
+          "quote": "South Central Railway – IOCL – Nakkanadoddi/Guntakal",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100449,
+      "name": "Manjarsumba, Solapur-Dhule highway",
+      "kind": "road",
+      "answer": "A village where four main roads meet",
+      "land": "fields",
+      "about": "Roads to four towns meet at this village of 2,200 people (2011), and in March 2019 the main road past it opened with four lanes instead of two. The strip of light along the road is 2 kilometres long.",
+      "lat": 18.84,
+      "lon": 75.7295,
+      "map": "https://www.openstreetmap.org/?mlat=18.8400&mlon=75.7295#map=15/18.8400/75.7295",
+      "opened": "2019-03",
+      "order": 23,
+      "sources": [
+        {
+          "publisher": "Marathwada Tourism Development Chamber",
+          "url": "https://www.marathwadatourism.com/en/?p=3389",
+          "quote": "मांजरसुभा हे गाव बीड तालुक्यात आहे. बीड, अहमदनगर उस्मानाबाद व अंबेजोगाईस जाणारे रस्ते या ठिकाणी एकत्र येतात.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Marathwada Tourism Development Chamber",
+          "url": "https://www.marathwadatourism.com/en/?p=3389",
+          "quote": "कपिलधार देवस्थान हे धुळे सोलापूर राज्य महामार्ग लगत मांजरसुंबाच्या घाटाच्या प्रारंभास आहे.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "IRB Infrastructure (Newsvoir)",
+          "date": "2019-03-18",
+          "url": "https://www.newsvoir.com/release/irb-infra-s-spv-commissions-yedeshi-aurangabad-highway--11530.html",
+          "quote": "has partially commissioned its four laning highway project Yedeshi to Aurangabad, in the State of Maharashtra, on March 17, 2019; thus, throwing open all four lanes for vehicular traffic.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Free Press Journal",
+          "date": "2026-04-24",
+          "url": "https://www.freepressjournal.in/pune/beed-mp-bajrang-sonawane-seeks-launch-of-parli-pune-railway-by-august-15",
+          "quote": "doubling of the Pimpla Dhayguda-Lokhandi Savargaon-Kaij-Manjarsumba-Patoda-Chumbli Phata road."
+        },
+        {
+          "publisher": "VillageInfo",
+          "url": "https://villageinfo.in/maharashtra/bid/bid/manjar-sumba.html",
+          "quote": "According to the 2011 Census, Manjar Sumba village had a total population of 2,166 people"
+        }
+      ]
+    },
+    {
+      "id": 100201,
+      "name": "Shree and Chettinad cement works",
+      "kind": "cement works",
+      "answer": "A pair of cement works",
+      "land": "fields",
+      "about": "Two cement works stand on either side of a village here. One was finished in March 2020, the other in April 2024. The newer one gets three quarters of its power from its own waste heat and from the sun.",
+      "lat": 16.5325,
+      "lon": 79.7445,
+      "map": "https://www.openstreetmap.org/?mlat=16.5325&mlon=79.7445#map=14/16.5325/79.7445",
+      "opened": "2024-04",
+      "order": 24,
+      "sources": [
+        {
+          "publisher": "The Hans India",
+          "date": "2024-04-03",
+          "url": "https://www.thehansindia.com/business/shree-cement-commissions-rs-2500-cr-plant-in-guntur-869837",
+          "quote": "Hyderabad: Shree Cement, one of India's largest cement producers, has inaugurated its new integrated plant at Dachepalli village, Guntur in Andhra Pradesh on Tuesday, six months ahead of schedule.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2024-04-03",
+          "url": "https://deccanchronicle.com/nation/current-affairs/shree-cement-begins-new-plant-in-guntur-with-rs-2500-crore-investment-888204",
+          "quote": "About 75% of the total power requirement is met through in-house waste heat recovery plant of 12 MW and solar power plant of 21.5 MW."
+        },
+        {
+          "publisher": "Construction World",
+          "date": "2021-12-27",
+          "url": "https://constructionworld.in/cement-news/-shree-cement-to-set-up-rs-1-500-cr-greenfield-cement-factory-in-guntur/31552",
+          "quote": "Discussions were conducted on installing the cement facility at Pedagarlapadu village in Dachepalli Mandal of Guntur district."
+        },
+        {
+          "publisher": "Chettinad Cement",
+          "url": "https://chettinad.com/about.php",
+          "quote": "The Company has commissioned the Cement Grinding Unit during the year 2018-19 and the Clinkerisation process during the year 2019-20 at its greenfield integrated cement manufacturing plant being set up at Dachepalli Village, Guntur District, Andhra Pradesh…",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Chettinad Cement",
+          "url": "https://chettinad.com/about.php",
+          "quote": "The Integrated Greenfield Cement manufacturing facility as a whole was commissioned in March 2020."
+        },
+        {
+          "publisher": "Chettinad Cement",
+          "date": "2026",
+          "url": "https://www.chettinadcement.com/wp-content/uploads/environment-reports/compliance-reports/datchepalli-works/EC-Compliance_Oct25-Mar26_Plant_Chettinad-Cement_Dachepalli_AP.pdf",
+          "quote": "Pedagarlapadu & Kesanupalli (V), Dachepalli (M), Guntur District, Andhra Pradesh - 522437",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Indian Bureau of Mines",
+          "date": "2024-06-19",
+          "url": "https://ibm.gov.in/writereaddata/files/1737439164678f37bc6e8ed16_Pedagarlapadu.pdf",
+          "quote": "Name and Address of the Lessee : M/S.CHETTINAD CEMENTS GUNTUR ANDHRA PRADESH",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100335,
+      "name": "Gananguru toll plaza",
+      "kind": "road",
+      "answer": "A toll plaza on an expressway",
+      "land": "fields",
+      "about": "Drivers on the expressway between Bengaluru and Mysuru have paid their toll here since July 2023. By December 2025 this one place had taken in 325 crore rupees.",
+      "lat": 12.4728,
+      "lon": 76.7604,
+      "map": "https://www.openstreetmap.org/node/10736574494",
+      "opened": "2023-07",
+      "order": 25,
+      "sources": [
+        {
+          "publisher": "Star of Mysore",
+          "date": "2023-07-01",
+          "url": "https://starofmysore.com/?p=370940",
+          "quote": "Personnel manning the toll booths at Gananguru village after Srirangapatna near K. Shettihalli in Mandya district began issuing challans to motorists coming from Bengaluru and those proceeding towards the Capital City from 8 am.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Star of Mysore",
+          "date": "2025-12-21",
+          "url": "https://starofmysore.com/rs-855-79-crore-toll-collected-on-mysuru-bengaluru-nh-275/amp",
+          "quote": "Between 2022-23 and 2025-26, Rs. 282.14 crore was collected at the Kaniminike Toll Plaza, Rs. 248.42 crore at Seshagirihalli and Rs. 325.23 crore at the Gananguru Toll Plaza.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Public TV English",
+          "date": "2023-06-29",
+          "url": "https://english.publictv.in/?p=400397",
+          "quote": "Additional Rs 155 toll at Ganangur on 10-lane expressway from July 1",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Asianet Newsable",
+          "date": "2026-01-05",
+          "url": "https://newsable.asianetnews.com/karnataka-news/bengaluru-mysuru-expressway-collects-855-crore-toll-215-deaths-recorded-3-years-articleshow-xop1tz6",
+          "quote": "₹325.23 crore at the Gananguru toll plaza in Srirangapatna taluk of Mandya district.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2019-03-03",
+          "url": "https://www.deccanherald.com/india/karnataka/10-lane-highway-be-ready-30-721403.html",
+          "quote": "Speaking to reporters after inspecting the works at Gananguru in Srirangapatna taluk, on Sunday"
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2024-08",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc202487368501.pdf",
+          "quote": "Gananguru Toll 275 PF Karnataka - - - - 89.59",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100117,
+      "name": "Supa-Parner industrial area",
+      "kind": "industrial area",
+      "answer": "A factory park for wheels and drinks",
+      "land": "fields",
+      "about": "In 2025 one factory here could make 8 million wheels for motorbikes and scooters a year. The drinks factory beside it started in January 2024. Other factories in the park build air conditioners.",
+      "lat": 18.9213,
+      "lon": 74.5046,
+      "map": "https://www.openstreetmap.org/way/1271900600",
+      "opened": "2024-01",
+      "order": 26,
+      "sources": [
+        {
+          "publisher": "Carrier Midea India",
+          "date": "2023-01-24",
+          "url": "https://carriermideaindia.com/about-us/",
+          "quote": "CMI's manufacturing facility, situated in Supa-Parner Industrial Area, Maharashtra, boasts a remarkable production capacity of Room Air Conditioners and Light Commercial ACs.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Business Standard",
+          "date": "2013-12-02",
+          "url": "https://www.business-standard.com/article/current-affairs/japanese-industrial-park-to-be-set-up-near-pune-113120201510_1.html",
+          "quote": "The park will come up on 1,200 acres at the Supa Parner industrial estate in Ahmednagar, around 75 km from Pune.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Varun Beverages (notice to the stock exchange)",
+          "date": "2024-01-25",
+          "url": "https://bseindia.com/xml-data/corpfiling/AttachHis/cc609f5b-e902-458b-b916-02fc085ee383.pdf",
+          "quote": "We would like to inform you that our Company has today started commercial production of carbonated soft drinks, juices, preform and shrink-film at its production facility at Supa, Maharashtra.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Entrepreneur India",
+          "date": "2024-07-16",
+          "url": "https://www.entrepreneur.com/en-in/news-and-trends/on-an-expansion-spree-varun-beverages-strengthens/477172",
+          "quote": "For (calendar year) CY24 season, the company stated it commissioned three greenfield production facilities in India namely, in Supa, Maharashtra on Jan 25, 2024 with total capex outlay of INR 1000 crore",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Autocar Professional",
+          "date": "2025-05-08",
+          "url": "https://www.autocarpro.in/news/uno-minda-to-invest-%e2%82%b9200-crore-in-new-two-wheeler-alloy-wheel-facility-in-haryana-126319",
+          "quote": "Since then, Uno Minda has nearly doubled its Supa facility's capacity to 8 million units."
+        },
+        {
+          "publisher": "Uno Minda",
+          "url": "https://www.unominda.com/group-companies/minda-industries-limited-mil/alloy-wheel-2w-division",
+          "quote": "Alloy Wheel Division - 2W is engaged in the Development, Manufacturing and Sales of Aluminium 2-Wheeler Alloy Wheels for major OEMs - Motor Cycle & Scooter manufacturers in India."
+        }
+      ]
+    },
+    {
+      "id": 100073,
+      "name": "Yadadri Thermal Power Station",
+      "kind": "power station",
+      "answer": "A coal-fired power plant",
+      "land": "fields",
+      "about": "Work on this 4,000-megawatt coal plant began in October 2017. One single machine part, put in place in 2022, weighs 450 tonnes. The first of its five units was opened in December 2024.",
+      "lat": 16.7102,
+      "lon": 79.5774,
+      "map": "https://www.openstreetmap.org/way/1082084862",
+      "building_began": "2017-10",
+      "opened": "2024-12",
+      "order": 27,
+      "sources": [
+        {
+          "publisher": "Telangana Today",
+          "date": "2024-12-07",
+          "url": "https://telanganatoday.com/cm-revanth-inaugurates-800-mw-unit-2-of-yadadri-thermal-power-station",
+          "quote": "Hyderabad: Chief Minister A Revanth Reddy on Saturday inaugurated the 800 MW Unit 2 of the 4,000 MW (5×800 MW) Yadadri thermal Power Station (YTPS) being constructed by the Telangana Power Generation Corporation (TGGENCO) near Damaracherla in Nalgonda district.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Enerdata",
+          "date": "2017-10-25",
+          "url": "https://www.enerdata.net/publications/daily-energy-news/bhel-starts-execute-4-gw-yadadri-power-plant-project-india.html",
+          "quote": "Bharat Heavy Electricals Limited (BHEL) has started the execution of the Rup204bn (US$3.1bn) 4,000 MW Yadadri supercritical thermal power plant project (Damaracherla, Nalgonda district,Telangana, India).",
+          "shows": [
+            "name",
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2024-12-06",
+          "url": "https://telanganatoday.com/telangana-yadadri-thermal-power-station-unit-2-inauguration-on-saturday",
+          "quote": "Chandrashekhar Rao had proposed to establish the 4,000 MW coal-based supercritical Yadadri Thermal Power Station at Veerlapalem village in Damarcherla on 1,133.14 hectares.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2022-06-16",
+          "url": "https://telanganatoday.com/gigantic-450-tonne-generator-rotor-installed-at-yadadri-thermal-power-plant",
+          "quote": "Hyderabad: The milestone has been achieved in construction of the 4000 MW Yadadri Thermal Power Plant, with the installation of the 450 tonnes generator rotor at the project site near Dameracherla in Nalgonda district."
+        }
+      ]
+    },
+    {
+      "id": 100263,
+      "name": "Gonde interchange, Samruddhi Mahamarg",
+      "kind": "road",
+      "answer": "A junction of two big highways",
+      "land": "fields",
+      "about": "Drivers from Nashik and Pune get onto the expressway to Nagpur here. With its strips on both sides the expressway is 120 metres broad, more than a football pitch is long.",
+      "lat": 19.7915,
+      "lon": 74.0645,
+      "map": "https://www.openstreetmap.org/way/1009720986",
+      "opened": "2023-05",
+      "order": 28,
+      "sources": [
+        {
+          "publisher": "Devdiscourse",
+          "date": "2023-05-26",
+          "url": "https://www.devdiscourse.com/article/business/2465727-shirdi-bharvir-phase-2-of-samruddhi-expressway-inaugurated-by-maha-cm",
+          "quote": "The 80-km stretch under phase 2 will increase connectivity from Vidarbha to different parts of Nashik, Ahmednagar and Pune through an interchange in Gonde in Sinnar",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Devdiscourse",
+          "date": "2023-05-26",
+          "url": "https://www.devdiscourse.com/article/business/2465727-shirdi-bharvir-phase-2-of-samruddhi-expressway-inaugurated-by-maha-cm",
+          "quote": "Maharashtra Chief Minister Eknath Shinde on Friday inaugurated the second phase of the Samruddhi Corridor between Shirdi and Bharvir in Nashik district, in the process throwing open for public 600 kilometres of the 701-km route between Mumbai and Nagpur.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Pune Pulse",
+          "date": "2025-06-06",
+          "url": "https://www.mypunepulse.com/?p=150073",
+          "quote": "The second phase (Shirdi to Bharvir, 80 km) followed in May 2023, opened by then Chief Minister Eknath Shinde.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Mumbai Live",
+          "date": "2022-05-11",
+          "url": "https://www.mumbailive.com/en/infrastructure/mumbai-nagpur-expressway-to-have-toll-only-at-exit-point-73185",
+          "quote": "For Mumbaikars, travelling to Igatpuri (Pimpri exit), Nashik (Gonde exit), Aurangabad or Ellora (Maliwada exit)",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "The Metro Rail Guy",
+          "date": "2024-07-08",
+          "url": "https://themetrorailguy.com/msrdc-mumbai-nagpur-expressway-information-route-map-status/",
+          "quote": "The 6 lane expressway is 120m broad and is designed for a top speed of 150 kmph."
+        }
+      ]
+    },
+    {
+      "id": 100253,
+      "name": "APL Apollo steel tube factory",
+      "kind": "factory",
+      "answer": "A steel tube factory",
+      "land": "fields",
+      "about": "This factory bends steel into square tubes, some of them up to one metre wide. The first goods left it in early 2022. Even its halls are built of steel tubes. Two smaller factories nearby shine too.",
+      "lat": 21.6314,
+      "lon": 81.809,
+      "map": "https://www.openstreetmap.org/?mlat=21.6314&mlon=81.8090#map=15/21.6314/81.8090",
+      "opened": "2022",
+      "order": 29,
+      "sources": [
+        {
+          "publisher": "EquityBulls",
+          "date": "2023-07-10",
+          "url": "https://equitybulls.com/category.php?id=334652",
+          "quote": "The above mentioned incentives are granted for establishment of manufacturing facility by APL Apollo Building Products Private Limited at Rigni Village, Tahsil - Simga, Baloda Bazar District in Chhattisgarh State.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "APL Apollo Tubes",
+          "date": "2022-05-13",
+          "url": "https://aplapollo.com/wp-content/uploads/2020/06/APLApollo_earnings-transcript_May13-2022.pdf",
+          "quote": "In Q4 we have already started the production with small 400 tons of dispatch, but week-on-week in fact dispatches rising and we are very confident that Q3 onwards we will see significant contribution from Raipur kicking",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "India Infoline",
+          "date": "2023-10-03",
+          "url": "https://www.indiainfoline.com/news/markets/apl-apollo-tubes-impressive-1-2mtpa-new-raipur-plant",
+          "quote": "The New Raipur plant expands the product portfolio with first-to-market products, including: (i) Large (up to 1m x 1m) steel tubes for structural applications.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "MGS Architecture",
+          "date": "2025-05-21",
+          "url": "https://mgsarchitecture.in/building-materials-products/sanitaryware-plumbing/apl-apollo-driving-a-new-wave-of-creativity-in-architecture.html",
+          "quote": "For instance, our Raipur plant's buildings, including roofing purlins, are made entirely of tubular steel and are designed to last 50 to 100 years with proper upkeep."
+        },
+        {
+          "publisher": "Goodreturns",
+          "url": "https://www.goodreturns.in/company/apl-apollo-tubes/notes-to-account.html",
+          "quote": "APL Apollo Building Products Limited (formerly known as APL Apollo Building Products Private Limited) are secured by first pari passu charge through equitable mortgage of the above investment property situated at Ringni and Kesda, Simga, Baloda bazar, Chhattisgarh.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "MGS Architecture",
+          "date": "2025-05-21",
+          "url": "https://mgsarchitecture.in/building-materials-products/sanitaryware-plumbing/apl-apollo-driving-a-new-wave-of-creativity-in-architecture.html",
+          "quote": "We are now producing 500x500x20 mm pipes at our Raipur facility and will soon start manufacturing pipes of 1000x1000mm and 40 mm thickness."
+        },
+        {
+          "publisher": "APL Apollo Tubes",
+          "date": "2026",
+          "url": "https://aplapollo.com/partners/engineers",
+          "quote": "As India's No. 1 structural steel tube manufacturer, we showcased our advanced steel solutions, with the 1000x1000 mm structural tube taking centre stage as a game changer in steel construction."
+        }
+      ]
+    },
+    {
+      "id": 100360,
+      "name": "Mukutban cement works",
+      "kind": "cement works",
+      "answer": "A cement works with its own power plant",
+      "land": "fields",
+      "about": "The works can make 3.9 million tonnes of cement a year. That fills more than two bags every second. Its oven was lit for the first time in January 2022.",
+      "lat": 19.8012,
+      "lon": 78.8667,
+      "map": "https://www.openstreetmap.org/?mlat=19.8012&mlon=78.8667#map=15/19.8012/78.8667",
+      "opened": "2022-01",
+      "order": 30,
+      "sources": [
+        {
+          "publisher": "Business Standard",
+          "date": "2022-01-21",
+          "url": "https://business-standard.com/article/companies/birla-corp-inaugurates-mukutban-plant-taking-group-capacity-to-20-mn-tonnes-122012101477_1.html",
+          "quote": "M P Birla group flagship, Birla Corporation, on Friday, inaugurated a 3.9 million tonne greenfield plant in Mukutban, Maharashtra, taking the total group capacity to 20 million tonnes.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "The Hitavada",
+          "date": "2022-04-13",
+          "url": "https://thehitavada.com/Encyc/2022/4/13/Mukutban-cement-plant-begins-clinker-dispatch.html",
+          "quote": "The plant has a clinker capacity of 2.68 million tons and cement grinding capacity of 3.9 million tons, annually. The captive thermal power plant has a generation capacity of 40 mw.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Millennium Post",
+          "date": "2022-01-22",
+          "url": "https://www.millenniumpost.in/business/integrated-cement-plant-of-rccpl-inaugurated-at-mukutban-465813",
+          "quote": "after the lighting up of the kiln at the plant on Friday.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "India Infoline",
+          "date": "2022-05-02",
+          "url": "https://www.indiainfoline.com/news/markets/birla-corpn-announces-commencement-of-cement-production-at-greenfield-plant-at-mukutban",
+          "quote": "has commenced cement production at its 3.90 million tons Greenfield Integrated Cement Plant at Mukutban(Maharashtra) on 30 April 2022.",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100631,
+      "name": "Sinnar-Shirdi highway, Wavi",
+      "kind": "road",
+      "answer": "A widened highway to a pilgrim town",
+      "land": "fields",
+      "about": "Many people walk along this road to the shrine of Shirdi, some of them with a palanquin. It was widened from 10 to 20 metres. In April 2023 it was ready, with a toll plaza near this village.",
+      "lat": 19.8055,
+      "lon": 74.264,
+      "map": "https://www.openstreetmap.org/way/1285155541",
+      "building_began": "2020",
+      "opened": "2023-04",
+      "order": 31,
+      "sources": [
+        {
+          "publisher": "Inshorts",
+          "date": "2023-04-04",
+          "url": "https://inshorts.com/en/news/toll-collection-on-sinnarshirdi-stretch-to-start-soon-1680585163176",
+          "quote": "The National Highways Authority of India (NHAI) has completed the work on Sinnar-Shirdi stretch of the NH-160 and will soon start collecting toll. The first toll plaza on the 51-km stretch will be coming up at Pimparwadi, the NHAI officials said.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "India Info Online",
+          "date": "2023-07-05",
+          "url": "https://www.indiainfoonline.com/maharashtra/pimparwadi-toll-plaza-nh-160/",
+          "quote": "Date of Fee Notification 10-Jan-23 Commercial Operation Date 07-Apr-23",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "NBM&CW",
+          "date": "2020-11-02",
+          "url": "https://www.nbmcw.com/news/nhai-starts-51-km-sinnar-shirdi-road-widening-project.html",
+          "quote": "People travelling on the Sinnar-Shirdi highway to visit the holy Shirdi temple can expect a smoother ride as the NHAI has started widening the Sinnar-Shirdi section of the highway on HAM model.",
+          "shows": [
+            "name",
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "VillageInfo",
+          "date": "2026",
+          "url": "https://villageinfo.in/maharashtra/nashik/sinnar/wavi/",
+          "quote": "The closest village to Wavi is Pimparwadi, about 3.13 km to the north-east"
+        },
+        {
+          "publisher": "The Federal",
+          "date": "2023-06-10",
+          "url": "https://federaldbsite.hocalwire.in/states/west/maharashtra/explained-why-sinnar-shirdi-4-lane-highway-project-is-a-boon-for-pilgrims",
+          "quote": "The existing 10-metre wide road would be extended to 20 metres. A median of 5.5 metres would be developed for the palkhi (palanquin) route as many devotees travel to Shirdi via palkhis."
+        },
+        {
+          "publisher": "Business Today",
+          "date": "2023-06-06",
+          "url": "https://www.businesstoday.in/latest/economy/story/route-for-sai-baba-devotees-nitin-gadkari-shares-visuals-of-four-lane-highway-thatll-reduce-travel-time-between-shirdi-nashik-384394-2023-06-06",
+          "quote": "He said that the project is of immense significance to him as it will serve as a dedicated route for Sai Baba devotees going to Shirdi on foot."
+        }
+      ]
+    },
+    {
+      "id": 100257,
+      "name": "Deccan Fine Chemicals factory",
+      "kind": "factory",
+      "answer": "A pesticide factory",
+      "land": "fields",
+      "about": "This factory makes chemicals that protect crops from weeds, insects and fungus. All the water it uses comes from the sea; the salt is taken out first. A large new part started work in 2020.",
+      "lat": 17.2961,
+      "lon": 82.589,
+      "map": "https://www.openstreetmap.org/?mlat=17.2961&mlon=82.5890#map=15/17.2961/82.5890",
+      "building_began": "2018",
+      "opened": "2020",
+      "order": 32,
+      "sources": [
+        {
+          "publisher": "Deccan Fine Chemicals",
+          "date": "2026-07",
+          "url": "https://www.deccanchemicals.com/wp-content/uploads/2026/07/Sustainability-Report-2024-25.pdf",
+          "quote": "Deccan Fine Chemicals (I) Private Limited, Kesavaram (V), Venkatanagaram (Post), Payakaraopeta , Visakhapatnam - 531 127, Tuni, Andhra Pradesh, India.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Projects Today",
+          "date": "2020-01-14",
+          "url": "https://www.projectstoday.com/News/Forty-percent-work-done-on-Kesavram-agro-chemicals-project",
+          "quote": "Deccan Fine Chemicals India is expanding agro chemicals capacity at Kesavaram village, in Visakhapatnam district of Andhra Pradesh.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Deccan Fine Chemicals",
+          "date": "2026-07",
+          "url": "https://www.deccanchemicals.com/wp-content/uploads/2026/07/Sustainability-Report-2024-25.pdf",
+          "quote": "Construction of major extension at Tuni SEZ begins",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Deccan Fine Chemicals",
+          "date": "2026-07",
+          "url": "https://www.deccanchemicals.com/wp-content/uploads/2026/07/Sustainability-Report-2024-25.pdf",
+          "quote": "Tuni SEZ block I in service",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Projects Today",
+          "date": "2020-01-14",
+          "url": "https://www.projectstoday.com/News/Forty-percent-work-done-on-Kesavram-agro-chemicals-project",
+          "quote": "As per information available with Projects Today, around 40 percent project work has been completed and the completion is scheduled for December 2020."
+        },
+        {
+          "publisher": "Indian Chemical News",
+          "date": "2021-01-06",
+          "url": "https://www.indianchemicalnews.com/chemical/crisil-revises-outlook-on-the-long-term-bank-facilities-of-deccan-fine-chemicals-india-7190",
+          "quote": "Deccan group is in the process of completing its sizeable capital expenditure in FY21 including at its Tuni SEZ.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Deccan Fine Chemicals",
+          "date": "2026-07",
+          "url": "https://www.deccanchemicals.com/wp-content/uploads/2026/07/Sustainability-Report-2024-25.pdf",
+          "quote": "Desalinated seawater constitutes 65% of the total water consumption at Deccan; with the Tuni site, using 100% desalinated seawater for its operations"
+        },
+        {
+          "publisher": "Deccan Fine Chemicals",
+          "date": "2026-07",
+          "url": "https://www.deccanchemicals.com/wp-content/uploads/2026/07/Sustainability-Report-2024-25.pdf",
+          "quote": "Solution for herbicides, fungicides, insecticides, and plat growth regulators"
+        }
+      ]
+    },
+    {
+      "id": 100619,
+      "name": "Ariyalur 765 kV substation",
+      "kind": "substation",
+      "answer": "A large substation of the power grid",
+      "land": "fields",
+      "about": "This substation near Sankarapuram was built to receive power from the north of Chennai at 765,000 volts, over a line planned to be 271 kilometres long. Big transformers bring it down to 400,000 volts.",
+      "lat": 11.9121,
+      "lon": 78.9938,
+      "map": "https://www.openstreetmap.org/way/751947947",
+      "opened": "2023-12",
+      "order": 33,
+      "sources": [
+        {
+          "publisher": "Central Electricity Authority, Government of India",
+          "date": "2023-12-31",
+          "url": "https://npp.gov.in/public-reports/cea/monthly/transmission/tc/2023/DEC/trans7-2023-12.pdf",
+          "quote": "Ariyalur S/S 765/400 TANTRANSCO TOTAL STATE SECTOR 1500 DEC-23",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "DT Next",
+          "date": "2024-11-17",
+          "url": "https://www.dtnext.in/news/tamilnadu/in-a-first-tamil-nadu-eyes-ppp-route-for-rs-4500-crore-power-transmission-project-811569",
+          "quote": "The transmission network includes the 765 kV substation at NCPS and the substation at Ariyalur, both of which have been commissioned, while works are ongoing commission the 765 kV substation at Virudhunagar.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "DT Next",
+          "date": "2024-11-17",
+          "url": "https://www.dtnext.in/news/tamilnadu/in-a-first-tamil-nadu-eyes-ppp-route-for-rs-4500-crore-power-transmission-project-811569",
+          "quote": "we have decided to export power from the North Chennai Pooling Station to the Coimbatore Region via the Ariyalur 765 kV substation",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Tamil Nadu Electricity Board, bulletin",
+          "date": "2018-12",
+          "url": "http://tneb.tnebnet.org/test1/Gazette/YearWisePDF/2018/Dec.2018.pdf",
+          "quote": "765/400 KV Sub-Station at Ariyalur in Villupuram District - Creation of one Post of Executive Engineer/Civil/Transmission Project/765 KV at Sankarapuram",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Bharat Heavy Electricals Limited",
+          "date": "2019-11",
+          "url": "https://tenders.bhel.com/sites/default/files/technical-specification-1574313307.pdf",
+          "quote": "Name of the Project : 765/400kV AIS S/s AT ARIYALUR IN VILLUPURAM",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Tamil Nadu Electricity Board, bulletin",
+          "date": "2017-08",
+          "url": "http://tneb.tnebnet.org/test1/Gazette/YearWisePDF/2017/Aug17.pdf",
+          "quote": "for a route length of 271 Kms. from North Chennai 765KV GIS Pooling Station to Ariyalur 765 KV SS",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100565,
+      "name": "Hadas Pimpalgaon exit, Samruddhi Mahamarg",
+      "kind": "road",
+      "answer": "An expressway exit where drivers pay",
+      "land": "fields",
+      "about": "Drivers pay for this expressway when they leave it, at exits like this one, and only for the kilometres that they drove. In 2023 a car paid 1.73 rupees for each.",
+      "lat": 19.9297,
+      "lon": 74.949,
+      "map": "https://www.openstreetmap.org/way/1228046609",
+      "opened": "2022-12",
+      "order": 34,
+      "sources": [
+        {
+          "publisher": "Lokmat Times",
+          "date": "2021-03-01",
+          "url": "https://www.lokmattimes.com/aurangabad/msrdc-constructs-five-interchanges-connecting-samruddhi-mahamarg-in-district",
+          "quote": "The five interchanges are being constructed at Shendra, Sawangi, Maliwada, Hadas Pimpalgaon and Jambhargaon.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Lokmat Times",
+          "date": "2021-03-01",
+          "url": "https://www.lokmattimes.com/aurangabad/msrdc-constructs-five-interchanges-connecting-samruddhi-mahamarg-in-district",
+          "quote": "There will be Toll Naka at each interchange."
+        },
+        {
+          "publisher": "Pune Pulse",
+          "date": "2025-06-06",
+          "url": "https://www.mypunepulse.com/?p=150073",
+          "quote": "Chhatrapati Sambhajinagar: Sawangi, Maliwada, Hads Pimpalgaon, Vaijapur",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2022-12-11",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1882486",
+          "quote": "The Prime Minister, Shri Narendra Modi inaugurated Phase - I of Hindu Hrudaysamrat Balasaheb Thackeray Maharashtra Samruddhi Mahamarg in Nagpur today, which covers a distance of 520 kilometres and connects Nagpur and Shirdi.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Knocksense",
+          "date": "2022-05-11",
+          "url": "https://www.knocksense.com/mumbai/no-toll-on-entry-commuters-on-mumbai-nagpur-e-way-to-pay-toll-at-only-exit-points",
+          "quote": "Commuters are only liable to pay for that section of the Samruddhi Super Expressway that they have used."
+        },
+        {
+          "publisher": "Autocar India",
+          "date": "2023-02-25",
+          "url": "https://www.autocarindia.com/auto-features/maharashtras-samruddhi-expressway-vs-old-highway-%E2%80%93-how-much-quicker-is-it-427229",
+          "quote": "toll is Rs 1.73 per km for cars, which works out to Rs 900 for a 520km distance to Shirdi"
+        }
+      ]
+    },
+    {
+      "id": 100518,
+      "name": "Salangpur Hanuman temple",
+      "kind": "temple",
+      "answer": "A temple with a giant metal statue",
+      "land": "fields",
+      "about": "A 16-metre statue of the god Hanuman, made to be seen from 7 kilometres away, was unveiled at this temple in April 2023. Its new dining hall has room for up to 5,000 people at once, and its new rest house has 1,100 rooms.",
+      "lat": 22.159,
+      "lon": 71.773,
+      "map": "https://www.openstreetmap.org/node/11066405195",
+      "opened": "2023-04",
+      "order": 35,
+      "sources": [
+        {
+          "publisher": "Lokmat Times (IANS)",
+          "date": "2023-04-06",
+          "url": "https://www.lokmattimes.com/national/shah-inaugurates-54-feet-tall-lord-hanuman-statue-in-gujarat",
+          "quote": "On the auspicious day of Hanuman Jayanti, Home Minister Amit Shah unveiled on Thursday a grand 54-feet tall statue of the Lord at Sarangpur temple in Botad district of Gujarat.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "DeshGujarat",
+          "date": "2023-04-05",
+          "url": "https://deshgujarat.com/2023/04/05/5000-devotees-can-have-meal-in-new-bhojanalaya-at-salangpur-hanuman-mandir",
+          "quote": "A 54-feet high idol of Hanumanji will be unveiled today, and Union Home Minister Amit Shah will inaugurate the new Bhojanalaya at Shree Kashtabhanjan Hanumanji Mandir in Salangpur tomorrow",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "DeshGujarat",
+          "date": "2023-04-05",
+          "url": "https://deshgujarat.com/2023/04/05/5000-devotees-can-have-meal-in-new-bhojanalaya-at-salangpur-hanuman-mandir",
+          "quote": "The Bhojanalaya, built across 7 acres in the mandir at a cost of Rs 40 crore, can accommodate up to 5 thousand people for Prasad simultaneously."
+        },
+        {
+          "publisher": "DeshGujarat",
+          "date": "2022-04-21",
+          "url": "https://deshgujarat.com/2022/04/21/54-metre-high-statue-of-hanuman-to-be-installed-at-salangpur-hanuman-mandir/",
+          "quote": "The statue will be visible from a distance of seven kilometers."
+        },
+        {
+          "publisher": "Deccan Herald (PTI)",
+          "date": "2024-10-31",
+          "url": "https://deccanherald.com/india/gujarat/amit-shah-inaugurates-1100-room-rest-house-at-renowned-hanuman-temple-in-gujarats-botad-3257579",
+          "quote": "The 1100-room rest house was built in a record time of two years at a cost of Rs 200 crore, Shah said."
+        },
+        {
+          "publisher": "DeshGujarat",
+          "date": "2022-04-21",
+          "url": "https://deshgujarat.com/2022/04/21/54-metre-high-statue-of-hanuman-to-be-installed-at-salangpur-hanuman-mandir/",
+          "quote": "The thirty thousand kilogram heavy statue will be made of five different metals."
+        }
+      ]
+    },
+    {
+      "id": 100511,
+      "name": "Gandrajupalle Industrial Park",
+      "kind": "industrial area",
+      "answer": "A row of factories by the highway",
+      "land": "fields",
+      "about": "Toffees, milk powder and clothes are made here, less than a kilometre from the border of Karnataka. Before the factories came, most of the land was covered with thorn bushes.",
+      "lat": 13.1914,
+      "lon": 78.5981,
+      "map": "https://www.openstreetmap.org/way/829070662",
+      "building_began": "2018",
+      "order": 36,
+      "sources": [
+        {
+          "publisher": "Projects Today",
+          "date": "2018-10-05",
+          "url": "https://www.projectstoday.com/News/Structural-work-underway-for-APIICs-Industrial-park",
+          "quote": "The Rs 96.50 crore park will be located near Gandrajupalle village, Gangavaram mandal in Chittoor district of Andhra Pradesh.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Projects Today",
+          "date": "2018-10-05",
+          "url": "https://www.projectstoday.com/News/Structural-work-underway-for-APIICs-Industrial-park",
+          "quote": "The recent developments confirmed by Projects Today indicate that structural work was underway.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Ministry of Environment, Forest and Climate Change",
+          "date": "2018-06-15",
+          "url": "https://apiic.in/wp-content/uploads/2021/04/EC-IP-Gandrajupalle.pdf",
+          "quote": "The proposal is for development of Industrial Park near Gandrajupalle Village",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Ministry of Environment, Forest and Climate Change",
+          "date": "2018-06-15",
+          "url": "https://apiic.in/wp-content/uploads/2021/04/EC-IP-Gandrajupalle.pdf",
+          "quote": "the majority of the land area is covered with thorns and degraded shrub"
+        },
+        {
+          "publisher": "Ministry of Environment, Forest and Climate Change",
+          "date": "2018-06-15",
+          "url": "https://apiic.in/wp-content/uploads/2021/04/EC-IP-Gandrajupalle.pdf",
+          "quote": "the proposed site is located at the distance of 0.70 km from inter state border of Karnataka"
+        },
+        {
+          "publisher": "Projects Today",
+          "date": "2017-11-06",
+          "url": "https://www.projectstoday.com/News/Work-on-Parle-Biscuits-Gandrajupalle-project-to-commence-soon",
+          "quote": "The company is setting up a hard boiled sugar confectionery-deposited candies, toffees, rusk and premium cakes unit at Gandrajupalle, in Chittoor district of Andhra Pradesh."
+        },
+        {
+          "publisher": "Open Food Facts (wrapper of a toffee)",
+          "url": "https://world.openfoodfacts.org/product/8901719220173/melody-chocolaty-parle",
+          "quote": "PARLE BISCUITS PVT LTD, 17, UDL-II APC 517432 RAM, CHITTOOR"
+        },
+        {
+          "publisher": "Andhra Pradesh Pollution Control Board",
+          "date": "2025-08-28",
+          "url": "https://ocmms.nic.in/OCMMS_NEW/download.action?+Air=&applicationId=4319086&industryFor=Water+&industryState=Andhra+Pradesh&industryType=CTO",
+          "quote": "The industry has obtained CTO of the Board vide order dt. 03.03.2025 for producing of Milk powder"
+        },
+        {
+          "publisher": "Pollution Control Boards, list of permits",
+          "url": "https://ocmms.nic.in/OCMMS_NEW/getIndustryData.action?district=Chittoor&state=Andhra+Pradesh&status=consent&application=totalReg&yearFrom=2014&yearTo=2024",
+          "quote": "VISHWAA APPARELS UDL II/7, APIIC Industrial Park, Gandrajupalle Village"
+        },
+        {
+          "publisher": "Pollution Control Boards, list of permits",
+          "url": "https://ocmms.nic.in/OCMMS_NEW/getIndustryData.action?district=Chittoor&state=Andhra+Pradesh&status=consent&application=totalReg&yearFrom=2014&yearTo=2024",
+          "quote": "PARLE BISCUITS PVT LTD Plot No 17, UDL II, APIIC, Gandrajupalli,Gangavaram Mandal"
+        }
+      ]
+    },
+    {
+      "id": 100365,
+      "name": "Sundarapalya toll plaza",
+      "kind": "road",
+      "answer": "A toll plaza at an expressway exit",
+      "land": "fields",
+      "about": "The expressway from Bengaluru to Chennai reached this place in December 2024. For one and a half years its first 71 kilometres ended here, near the old Kolar Gold Fields.",
+      "lat": 13.0118,
+      "lon": 78.4044,
+      "map": "https://www.openstreetmap.org/node/12432893105",
+      "opened": "2024-12",
+      "order": 37,
+      "sources": [
+        {
+          "publisher": "Oneindia",
+          "date": "2025-07-28",
+          "url": "https://www.oneindia.com/bengaluru/bengaluru-chennai-expressway-toll-collection-to-begin-soon-on-karnataka-stretch-nhai-releases-rates-7812873.html",
+          "quote": "The 71-kilometre stretch between Hedigenabele (near Hoskote) and Sundarapalya (near Kolar Gold Fields) has been open to traffic for over seven months, though toll charges were not being collected.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2026-08-01",
+          "url": "https://deccanherald.com/india/karnataka/karnataka-travel-on-bengaluruchennai-expressway-gets-costlier-4095047",
+          "quote": "The same toll charges will apply for travel from KGF-Bethamangala (Sundarapalya) towards Hoskote (Hedaginabele).",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "The Hans India",
+          "date": "2024-12-10",
+          "url": "https://www.thehansindia.com/bengaluru/bangalore-chennai-expressway-now-open-to-public-928521",
+          "quote": "Currently, the work of 71 km of the road in Karnataka is almost complete and the road is open to the public.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "The Hans India",
+          "date": "2026-06-29",
+          "url": "https://www.thehansindia.com/karnataka/100-km-of-bengaluruchennai-expressway-now-open-to-traffic-1091562",
+          "quote": "After a gap of nearly one and a half years, the 25-km Bethamangala-Baireddipalle section in Andhra Pradesh has now been made operational, marking the first completed section of the expressway in the state."
+        },
+        {
+          "publisher": "Oneindia",
+          "date": "2025-09-06",
+          "url": "https://www.oneindia.com/bengaluru/bengaluru-chennai-expressway-toll-collection-begins-new-rates-plazas-passes-speed-limit-7852421.html",
+          "quote": "The National Highways Authority of India (NHAI) officially started toll collection on Thursday, September 4, 2025."
+        }
+      ]
+    },
+    {
+      "id": 100513,
+      "name": "Vattem reservoir and pump house",
+      "kind": "water works",
+      "answer": "A reservoir and its pump house",
+      "land": "fields",
+      "about": "Ten pumps, each with a motor of 145 megawatts, are to lift river water into a new reservoir here. Their hall lies 25 metres under the ground, and the water comes to it through a tunnel about 20 kilometres long.",
+      "lat": 16.5757,
+      "lon": 78.2759,
+      "map": "https://www.openstreetmap.org/way/1218725301",
+      "building_began": "2015-06",
+      "order": 38,
+      "sources": [
+        {
+          "publisher": "Telangana Today",
+          "date": "2023-08-14",
+          "url": "https://telanganatoday.com/telangana-scripts-history-again-with-palamuru-rangareddy-lift-irrigation-scheme",
+          "quote": "As part of Phase I, six balancing reservoirs, including Anjanagiri (Narlapur), Veeranjaneya (Yedula), Venkatadri (Vattem), Kurumurthyraya (Karivena), Udandapur and KP Lakshmidevipally are being constructed.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2023-08-14",
+          "url": "https://telanganatoday.com/telangana-scripts-history-again-with-palamuru-rangareddy-lift-irrigation-scheme",
+          "quote": "It all began on June 11, 2015, when Chief Minister K Chandrashekhar Rao laid foundation for the PRLI scheme.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "The News Minute",
+          "date": "2015-06-12",
+          "url": "https://www.thenewsminute.com/article/foundation-laid-rs-35200-crore-telangana-irrigation-project-31131",
+          "quote": "Foundation laid for Rs 35,200 crore Telangana irrigation project",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "The News Minute",
+          "date": "2015-06-12",
+          "url": "https://www.thenewsminute.com/article/foundation-laid-rs-35200-crore-telangana-irrigation-project-31131",
+          "quote": "It will use 70 TMC (thousand million cubic) feet water from Srisailam Dam across Krishna river for irrigation and 20 TMC feet water to meet the drinking water needs of the state capital."
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2025-05-02",
+          "url": "https://www.deccanchronicle.com/southern-states/telangana/uttam-sets-deadlines-for-major-irrigation-projects-1876373",
+          "quote": "Later, the delegation proceeded to the Stage-III pumping station and Vattem reservoir in Vattem village of Bijinepally mandal.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "The South First",
+          "date": "2025-05-02",
+          "url": "https://thesouthfirst.com/telangana/palamuru-rangareddy-lift-irrigation-scheme-in-telangana-gets-new-deadline-december-2027/",
+          "quote": "At Vattem (Bijinepally mandal), Reddy visited the Stage-III pumping station, which mirrors the Yedula setup with 10 high-capacity pumps and similar discharge capabilities.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2024-09-03",
+          "url": "https://deccanchronicle.com/southern-states/telangana/another-pump-house-flooded-this-time-its-the-palamuru-rangareddy-project-1821163",
+          "quote": "The Vattem pump house has four 145 MW motors fixed while work was on fitting a fifth pump.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2024-09-18",
+          "url": "https://telanganatoday.com/fortnight-after-submergence-vattem-pump-house-of-palamuru-project-still-under-water-2",
+          "quote": "The underground pump house, which is 25 metres deep"
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2024-09-18",
+          "url": "https://telanganatoday.com/fortnight-after-submergence-vattem-pump-house-of-palamuru-project-still-under-water-2",
+          "quote": "The 20-km underground tunnel, its surge pool, and the pump house"
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2024-09-18",
+          "url": "https://telanganatoday.com/fortnight-after-submergence-vattem-pump-house-of-palamuru-project-still-under-water-2",
+          "quote": "Of the ten pumps planned for installation near the Vattem pump house, four have been completed"
+        },
+        {
+          "publisher": "Krishna River Management Board",
+          "date": "2022-04-07",
+          "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/14821_10.pdf",
+          "quote": "Formation of Venkatadri Reservoir Bund from Km 6. 770 to 10.750 at Vattem (V) , Bijinepally (M), Nagarkurnool Dist.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Krishna River Management Board",
+          "date": "2022-04-07",
+          "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/14821_10.pdf",
+          "quote": "Vertical single stage Francis turbine pump and synchronous motor sets for 9+1 No's of 145 MW each"
+        },
+        {
+          "publisher": "Krishna River Management Board",
+          "date": "2022-04-07",
+          "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/14821_10.pdf",
+          "quote": "Construction of Tunnel from Km.6.400 to Km.25.400 between Veeranjaneya Reservoir at Yedula (V) to Venkatadri Reservoir at Vattem (V)"
+        }
+      ]
+    },
+    {
+      "id": 100536,
+      "name": "Meensurutti-Chidambaram highway",
+      "kind": "road",
+      "answer": "A new highway through the fields",
+      "land": "fields",
+      "about": "A company from Malaysia helped to build this highway, which was ready in February 2024. More than 25 of its 31 kilometres are bypasses, and much of it crosses the fields of the delta. A second new highway meets it here.",
+      "lat": 11.2481,
+      "lon": 79.495,
+      "map": "https://www.openstreetmap.org/way/1283560643",
+      "building_began": "2021-08",
+      "opened": "2024-02",
+      "order": 39,
+      "sources": [
+        {
+          "publisher": "Sunway Construction Group",
+          "date": "2025-04",
+          "url": "https://sunwayconstruction.com.my/annual-report-2024/wp-content/uploads/2025/04/SunCon-IAR2024_MDA_Civil-and-Infrastructure-Services.pdf",
+          "quote": "With regard to international projects, the Meensurutti Chidambaran Highway in India achieved Provisional Commercial Operations Date (PCOD) on 15 February 2024 and annuity payments from the client has commenced.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "DT Next",
+          "date": "2024-07-06",
+          "url": "https://www.dtnext.in/news/tamilnadu/kurungudi-toll-plaza-on-tiruchy-chidambaram-nh-81-to-start-collecting-user-fee-from-july-10-793648",
+          "quote": "Sources in NHAI said that the work on the Meensuritti-Chidambaram section of NH 81 is completed.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "The Star, Malaysia",
+          "date": "2021-08-11",
+          "url": "https://www.thestar.com.my/business/business-news/2021/08/11/sunway-construction-jv-gets-appointed-date-for-rm315m-indian-highway-project",
+          "quote": "KUALA LUMPUR: Sunway Construction Group Bhd said its joint venture company was officially appointed on Monday, Aug 9 to undertake a highway project in India.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Construction World",
+          "date": "2023-04-26",
+          "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/widening-of-tiruchi-chidambaram-nh-expected-to-be-finished-by-october/40423",
+          "quote": "The package has a length of around 31 km, virtually the length of a new highway, with more than 25 km of it being bypass road portions.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Construction World",
+          "date": "2023-04-26",
+          "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/widening-of-tiruchi-chidambaram-nh-expected-to-be-finished-by-october/40423",
+          "quote": "a large chunk of the stretch crosses agricultural fields in the delta region"
+        },
+        {
+          "publisher": "Construction World",
+          "date": "2023-04-26",
+          "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/widening-of-tiruchi-chidambaram-nh-expected-to-be-finished-by-october/40423",
+          "quote": "Package-I runs from Kallagam to Meensuritti, Package-II runs from Meensuritti in the Ariyalur district to Chidambaram in the Cuddalore district",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100190,
+      "name": "Jaya gas field",
+      "kind": "oil and gas",
+      "answer": "A natural gas field among the farms",
+      "land": "fields",
+      "about": "Gas was found here in August 2021. At first lorries took it straight from the well to filling stations nearby, the first time that a gas company in India did so. Regular production began in 2024.",
+      "lat": 22.1284,
+      "lon": 72.7655,
+      "map": "https://www.openstreetmap.org/?mlat=22.1284&mlon=72.7655#map=15/22.1284/72.7655",
+      "building_began": "2021-06",
+      "opened": "2024",
+      "order": 40,
+      "sources": [
+        {
+          "publisher": "Cairn Oil & Gas",
+          "date": "2026-12",
+          "url": "https://www.vedantaoilandgas.com/wp-content/uploads/2026/12/EC-Compliance-CB-ONHP-2017-2-Expl.-EC-Cat.-B2-project.pdf",
+          "quote": "1) Well-pad # Jaya Jambusar, Survey No.317,319, 320 & 321 Village: Amanpur Mota, Tehsil: Jambusar, District: Bharuch, Gujarat. Latitude-22°07'42.51\"N; Longitude -72°45'54.51\"E. Duration in Jun'21 to Aug'21.",
+          "shows": [
+            "name",
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Vedanta",
+          "date": "2024-04-25",
+          "url": "https://vedantaresources.com/img/media_mentions/press_release/2024/VEDL_Press_release_Q4FY24.pdf",
+          "quote": "India's first Field Development Plan under OALP regime approved for Jaya field, Gujarat. Production commenced with initial plan to deliver > 3kboepd.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "DeshGujarat",
+          "date": "2024-01-11",
+          "url": "https://deshgujarat.com/2024/01/11/cairn-oil-gas-submits-first-fdp-in-oalp-to-commence-gas-production-from-jaya-in-gujarat",
+          "quote": "New Delhi: Cairn Oil & Gas, part of Vedanta Ltd., notified gas and condensate discovery of Jaya in its onshore OALP block in the Bharuch district of Gujarat in August 2021.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "DeshGujarat",
+          "date": "2024-01-11",
+          "url": "https://deshgujarat.com/2024/01/11/cairn-oil-gas-submits-first-fdp-in-oalp-to-commence-gas-production-from-jaya-in-gujarat",
+          "quote": "Jaya field during its appraisal phase started test gas evacuations in an innovative manner through truck-mounted Compressed Natural Gas (CNG) kits providing CNG to nearby gas stations."
+        },
+        {
+          "publisher": "The Economic Times EnergyWorld",
+          "date": "2024-01-11",
+          "url": "https://cairnindia.com/wp-content/uploads/2024/11/11-January-Cairn-Oil-Gas-to-kickstart-over-2000-boepd-production-from-Gujarats-Jaya-field-ET-EnergyWorld.pdf",
+          "quote": "The company deployed truck-mounted Compressed Natural Gas (CNG) kits to supply gas to nearby stations, marking a first-of-its-kind initiative by an E&P operator in India."
+        }
+      ]
+    },
+    {
+      "id": 100615,
+      "name": "Talaja-Mahuva highway, Rohisa",
+      "kind": "road",
+      "answer": "A widened road with a toll plaza",
+      "land": "fields",
+      "about": "This coast road was widened to four lanes, and its toll plaza at Rohisa opened in July 2024. By a plan of 2026, drivers are to pay here without stopping at a barrier.",
+      "lat": 21.1904,
+      "lon": 71.8656,
+      "map": "https://www.openstreetmap.org/node/12522180252",
+      "building_began": "2017-04",
+      "opened": "2024-07",
+      "order": 41,
+      "sources": [
+        {
+          "publisher": "Goodreturns",
+          "date": "2026",
+          "url": "https://www.goodreturns.in/rohisa-toll-plaza-tp1171.html",
+          "quote": "Stretch Talaja Mahuva Kagvadar section NH51 Location (Chainage) At 79.370 Km (Rohisa village)",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "DeshGujarat",
+          "date": "2024-07-21",
+          "url": "https://deshgujarat.com/2024/07/21/locals-to-hold-meeting-against-toll-tax-rates-on-national-highway-in-mahuva",
+          "quote": "A meeting will be held at Rohisa Chokdi on Tuesday, 23rd July to address the new toll tax rates on the National Highway near Longdi in Mahuva taluka.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Indian Highways Management Company (list of toll plazas)",
+          "date": "2025-08",
+          "url": "https://ihmcl.co.in/wp-content/uploads/2025/08/NH-Fee-Plazas.pdf",
+          "quote": "Rohisa Toll Plaza Gujarat Bhavnagar",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Indian Highways Management Company (toll payments of April to July 2024)",
+          "date": "2024-08-05",
+          "url": "https://ihmcl.co.in/wp-content/uploads/2024/08/Monthly-ETC-Data-FY-24-25.pdf",
+          "quote": "Bhanera Toll Plaza Rohisa Toll Plaza Chhegaon Makhan Toll Plaza"
+        },
+        {
+          "publisher": "DeshGujarat",
+          "date": "2023-02-09",
+          "url": "https://deshgujarat.com/2023/02/09/bhavnagar-talaja-mahuva-road-to-be-ready-by-june-govt/",
+          "quote": "The work of Talaja-Mahuva (Package-2) commenced on 25.04.2017.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "National Highways Authority of India (list of finished roads)",
+          "date": "2026-09",
+          "url": "https://nhai.gov.in/nhai/sites/default/files/mix_file/O_AND_M_PCC_sept-2026.pdf",
+          "quote": "Routine Maintenance and Incident Management work of Four lane Talaja-Mahua- Kagvadar section of NH-8E (New NH- 51)",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "DeshGujarat",
+          "date": "2016-05-29",
+          "url": "https://deshgujarat.com/2016/05/29/gadkari-to-launch-works-for-four-laning-of-bhavnagar-veraval-coastal-highway/",
+          "quote": "Gadkari to launch works for four laning of Bhavnagar – Veraval coastal highway"
+        },
+        {
+          "publisher": "Press Information Bureau (list of toll plazas, number 74 is Rohisa)",
+          "date": "2026-07-22",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026722929101.pdf",
+          "quote": "The details of fee plazas for which Request for Proposal (RFP) has been invited for implementation of barrier less tolling"
+        }
+      ]
+    },
+    {
+      "id": 100098,
+      "name": "Darlipali Super Thermal Power Station",
+      "kind": "power station",
+      "answer": "A coal-fired power plant",
+      "land": "fields",
+      "about": "Two coal-fired units of 800 megawatts each make electricity here. Their water comes through a pipe 30 kilometres long from the Hirakud reservoir. The first unit began to work in December 2019.",
+      "lat": 21.966,
+      "lon": 83.897,
+      "map": "https://www.openstreetmap.org/way/521570800",
+      "building_began": "2014",
+      "opened": "2019-12",
+      "order": 42,
+      "sources": [
+        {
+          "publisher": "PSU Watch",
+          "date": "2019-12-31",
+          "url": "https://psuwatch.com/latestnews/800-mw-unit-of-ntpcs-darlipali-plant-becomes-operational",
+          "quote": "New Delhi: State-run NTPC Limited, a Maharatna PSU under the administrative control of the Ministry of Power, said on Tuesday that its 800 MW unit of Darlipali Super Thermal Power Project (DSTPP) in Odisha has become operational after a successful trial operation.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "NS Energy",
+          "date": "2021-08-05",
+          "url": "https://www.nsenergybusiness.com/projects/darlipali-super-thermal-power-station/",
+          "quote": "The construction works were started after the Ministry of Environment and Forests (MoEF) of the Government of India granted environmental clearance for the power project in February 2014.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "NS Energy",
+          "date": "2021-08-05",
+          "url": "https://www.nsenergybusiness.com/projects/darlipali-super-thermal-power-station/",
+          "quote": "The plant receives water supply at a rate of 4,750 cubic metre per hour (m3/h) through a 30km pipeline from the Hirakund reservoir on the Mahanadi River."
+        },
+        {
+          "publisher": "NS Energy",
+          "date": "2021-08-05",
+          "url": "https://www.nsenergybusiness.com/projects/darlipali-super-thermal-power-station/",
+          "quote": "The Darlipali super thermal power plant (STPP) is located in the Darlipali village, in the Sundargarh district of India's eastern state Odisha.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Powerline",
+          "date": "2020-01-05",
+          "url": "https://powerline.net.in/2020/01/05/ntpc-commissions-first-unit-of-darlipali-stps-in-odisha/",
+          "quote": "NTPC Limited has commissioned the first 800 MW unit of the 1,600 MW Darlipali Super Thermal Power Project in Sundargarh district, Odisha.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100561,
+      "name": "Singarenipalli toll plaza",
+      "kind": "road",
+      "answer": "A toll plaza on a new highway",
+      "land": "fields",
+      "about": "Drivers pay a toll here on the new four-lane road between Suryapet and Khammam. The old road was narrow and had eight S-shaped bends. Now Hyderabad is three hours away instead of four, a businessman from Khammam said.",
+      "lat": 17.192,
+      "lon": 79.8714,
+      "map": "https://www.openstreetmap.org/node/11585287651",
+      "building_began": "2020",
+      "opened": "2022-10",
+      "order": 43,
+      "sources": [
+        {
+          "publisher": "Government of India (Press Information Bureau)",
+          "date": "2023-07-20",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/jul/doc2023720226401.pdf",
+          "quote": "Singarenipalli fee plaza at Km. 37.400 21.10.2022",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2022-10-08",
+          "url": "https://deccanchronicle.com/nation/in-other-news/081022/khammam-rejoices-with-365-bb-road-journey.html",
+          "quote": "The opening of the Brownfield Express Highway between Khammam and Suryapet for traffic has come as a big relief to those traveling to Hyderabad from Khammam.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2022-10-08",
+          "url": "https://deccanchronicle.com/nation/in-other-news/081022/khammam-rejoices-with-365-bb-road-journey.html",
+          "quote": "NHAI acquired 805 acres of land for the project and started the works in 2020.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2022-10-08",
+          "url": "https://deccanchronicle.com/nation/in-other-news/081022/khammam-rejoices-with-365-bb-road-journey.html",
+          "quote": "The cost of the 59.06km road was Rs 2,500 crore and a toll plaza will come up near Mothe."
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2022-10-08",
+          "url": "https://deccanchronicle.com/nation/in-other-news/081022/khammam-rejoices-with-365-bb-road-journey.html",
+          "quote": "it has eight 'S' curves and the road was narrow"
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2022-10-08",
+          "url": "https://deccanchronicle.com/nation/in-other-news/081022/khammam-rejoices-with-365-bb-road-journey.html",
+          "quote": "we can reach Hyderabad within three hours instead of four hours earlier"
+        },
+        {
+          "publisher": "Business Today",
+          "date": "2023-10-01",
+          "url": "https://www.businesstoday.in/latest/economy/story/pm-modi-inaugurates-development-projects-worth-rs-13500-crore-in-poll-bound-telangana-check-details-here-400334-2023-10-01",
+          "quote": "the four-laning of the 59 km-long Suryapet to Khammam section of NH-365BB"
+        },
+        {
+          "publisher": "India Customer Care (list of toll plazas)",
+          "url": "https://www.indiacustomercare.com/list-toll-plazas-statewise-details",
+          "quote": "Suryapet Singarenipalli Toll Plaza 365BB Suryapet",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100188,
+      "name": "Badanaguppe-Kellamballi industrial area",
+      "kind": "industrial area",
+      "answer": "An industrial park",
+      "land": "fields",
+      "about": "In July 2018 there was not one factory on this land. A big paint factory opened here in November 2024. It can make 230 million litres of paint a year.",
+      "lat": 11.9863,
+      "lon": 76.8893,
+      "map": "https://www.openstreetmap.org/way/1364679524",
+      "building_began": "2015-06",
+      "opened": "2024-11",
+      "work_seen": "2015",
+      "order": 44,
+      "sources": [
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2018-07-24",
+          "url": "https://www.deccanchronicle.com/nation/current-affairs/240718/infra-boost-for-chamarajnagar-industrial-corridor-kj-george.html",
+          "quote": "Former CM Mr Siddaramaiah had laid the foundation for Badanaguppe and Kellamballi Industrial Corridor spread over 1600 acres in Chamarajnagar in June 2015, when he was CM.",
+          "shows": [
+            "name",
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2018-07-24",
+          "url": "https://www.deccanchronicle.com/nation/current-affairs/240718/infra-boost-for-chamarajnagar-industrial-corridor-kj-george.html",
+          "quote": "Since no industries have been set up yet, I inspected the area to assess basic infrastructure facilities."
+        },
+        {
+          "publisher": "Star of Mysore",
+          "date": "2021-07-19",
+          "url": "https://starofmysore.com/?p=280191",
+          "quote": "The Badanaguppe-Kellamballi Industrial Area was formed in a 1,500 acre area and so far, 163 industries have applied for setting up industrial units there.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Grasim Industries",
+          "url": "https://www.grasim.com/about-us/our-businesses/paints",
+          "quote": "Chamarajnagar Plant, Plot No. 147A, 147B, 147C & 148, Badanaguppe Kellamballi KIADB Industrial Area, Chamarajanagar Karnataka - 571313",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Business Standard",
+          "date": "2024-11-19",
+          "url": "https://business-standard.com/markets/capital-market-news/birla-opus-paints-unveils-its-4th-plant-at-chamarajnagar-mysore-124111901158_1.html",
+          "quote": "Birla Opus Paints, a division of Grasim Industries, unveiled its fourth plant at Chamarajnagar, Mysore.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Business Today",
+          "date": "2024-11-19",
+          "url": "https://www.businesstoday.in/latest/corporate/story/birla-opus-paints-unveils-its-4th-factory-in-karnataka-raises-manufacturing-capacity-to-866-mlpa-454297-2024-11-19",
+          "quote": "The new facility, which adds 230 million litres per annum (MLPA) to the company's capacity, will take the total production capacity of Birla Opus Paints to 866 MLPA."
+        }
+      ]
+    },
+    {
+      "id": 100587,
+      "name": "Bharvir interchange, Samruddhi Mahamarg",
+      "kind": "road",
+      "answer": "An expressway exit beside a reservoir",
+      "land": "fields",
+      "about": "For nine months the expressway from Nagpur ended here, after 600 kilometres. The next 25 kilometres towards Mumbai opened in March 2024.",
+      "lat": 19.7482,
+      "lon": 73.7727,
+      "map": "https://www.openstreetmap.org/way/1349049301",
+      "opened": "2023-05",
+      "order": 45,
+      "sources": [
+        {
+          "publisher": "Devdiscourse",
+          "date": "2023-05-26",
+          "url": "https://www.devdiscourse.com/article/business/2465727-shirdi-bharvir-phase-2-of-samruddhi-expressway-inaugurated-by-maha-cm",
+          "quote": "The Shirdi-Barvir stretch will bring medical facilities within reach of residents of Shirdi and areas close to it, officials said, adding the SMBT Hospital was just 500 metres away from the Bharvir interchange and can be accessed from the temple town in less than an hour.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Devdiscourse",
+          "date": "2023-05-26",
+          "url": "https://www.devdiscourse.com/article/business/2465727-shirdi-bharvir-phase-2-of-samruddhi-expressway-inaugurated-by-maha-cm",
+          "quote": "Maharashtra Chief Minister Eknath Shinde on Friday inaugurated the second phase of the Samruddhi Corridor between Shirdi and Bharvir in Nashik district, in the process throwing open for public 600 kilometres of the 701-km route between Mumbai and Nagpur.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Pune Pulse",
+          "date": "2025-06-06",
+          "url": "https://www.mypunepulse.com/?p=150073",
+          "quote": "The second phase (Shirdi to Bharvir, 80 km) followed in May 2023, opened by then Chief Minister Eknath Shinde.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Republic World",
+          "date": "2024-03-05",
+          "url": "https://www.republicworld.com/india/shirdi-calling-travel-sooner-with-nagpur-mumbai-expressway-phase-3/?amp=1",
+          "quote": "The third phase of the Nagpur-Mumbai Samruddhi Expressway was inaugurated and thrown open for traffic in Maharashtra's Nashik district on Monday. The 24.8 km stretch from Bharveer to Igatpuri will cut the travel time to Shirdi from Thane and Mumbai by one hour."
+        },
+        {
+          "publisher": "Free Press Journal",
+          "date": "2026-08-26",
+          "url": "https://www.freepressjournal.in/pune/nashik-direct-connector-to-samruddhi-expressway-gets-in-principle-approval",
+          "quote": "Motorists heading towards Mumbai must use either the Igatpuri connector (approximately 45 km) or the Bharvir Khurd connector (approximately 44 km).",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100264,
+      "name": "Nardana industrial area",
+      "kind": "industrial area",
+      "answer": "A power station beside a cement works",
+      "land": "fields",
+      "about": "A coal power station and a cement works stand side by side here. The ash of the power station is useful for cement, so the plan was to blow it through a pipe into the works next door.",
+      "lat": 21.1522,
+      "lon": 74.8535,
+      "map": "https://www.openstreetmap.org/way/659853123",
+      "opened": "2022-12",
+      "work_seen": "2015",
+      "order": 46,
+      "sources": [
+        {
+          "publisher": "Maharashtra Pollution Control Board",
+          "date": "2020-07",
+          "url": "https://www.mpcb.gov.in/sites/default/files/public_hearing/exe_summary/2020-09/executivesummaryeng23092020.pdf",
+          "quote": "Located at Plot No. 3, Nardana Industrial Area, MIDC Phase 1 Village : Waghode, Tehsil : Shindkhede District - Dhule (Maharashtra)",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Maharashtra Pollution Control Board",
+          "date": "2020-07",
+          "url": "https://www.mpcb.gov.in/sites/default/files/public_hearing/exe_summary/2020-09/executivesummaryeng23092020.pdf",
+          "quote": "Fly ash will be transported through pneumatic pipelines from adjacent thermal power plant of SPPL."
+        },
+        {
+          "publisher": "Jindal Power",
+          "date": "2026",
+          "url": "https://www.jindalpower.com/contact-us",
+          "quote": "Plot No. 01, Phase - 1, MIDC, Nardana, Vill - Waghode, Post - Ajande BK, Taluka - Shindkheda, Dist - Dhule, Maharashtra",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Construction World",
+          "date": "2023-01-01",
+          "url": "https://www.constructionworld.in/gold/cement-news/ultratech-cement-commissions-new-cement-capacities/38379",
+          "quote": "UltraTech Cement said that it has commissioned 1.8 mtpa greenfield grinding capacity at Dhule Grinding unit in Maharashtra.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Global Cement",
+          "date": "2022-12-05",
+          "url": "https://globalcement.com/news/item/15012-ultratech-cement-commissions-two-new-northern-indian-grinding-units",
+          "quote": "The company also inaugurated its new 1.8Mt/yr Dhule grinding plant in Maharashtra.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Jindal Power",
+          "date": "2026",
+          "url": "https://www.jindalpower.com/jindal-power-limited",
+          "quote": "Jindal Power operates 4,300 MW across Tamnar, Shirpur, and Simhapuri, ensuring reliable thermal power supported by captive coal resources and O&M excellence across India."
+        }
+      ]
+    },
+    {
+      "id": 100346,
+      "name": "Hulikunte toll plaza",
+      "kind": "road",
+      "answer": "A toll plaza without manned counters",
+      "land": "fields",
+      "about": "This toll plaza opened in June 2024. A machine reads the number plate and the weight of every car and lorry as it comes near, and the barrier opens when the toll is paid by electronic tag.",
+      "lat": 13.2709,
+      "lon": 77.3482,
+      "map": "https://www.openstreetmap.org/way/1442185080",
+      "building_began": "2021",
+      "opened": "2024-06",
+      "order": 47,
+      "sources": [
+        {
+          "publisher": "Deccan Herald",
+          "date": "2024-06-10",
+          "url": "https://www.deccanherald.com/india/karnataka/toll-collection-on-strrs-dobbspet-doddaballapur-stretch-from-june-14-3059527",
+          "quote": "Toll collection on STRR's Dobbspet-Doddaballapur stretch from June 14",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2024-06-10",
+          "url": "https://www.deccanherald.com/india/karnataka/toll-collection-on-strrs-dobbspet-doddaballapur-stretch-from-june-14-3059527",
+          "quote": "It has no manned toll counters,\" KB Jayakumar, Project Director (Bengaluru), NHAI, told DH."
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2024-06-10",
+          "url": "https://www.deccanherald.com/india/karnataka/toll-collection-on-strrs-dobbspet-doddaballapur-stretch-from-june-14-3059527",
+          "quote": "According to him, a vehicle's number plate and weight will be scanned as soon as it reaches within 50 metres of the toll plaza."
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2024-06-10",
+          "url": "https://www.deccanherald.com/india/karnataka/toll-collection-on-strrs-dobbspet-doddaballapur-stretch-from-june-14-3059527",
+          "quote": "If the toll is paid through FASTag and everything else is in order, the boom barrier will open and the vehicle will be let out, he explained."
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2024-06-10",
+          "url": "https://www.deccanherald.com/india/karnataka/toll-collection-on-strrs-dobbspet-doddaballapur-stretch-from-june-14-3059527",
+          "quote": "A view of the Bengaluru STRR's Hulikunte toll plaza in Doddaballapur taluk.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Oneindia",
+          "date": "2024-02-28",
+          "url": "https://www.oneindia.com/bengaluru/bengalurus-satellite-ring-dabaspet-hoskote-stretch-to-ease-traffic-expected-launch-date-toll-fe-3761783.html",
+          "quote": "A toll plaza will come up near Hulikunte, situated between Dobaspet and Doddaballapur.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "The News Minute",
+          "date": "2024-03-12",
+          "url": "https://www.thenewsminute.com/karnataka/pm-modi-launches-two-key-satellite-town-ring-road-stretches-in-bengaluru",
+          "quote": "The construction of the two stretches began in 2021 and was completed without much delay.",
+          "shows": [
+            "building_began"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100260,
+      "name": "Maheshwaram substation",
+      "kind": "substation",
+      "answer": "A high-voltage substation",
+      "land": "fields",
+      "about": "Electricity arrives here at 765,000 volts, some of it from the state of Chhattisgarh. Big transformers lower the voltage before it goes on to Hyderabad. The long white halls north of it shine too.",
+      "lat": 17.0489,
+      "lon": 78.5342,
+      "map": "https://www.openstreetmap.org/way/466424159",
+      "opened": "2017-08",
+      "work_seen": "2016",
+      "order": 48,
+      "sources": [
+        {
+          "publisher": "Central Electricity Regulatory Commission",
+          "date": "2018-07-05",
+          "url": "https://cercind.gov.in/2018/orders/157.pdf",
+          "quote": "(b) Establishment of 765/400 kV GIS pooling station at Hyderabad (Maheshwaram) with 2X1500MVA 765/400 kV Transformers",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Central Electricity Regulatory Commission",
+          "date": "2018-07-05",
+          "url": "https://cercind.gov.in/2018/orders/157.pdf",
+          "quote": "Therefore, the scheduled COD was 24.3.2018 against which the assets were put under commercial operation on 31.8.2017 and 6.9.2017.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2025-11-30",
+          "url": "https://telanganatoday.com/brs-leaders-secure-assurances-from-power-grid-corporation-on-agriculture-lands",
+          "quote": "the construction of the Bidar-Maheshwaram (Begarkhancha) 765 kV high-tension power transmission line.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "PSU Connect",
+          "date": "2017-03-06",
+          "url": "https://www.psuconnect.in/news/pgcil-completes-wardha-dichpally-transmission-line/14075/",
+          "quote": "Work on the 400 kv Maheshwaram sub-station and the connected lines, which hold the key to availing power supply from Chhattisgarh state, is progressing swiftly and the executing agencies have assured of their completion by April.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Central Electricity Regulatory Commission",
+          "date": "2018-07-05",
+          "url": "https://cercind.gov.in/2018/orders/157.pdf",
+          "quote": "LILO of Hyderabad-Kurnool 400kV S/C line at Maheshwaram pooling station along with associated bays",
+          "shows": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100519,
+      "name": "Sangli-Solapur highway, Borgaon",
+      "kind": "road",
+      "answer": "A highway crossing and a toll plaza",
+      "land": "fields",
+      "about": "This road is part of the shortest way from the coast at Ratnagiri to Nagpur, which runs through 11 districts. Its four lanes were ready here in April 2022. Four months later the toll plaza opened.",
+      "lat": 17.0068,
+      "lon": 74.7912,
+      "map": "https://www.openstreetmap.org/way/1256007736",
+      "opened": "2022-04",
+      "order": 49,
+      "sources": [
+        {
+          "publisher": "Dilip Buildcon (the builder), notice to the stock exchange",
+          "date": "2022-05-04",
+          "url": "https://bseindia.com/xml-data/corpfiling/AttachHis/03db9d01-96cd-4440-8d51-1e3e973ab72e.pdf",
+          "quote": "The Provisional Completion Certificate has been issued by the authority and had declared the proiect fit for entry into commercial operation as on April 25, 2022.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Indian Infrastructure",
+          "date": "2023-04-28",
+          "url": "https://indianinfrastructure.com/2023/04/28/dilip-buildcon-receives-cc-for-sangli-borgaon-laning-project/",
+          "quote": "The project involved the four-laning of the Sangli-Solapur (Package I: Sangli to Borgaon) section of NH-166 (41.444 km), from the existing chainage 182.195 km to 219.956 km (design chainage 182.556 km to 224 km) in Maharashtra",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Ministry of Road Transport and Highways (list of toll plazas)",
+          "date": "2023-07-20",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/jul/doc2023720226401.pdf",
+          "quote": "Borgaon Km 222.200 1 18.08.2022",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2022-03-26",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1809976",
+          "quote": "The Sangli to Solapur stretch is an important link connecting Ratnagiri to Nagpur passing through Solapur city.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2022-03-26",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1809976",
+          "quote": "This is the shortest link (East-West) connecting Konkan, Western Maharashtra, Marathwada & Vidharbh Region passing through 11 Districts of Maharashtra."
+        }
+      ]
+    },
+    {
+      "id": 100603,
+      "name": "Tidagundi toll plaza",
+      "kind": "road",
+      "answer": "A toll plaza on a four-lane highway",
+      "land": "fields",
+      "about": "Drivers between Solapur and Vijayapura have paid toll here since the end of 2021. While this highway was built, workers laid more than 25 kilometres of one lane within 18 hours, a national record.",
+      "lat": 17.0084,
+      "lon": 75.7589,
+      "map": "https://www.openstreetmap.org/node/12697124429",
+      "building_began": "2018-11",
+      "opened": "2021-12",
+      "order": 50,
+      "sources": [
+        {
+          "publisher": "Press Information Bureau, Government of India",
+          "date": "2023-07-20",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/jul/doc2023720226401.pdf",
+          "quote": "Solapur - Bijapur Section Km 0.000 - Km … Tidagundi at km 85.950 30.12.2021",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "IndiaInfoOnline",
+          "date": "2023-07-05",
+          "url": "https://www.indiainfoonline.com/toll-plazas/maharashtra/tidagundi-toll-plaza-nh-13-new-nh-52/",
+          "quote": "Commercial Operation Date 30-Dec-21",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "IJM Corporation (builder of the road)",
+          "date": "2022-04-27",
+          "url": "https://www.ijm.com/media/press-release/ijm-officiates-record-setting-tollway-in-india",
+          "quote": "Provisional commercial operations and tolling commenced in December 2021.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "IJM Corporation (builder of the road)",
+          "date": "2022-04-27",
+          "url": "https://www.ijm.com/media/press-release/ijm-officiates-record-setting-tollway-in-india",
+          "quote": "The construction of the tollway began in November 2018 and was provisionally completed in 38 months.",
+          "shows": [
+            "building_began",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "IJM Corporation (builder of the road)",
+          "date": "2022-04-27",
+          "url": "https://www.ijm.com/media/press-release/ijm-officiates-record-setting-tollway-in-india",
+          "quote": "In February 2021, IJM India set a national record of laying bituminous concrete on 25.54 lane kilometers in a short span of 18 hours for the Solapur-Bijapur highway."
+        },
+        {
+          "publisher": "Telangana Today",
+          "date": "2021-02-27",
+          "url": "https://telanganatoday.com/nhai-develops-single-lane-of-25-54-kms-road-in-record-time",
+          "quote": "An official from the NHAI, on the condition of anonymity, told reporters that \"In total 25.54 km of road asphalting work has been carried out in 18 hours."
+        },
+        {
+          "publisher": "Construction World",
+          "date": "2022-04-28",
+          "url": "https://constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/nitin-gadkari-inaugurates-110-km-solapur-bijapur-tollway/33836",
+          "quote": "India's Union Minister for Road Transport and Highways, Nitin Gadkari, inaugurated the 110-kilometre Solapur-Bijapur tollway constructed by IJM (India) Infrastructure Ltd at a ceremony in Maharashtra's Solapur on Monday.",
+          "shows": [
+            "opened"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100530,
+      "name": "Tumakuru-Shivamogga highway, Nittur",
+      "kind": "road",
+      "answer": "A highway widened through a small town",
+      "land": "town",
+      "about": "The highway from Tumakuru to Shivamogga was widened to four lanes and now runs right through Nittur. A stone inscription of the year 1226 already calls the little town a major business centre.",
+      "lat": 13.3222,
+      "lon": 76.8605,
+      "map": "https://www.openstreetmap.org/?mlat=13.3222&mlon=76.8605#map=15/13.3222/76.8605",
+      "building_began": "2019-10",
+      "opened": "2023-10",
+      "order": 51,
+      "sources": [
+        {
+          "publisher": "Razorpay (bank addresses of the Reserve Bank of India)",
+          "date": "2026-12-01",
+          "url": "https://razorpay.com/ifsc-code/svc-co-operative-bank/karnataka/nittur/sri-siddarameshwara-sahakara-bank-niyamitha-nittur/SVCB0060003/",
+          "quote": "Address N M S Compex, N H 206, Nittur, 572223",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau, Government of India",
+          "date": "2018-03-22",
+          "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=177858&reg=48&lang=2",
+          "quote": "52.895 km long Package-I of Tumkur-Shivamogga Section starts from Mallasandra village and ends at Karadi village.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Indian Infrastructure",
+          "date": "2023-12-26",
+          "url": "https://indianinfrastructure.com/2023/12/26/ashoka-buildcon-receives-pcc-for-7-55-km-stretch-of-package-i-of-tumkur-shivamogga-road-project/",
+          "quote": "The commercial operation date for the stretch is October 18, 2023.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Indian Infrastructure",
+          "date": "2023-12-26",
+          "url": "https://indianinfrastructure.com/2023/12/26/ashoka-buildcon-receives-pcc-for-7-55-km-stretch-of-package-i-of-tumkur-shivamogga-road-project/",
+          "quote": "With this, 42.28 km is now operational out of the total 50.64 km stretch.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Ashoka Buildcon (company that built the road)",
+          "date": "2024-02-07",
+          "url": "https://www.ashokabuildcon.com/files/investors/financial-info/ABL_Press%20Release_Q3FY24_070224.pdf",
+          "quote": "Declaration of October 18, 2023 as the CoD for stretch of 7.55 KMs vide letter issued by Independent Engineer on November 21, 2023, in addition to stretch of 34.730 KMs already received w.e.f. October 26, 2021 (First CoD)",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2019-11-04",
+          "url": "https://www.deccanchronicle.com/nation/current-affairs/041119/work-on-four-lane-nh-206-begins.html",
+          "quote": "The existing two-lane NH 206 from Shivamogga to Tumakuru will be widened to four-lane with the Centre giving approval for widening of the NH and widening work beginning at Mallasandra near Tumakuru a week ago.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Karnataka Itihasa Academy",
+          "url": "https://karnatakaitihasaacademy.org/?p=1716",
+          "quote": "Place: Nittur, Gubbi, Tumkur Nittur, according to the inscription of 1226 AD, was known by the name, Tenkanayyavale and was a major business center."
+        }
+      ]
+    },
+    {
+      "id": 100640,
+      "name": "Rajatadripura toll plaza",
+      "kind": "road",
+      "answer": "A toll plaza on a widened highway",
+      "land": "fields",
+      "about": "Drivers between Tumakuru and Shivamogga have paid toll here since March 2023. The road also leads to Tiptur, which has one of the biggest markets in India for copra, the dried meat of the coconut.",
+      "lat": 13.319,
+      "lon": 76.6963,
+      "map": "https://www.openstreetmap.org/node/11966754784",
+      "building_began": "2019-10",
+      "opened": "2023-03",
+      "order": 52,
+      "sources": [
+        {
+          "publisher": "Deccan Herald",
+          "date": "2024-06-03",
+          "url": "https://www.deccanherald.com/india/karnataka/toll-charges-up-3-25-on-four-highways-in-state-2-3048903",
+          "quote": "at the Rajatadripura toll plaza of National Highway 206, which connects Tumakuru with Honnavara via Shivamogga.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau, Government of India",
+          "date": "2023-07-20",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/jul/doc2023720226401.pdf",
+          "quote": "from Mallasadra to Karadi Village of Nh206 Rajathadripura at Km. 49+850 13.03.2023",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau, Government of India",
+          "date": "2024-08",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc202487368501.pdf",
+          "quote": "206 PF Karnataka - - - 0.84 12.33 CITY Phase 1 Plaza Plaza 30 8 Rajatadripura Toll Plaza",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "DataIs.info",
+          "date": "2026",
+          "url": "https://www.datais.info/TollInformation/India/Fastag/Karnataka/TollBooth-Rajatadripura-toll-plaza.html",
+          "quote": "Total Lanes 16 Toll Lanes Mapped Coordinates 13.3189383, 76.6962659",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Ashoka Buildcon (company that built the road)",
+          "date": "2024-02-07",
+          "url": "https://www.ashokabuildcon.com/files/investors/financial-info/ABL_Press%20Release_Q3FY24_070224.pdf",
+          "quote": "in addition to stretch of 34.730 KMs already received w.e.f. October 26, 2021 (First CoD)"
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "date": "2019-11-04",
+          "url": "https://www.deccanchronicle.com/nation/current-affairs/041119/work-on-four-lane-nh-206-begins.html",
+          "quote": "The existing two-lane NH 206 from Shivamogga to Tumakuru will be widened to four-lane with the Centre giving approval for widening of the NH and widening work beginning at Mallasandra near Tumakuru a week ago.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2022-11-02",
+          "url": "https://www.deccanherald.com/india/centres-sanctions-rs-32-cr-for-tiptur-bypass-work-1158832.html",
+          "quote": "sanctioned Rs 32.50 crore for widening of the bypass stretch of National Highway-206 (new no NH-73) in Tiptur city limit"
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2025-06-13",
+          "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fkarnataka-copra-price-hits-new-high-breaches-rs-24k-mark-in-tiptur-3583709",
+          "quote": "The arrivals of copra in Tiptur market, one of the biggest copra markets in India, stood at 3,028 quintals (7,043 bags) on Thursday."
+        }
+      ]
+    },
+    {
+      "id": 100269,
+      "name": "Satellite Town Ring Road, Doddabelavangala",
+      "kind": "road",
+      "answer": "A highway around a big city",
+      "land": "fields",
+      "about": "This highway will run around Bengaluru in a ring of 288 kilometres. The part through these villages opened in March 2024. The villagers asked for an underpass, and it was added to the plan.",
+      "lat": 13.2886,
+      "lon": 77.4231,
+      "map": "https://www.openstreetmap.org/?mlat=13.2886&mlon=77.4231#map=15/13.2886/77.4231",
+      "building_began": "2021",
+      "opened": "2024-03",
+      "order": 53,
+      "sources": [
+        {
+          "publisher": "Deccan Herald",
+          "date": "2024-03-12",
+          "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Ftoll-collection-to-start-soon-on-strr-s-dobbspet-doddaballapur-section-2932184",
+          "quote": "This stretch was to open in February, but works related to the construction of a road overbridge at Doddabelavangala delayed it.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Deccan Herald",
+          "date": "2024-03-12",
+          "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Ftoll-collection-to-start-soon-on-strr-s-dobbspet-doddaballapur-section-2932184",
+          "quote": "The 288-km Satellite Town Ring Road (STRR) is being constructed to link Bengaluru with neighbouring towns such as Dobbspet, Devanahalli, Hoskote and Ramanagara.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "The News Minute",
+          "date": "2024-03-12",
+          "url": "https://www.thenewsminute.com/karnataka/pm-modi-launches-two-key-satellite-town-ring-road-stretches-in-bengaluru",
+          "quote": "Prime Minister Narendra Modi, on Monday, March 11, virtually inaugurated two key stretches of the Satellite Town Ring Road (STRR) around Bengaluru.",
+          "shows": [
+            "name",
+            "opened"
+          ]
+        },
+        {
+          "publisher": "The News Minute",
+          "date": "2024-03-12",
+          "url": "https://www.thenewsminute.com/karnataka/pm-modi-launches-two-key-satellite-town-ring-road-stretches-in-bengaluru",
+          "quote": "The construction of the two stretches began in 2021 and was completed without much delay.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Construction World",
+          "date": "2024-03-01",
+          "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/bengalurus-satellite-ring-road-to-ease-traffic/51651",
+          "quote": "He explained that at two stretches, the construction of a railway over bridge (RoB) near Doddaballapur and an underpass near Doddabelavangala was in advanced stages.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Construction World",
+          "date": "2024-03-01",
+          "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/bengalurus-satellite-ring-road-to-ease-traffic/51651",
+          "quote": "The underpass project, not initially part of the plan, was added due to demand from villagers."
+        }
+      ]
+    },
+    {
+      "id": 100542,
+      "name": "Sangli-Solapur highway, Andhalgaon",
+      "kind": "road",
+      "answer": "A new concrete road past a village",
+      "land": "fields",
+      "about": "The road from Sangli to Solapur was built in four parts, and this one was ready in June 2021. With the lamps along it, the light over this village grew four times stronger within four years.",
+      "lat": 17.4637,
+      "lon": 75.3445,
+      "map": "https://www.openstreetmap.org/way/1257423201",
+      "opened": "2021-06",
+      "order": 54,
+      "sources": [
+        {
+          "publisher": "CRISIL Ratings",
+          "date": "2024-05-10",
+          "url": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatHighwaysInvIT_May%2010_%202024_RR_342896.html",
+          "quote": "GSSHPL was incorporated in 2018 for four-laning of the Sangli-Solapur (Package- III: Watambare to Mangalwedha) Section of NH-166 from existing Ch. Km 272.394 to Ch. km 314.969 (Design Ch. km. 276.000 to Ch. km. 321.600).",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "CRISIL Ratings",
+          "date": "2024-05-10",
+          "url": "https://crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatHighwaysInvIT_May%2010_%202024_RR_342896.html",
+          "quote": "The project received PCOD on June 28, 2021, and had received five annuities till March 31, 2024.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "G R Infraprojects (the builder)",
+          "date": "2023-07",
+          "url": "https://www.grinfra.com/wp-content/uploads/2023/07/13.1-GRIL_Highways_Projects_Completed-1.pdf",
+          "quote": "NH-166: Sangli - Solapur (Package - III: Watambare to Mangalwedha Section) Four laning of the Highway 45.6 Maharashtra NHAI HAM",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2022-03-26",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1809976",
+          "quote": "The Highway constructed is of Rigid Pavement for the entire section from Sangli (Km.182/556) to Solapur (Km. 378/100)."
+        },
+        {
+          "publisher": "Dilip Buildcon (builder of the next part), notice to the stock exchange",
+          "date": "2021-12-23",
+          "url": "https://bseindia.com/xml-data/corpfiling/AttachHis/6c654ebc-3433-41ca-824e-bc74f97b527d.pdf",
+          "quote": "had declared the project fit for entry into commercial operation as on December 14, 2021."
+        },
+        {
+          "publisher": "Dilip Buildcon (builder of the first part), notice to the stock exchange",
+          "date": "2022-05-04",
+          "url": "https://bseindia.com/xml-data/corpfiling/AttachHis/03db9d01-96cd-4440-8d51-1e3e973ab72e.pdf",
+          "quote": "The Provisional Completion Certificate has been issued by the authority and had declared the proiect fit for entry into commercial operation as on April 25, 2022."
+        }
+      ]
+    },
+    {
+      "id": 100466,
+      "name": "Hebbalu toll plaza",
+      "kind": "road",
+      "answer": "A toll plaza on a six-lane highway",
+      "land": "fields",
+      "about": "Drivers on the highway from Bengaluru to Pune pay toll here at twelve gates, once for 71 kilometres. The plaza is older, but it grew when the road was widened to six lanes in 2021.",
+      "lat": 14.3756,
+      "lon": 76.1067,
+      "map": "https://www.openstreetmap.org/node/3667081532",
+      "building_began": "2017-12",
+      "opened": "2021-06",
+      "order": 55,
+      "sources": [
+        {
+          "publisher": "The Business Toll",
+          "date": "2026-08-07",
+          "url": "https://thebusinesstoll.com/hebbalu-toll-plaza-davanagere-karnataka/",
+          "quote": "Hebbalu Toll Plaza is an important toll collection point on National Highway 48 in Davanagere district, Karnataka.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "The Business Toll",
+          "date": "2026-08-07",
+          "url": "https://thebusinesstoll.com/hebbalu-toll-plaza-davanagere-karnataka/",
+          "quote": "The plaza is situated near Hebbalu village between Chitradurga and Davanagere.",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "The Business Toll",
+          "date": "2026-08-07",
+          "url": "https://thebusinesstoll.com/hebbalu-toll-plaza-davanagere-karnataka/",
+          "quote": "NH 48 carries substantial freight traffic between Bengaluru, Davanagere, Hubballi, Belagavi and Pune."
+        },
+        {
+          "publisher": "The Business Toll",
+          "date": "2026-08-07",
+          "url": "https://thebusinesstoll.com/hebbalu-toll-plaza-davanagere-karnataka/",
+          "quote": "Tollable distance 71 kilometres Toll-plaza code 356020 Project type Public-funded Highway configuration Four-lane highway Number of toll lanes Twelve Commercial operation began October 12, 2012"
+        },
+        {
+          "publisher": "Press Information Bureau",
+          "date": "2024-08",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc202487368501.pdf",
+          "quote": "Hebbalu 4 PF Karnataka 47.43 42.28 50.31 68.59 128.94",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "Goodreturns",
+          "url": "https://www.goodreturns.in/karnataka-toll-plaza-list-s17.html",
+          "quote": "Hebbalu 48 Doddasiddavanahally - Hadadi (Km 189.000 to Km 260.000)",
+          "shows": [
+            "name"
+          ]
+        },
+        {
+          "publisher": "PNC Infratech (company that widened the road)",
+          "date": "2021-08-12",
+          "url": "https://www.pncinfratech.com/pdfs/earning-call-transcript-q1fy-22.pdf",
+          "quote": "For Aligarh - Kanpur Package II on 12 June, for Jhansi Khajuraho Package II on 21 June and for Chitradurga Davangere on 24 June 2021.",
+          "shows": [
+            "opened"
+          ]
+        },
+        {
+          "publisher": "National Highways Authority of India",
+          "date": "2025-02-03",
+          "url": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Completed_and_PCC_03-02-2025.pdf",
+          "quote": "Chitradurga - Davanagere including Chitradurga bypass of NH-48 (Old NH-4) 48 72.7 27/12/2017 PNC Infratech Pvt. Ltd.",
+          "shows": [
+            "building_began"
+          ]
+        },
+        {
+          "publisher": "Indian Infrastructure",
+          "date": "2018-01-30",
+          "url": "https://indianinfrastructure.com/2018/01/30/pnc-infratech-achieves-financial-closure-for-chitradurga-davanagere-road-project/",
+          "quote": "PNC Infratech Limited has achieved financial closure for the Chitradurga-Davanagere six-laning road project."
+        }
+      ]
+    }
+  ]
+}

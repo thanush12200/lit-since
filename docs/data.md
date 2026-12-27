@@ -391,7 +391,8 @@ New lights far from any town, for which somebody has found out what shines there
 - `answer` is the position of the right one in `choices`. The wrong ones are the right ones of other lights. They
   are of three other kinds and have other words, and none of them is true here as well: not for a thing that the
   map has within 5 km, not for another light within 10 km, and not for what often stands beside such works, like
-  a power station. A light has the same four every day, until another light gets a name or loses it.
+  a power station. The answers take turns over the days, so that none of them becomes known as the one that is
+  never right. A light has the same four every day, until another light gets a name or loses it.
 - `date` in a source is as exact as the source: a day, a month, a year, or an empty text.
 - `day` has two daytime pictures from the satellites Sentinel-2, square, `across` km wide, with north at the
   top and the light in the middle. They are 5 km wide, and narrower where closed land lies beside the light: it

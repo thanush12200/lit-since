@@ -12,6 +12,8 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
+from collections.abc import Iterator
 from datetime import date
 from hashlib import sha256
 from math import cos, radians
@@ -28,7 +30,6 @@ from .spots import FIRST_FAR
 
 BESIDE = 5  # km around a light in which nothing on the map may be a wrong answer
 NEARBY = 10  # km. So near, what stands at another light counts as well
-REGION = 700  # km
 
 # Large works often have these beside them, also where the map does not know it
 SERVANTS = {"industrial area", "power station", "railway", "substation"}
@@ -42,18 +43,32 @@ TOGETHER = (
 EVERYWHERE = {"town", "village"}  # beside every light, so never a wrong answer
 BOUND = {"port": {"coast", "river"}, "dam": {"forest", "hill", "river"}}  # nobody would believe them elsewhere
 
+NOTHING = Counter()
+
 FACTS = ("id", "lat", "lon", "light", "before", "state", "town", "km", "since", "slowly", "came", "land", "name")
 
 
-def question(light: dict, others: list[dict], beside: set[str]) -> tuple[list[str], int] | None:
+def questions(lights: list[dict], sites: list[dict]) -> Iterator[tuple[dict, tuple[list[str], int] | None]]:
+    """Every light with its question. The answers take turns: people come back, and they would soon know the one
+    that is offered all the time and never right."""
+    seen = Counter()
+    for light in lights:
+        asked = question(light, [other for other in lights if other is not light], _beside(light, sites), seen)
+        if asked:
+            seen.update(asked[0])
+        yield light, asked
+
+
+def question(light: dict, others: list[dict], beside: set[str], seen: Counter = NOTHING) -> tuple[list[str], int] | None:
     """Four answers and the position of the right one. Nothing when there are too few others.
 
     The wrong ones are the right ones of other lights: of other kinds, and never true here as well.
-    `beside` are the kinds of all things that the map has around the light.
+    `beside` are the kinds of all things that the map has around the light, and `seen` says how often each
+    answer was in a question before this one.
     """
     nearby = {other["kind"] for other in others if distance(light, other) < NEARBY}
     rivals = [other for other in others if not _may_be_true(light["kind"], other["kind"], beside, nearby)]
-    rivals.sort(key=lambda other: (_strange(light, other), _chance(light, other["answer"])))
+    rivals.sort(key=lambda other: (_strange(light, other), seen[other["answer"]], _chance(light, other["answer"])))
     wrong, said = {}, {light["answer"].casefold()}
     for other in rivals:
         words = other["answer"].casefold()  # a factory and steel works can both be "A steel plant"
@@ -79,9 +94,9 @@ def _may_be_true(kind: str, other: str, beside: set[str], nearby: set[str]) -> b
 
 
 def _strange(light: dict, other: dict) -> int:
-    """How odd an answer would sound here. The best ones are from the same kind of land in the same region."""
+    """How odd an answer would sound here. The best ones are from the same kind of land."""
     odd = light["land"] not in BOUND.get(other["kind"], {light["land"]})
-    return 4 * odd + (light["land"] != other["land"]) + (distance(light, other) > REGION)
+    return 2 * odd + (light["land"] != other["land"])
 
 
 def _chance(light: dict, words: str) -> bytes:
@@ -118,9 +133,8 @@ def build(file: Path = ANSWERS) -> tuple[int, dict[str, list[str]]]:
 
     sites = json.loads((work() / "osm" / "sites.json").read_text())["sites"]
     shown = []
-    for light in ready:
-        others = [other for other in ready if other is not light]
-        if asked := question(light, others, _beside(light, sites)):
+    for light, asked in questions(ready, sites):
+        if asked:
             shown.append(_entry(light, *asked))
         else:
             wrong[f"{light['id']} {light['name']}"] = ["there are not three wrong answers for it"]

@@ -1,12 +1,14 @@
 """The lights and their names in these tests are invented."""
 
 import json
+from collections import Counter
+from itertools import islice
 from math import cos, radians
 
 import pytest
 
 from pipeline import answers, proof
-from pipeline.answers import main, question
+from pipeline.answers import main, question, questions
 from pipeline.pictures import NoAnswer
 
 FACTS = {
@@ -108,7 +110,7 @@ def test_a_port_is_offered_at_the_coast_and_not_between_fields():
     assert wrong(FACTORY, few) == {"An airport", "A temple town", "A port"}
 
 
-def test_answers_from_the_same_land_and_region_come_first():
+def test_answers_from_the_same_land_come_first():
     near = [light(30 + n, kind, f"A {kind}", lat=20 + n) for n, kind in enumerate(("airport", "stadium", "dam"), 1)]
     far = [light(40 + n, kind, f"A far {kind}", "desert", lat=30) for n, kind in enumerate(("campus", "temple", "road"))]
     hill = light(1, "factory", "A car factory", "fields")
@@ -117,6 +119,25 @@ def test_answers_from_the_same_land_and_region_come_first():
         "A stadium",
         "A college",
     }
+
+
+def test_the_wrong_answers_take_turns():
+    """Whoever comes every day would soon know the one that is offered all the time and never right."""
+    roads = [light(n, "road", f"Road {n}", lat=10 + n) for n in range(6)]
+    kinds = ("airport", "campus", "factory", "mine", "stadium", "temple")
+    others = [light(10 + n, kind, f"A {kind}", lat=20 + n) for n, kind in enumerate(kinds)]
+    asked = [four for one, four in questions(roads + others, []) if one["kind"] == "road"]
+    offered = Counter(answer for choices, right in asked for answer in choices if answer != choices[right])
+    assert offered == {f"A {kind}": 3 for kind in kinds}
+
+
+def test_what_was_right_yesterday_is_not_offered_today():
+    kinds = ("temple", "road", "airport", "campus", "factory", "mine", "stadium", "steel works")
+    for number in range(0, 200, 10):
+        lights = [light(number + n, kind, f"A {kind}", lat=10 + n) for n, kind in enumerate(kinds)]
+        _, (today, (choices, right)) = islice(questions(lights, []), 2)
+        assert choices[right] == today["answer"] == "A road"
+        assert "A temple" not in choices
 
 
 def test_a_light_always_has_the_same_question():
