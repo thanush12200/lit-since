@@ -8,10 +8,12 @@ place that must not be shown. Where work/lights.json is, these lights are looked
 import json
 import re
 from collections.abc import Iterator
+from datetime import date, timedelta
 from itertools import pairwise
 from os.path import relpath
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 from pipeline.known import FIRST as FIRST_KNOWN
@@ -22,6 +24,8 @@ from pipeline.spots import FIRST_FAR
 LARGEST = 900_000_000  # bytes. GitHub Pages takes 1 GB
 PHOTOGRAPHS = ("phone.jpg", "small.jpg", "mac.jpg", "last-night.json", "mornings.json")
 RIVER = 48  # cells across
+MIXED = 4  # weeks at both ends of a year, in which the packing mixes it with the next one
+BLUR = 10  # grey steps. The packing makes equal weeks differ by up to 4.4. Real ones differ by 14.8 at least
 BESIDE = 2  # km. The lights far from towns are at least three from each other, and more than four from every town
 
 TEXT = (".html", ".css", ".js", ".json", ".svg", ".txt", ".xml", ".webmanifest")
@@ -134,7 +138,7 @@ def _lists(folder: Path, wanted: Files) -> Iterator[str]:
         if places["match"] != spellings["match"]:
             yield "places.json and spellings.json do not have the same match"
         many = sum(len(light) - 3 for light in places["lights"] if light)
-        lists = {f"places.json: {field}": places[field] for field in ("state", "from")}
+        lists = {f"places.json: {field}": places[field] for field in ("state", "size", "from")}
         lists |= {f"spellings.json: {field}": spellings[field] for field in ("kannada", "hindi", "other")}
         lists |= {f"spellings.json: from.{field}": letters for field, letters in spellings["from"].items()}
         yield from (f"{name} has {len(one)} entries for {many} places" for name, one in lists.items() if len(one) != many)
@@ -146,6 +150,7 @@ def _lists(folder: Path, wanted: Files) -> Iterator[str]:
                 yield f"new-lights.json: light {light['id']} has no name"
             if not FIRST_FAR <= light["id"] < FIRST_KNOWN:
                 yield f"new-lights.json: {light['id']} is not the number of a light far from towns"
+    near_border = _near_border()
     for name in wanted:
         if name.startswith("river/") and name.endswith(".json"):
             river = _json(folder / name)
@@ -153,6 +158,31 @@ def _lists(folder: Path, wanted: Files) -> Iterator[str]:
                 yield f"{name}: it is the river of light {river['light']}"
             if len(river["seen"]) != river["weeks"]:
                 yield f"{name}: seen has {len(river['seen'])} letters for {river['weeks']} weeks"
+            elif river["yearly"] and not _once_a_year(river, folder / f"river/{river['light']}.webp"):
+                yield f"{name}: it has to show one value a year, and its weeks differ"
+            if river["light"] in near_border and not river["yearly"]:
+                yield f"{name}: its town is near a border, and it shows every week"
+
+
+def _near_border() -> set[int]:
+    """The towns whose rivers may show only one value a year. Only the computers that make the data know them."""
+    towns = work() / "towns.json"
+    return {light["id"] for light in _json(towns)["lights"] if light["yearly"]} if towns.exists() else set()
+
+
+def _once_a_year(river: dict, picture: Path) -> bool:
+    """Whether all weeks of a year look the same, so that nobody can see when lights went out for some days."""
+    first = date.fromisoformat(river["first"])
+    years = np.array([(first + timedelta(days=river["step"] * week)).year for week in range(river["weeks"])])
+    seen = np.array([*river["seen"]])
+    with Image.open(picture) as opened:
+        rows = np.asarray(opened.convert("L"), int)
+    for year in np.unique(years):
+        weeks = np.flatnonzero(years == year)
+        inside = rows[weeks[MIXED:-MIXED]]
+        if len(np.unique(seen[weeks])) > 1 or (len(inside) and np.ptp(inside, axis=0).mean() > BLUR):
+            return False
+    return True
 
 
 # --- keys, and lights that nobody has named

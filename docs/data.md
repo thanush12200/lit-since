@@ -296,18 +296,23 @@ light are left out and listed under `"empty"`. A grey value g stands for the lig
   "licence": "ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/",
   "match": "d00ecf9a",
   "states": ["Andaman and Nicobar Islands", "Andhra Pradesh"],
-  "lights": [[15.27, 76.39, 22.44, "Hosapete"], null, [13.35, 74.78, 10.84, "Udupi", "Manipal", "Badagabettu"]],
+  "lights": [[15.269, 76.392, 22.44, "Hosapete"], null, [13.348, 74.784, 10.84, "Udupi", "Manipal", "Badagabettu"]],
   "state": [13, 13, 13, 13],
+  "size": "6531",
   "from": "ooow"
 }
 ```
 
 A light stands at the position of its number: latitude, longitude, the light now, and the names of its
-places, the best known one first. `null` is a number that is no longer used. Two decimals are at most
-one cell away from the middle of the light.
+places, the best known one first. `null` is a number that is no longer used. Three decimals are at most an
+eighth of a cell away from the middle of the light. With two, the ground of a town and its river below did
+not fit to each other.
 
 `state` has one entry for every place, in the order of the names in `lights`: a position in `states`.
-`from` has one letter for every place in the same order, for the source of its name.
+`size` has one digit for every place in the same order, for its people: 0 is fewer than 5,000 or unknown, and
+1 to 9 begin at 5,000, 10,000, 20,000, 50,000, 100,000, 200,000, 500,000, a million and three million. The
+search shows large towns first. Brightness alone puts small places beside Delhi before Bengaluru, because
+they share its light. `from` has one letter for every place in the same order, for the source of its name.
 
 `spellings.json` is in the same order: `kannada` and `hindi` with one text for every place (empty when
 no source has a name), `other` with a list of older and other spellings, and `from.kannada` and

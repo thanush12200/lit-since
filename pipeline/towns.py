@@ -9,6 +9,7 @@
 
 import json
 import re
+from bisect import bisect_right
 from collections import Counter
 from datetime import date
 from hashlib import sha256
@@ -27,6 +28,8 @@ from .wikidata import towns as towns_of_wikidata
 
 # People and nW/cm2/sr. Of the towns with 100,000 people whose position is sure, 99 in 100 are brighter than 5
 FAINT = ((1_000_000, 15), (100_000, 4))
+# People. The search needs no more than this: who types a letter looks for a large town first
+SIZES = (5_000, 10_000, 20_000, 50_000, 100_000, 200_000, 500_000, 1_000_000, 3_000_000)
 CREDIT = {
     "credit": "© OpenStreetMap contributors (ODbL 1.0), GeoNames (CC BY 4.0), Wikidata (CC0)",
     "licence": "ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/",
@@ -137,7 +140,7 @@ def for_site(places: list[dict], lights: list[dict]) -> tuple[dict, dict]:
     rows = [None] * (1 + max(light["id"] for light in lights))
     for light in lights:
         names = [known[one]["name"] for one in light["places"]]
-        rows[light["id"]] = [round(light["lat"], 2), round(light["lon"], 2), light["light"], *names]
+        rows[light["id"]] = [round(light["lat"], 3), round(light["lon"], 3), light["light"], *names]
     order = [known[one] for light in sorted(lights, key=lambda light: light["id"]) for one in light["places"]]
     states = sorted({place["state"] for place in places})
     match = {"match": sha256(json.dumps([place["id"] for place in order]).encode()).hexdigest()[:8]}
@@ -145,6 +148,7 @@ def for_site(places: list[dict], lights: list[dict]) -> tuple[dict, dict]:
         "states": states,
         "lights": rows,
         "state": [states.index(place["state"]) for place in order],
+        "size": "".join(str(bisect_right(SIZES, place["people"])) for place in order),
         "from": "".join(place["from"][0] for place in order),
     }
     second = {field: [place[field] for place in order] for field in (*LANGUAGES, "other")}

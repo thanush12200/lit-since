@@ -68,6 +68,8 @@ same way:
   texts, programs, pictures and fonts, and any other kind of file is refused.
 - `places.json` and `spellings.json` belong together, every light has a name and its river, and every new light
   has its daytime pictures.
+- The river of a town near a border shows one value a year, in the picture and in `seen`. On a computer with
+  `work/towns.json` the check also asks whether any of these towns still has a river with every week.
 - The number of a light far from a town is in the data only when the light is in `new-lights.json`. On a computer
   with `work/lights.json` the places of all other such lights are looked for too, in every text.
 - Nothing looks like a key, and nothing is loaded from an address that networks in India block.

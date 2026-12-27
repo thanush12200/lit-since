@@ -164,9 +164,9 @@ def test_a_light_stands_at_the_position_of_its_number_with_the_names_of_its_plac
     ]
     first, second = for_site(places, [light(0, 1, 2), light(2, 3, lat=16.0, bright=1.2)])
     assert first["lights"] == [
-        [15.27, 76.39, 24.45, "Bigpur", "Smallpur"],  # a cell is 0.0044 degrees, so this is one cell off at most
+        [15.269, 76.388, 24.45, "Bigpur", "Smallpur"],  # a cell is 0.0044 degrees, so this is its eighth part off at most
         None,  # a light that is gone
-        [16.0, 76.39, 1.2, "Farpur"],
+        [16.0, 76.388, 1.2, "Farpur"],
     ]
     assert [first["states"][n] for n in first["state"]] == ["Karnataka", "Andhra Pradesh", "Goa"]
     assert first["from"] == "owg"
@@ -174,6 +174,14 @@ def test_a_light_stands_at_the_position_of_its_number_with_the_names_of_its_plac
     assert second["hindi"] == ["", "", "फरपुर"]
     assert second["other"] == [["Bigpore", "Bigapur"], [], []]
     assert second["from"] == {"kannada": "wo-", "hindi": "--o"}
+
+
+def test_every_place_has_one_digit_for_its_people():
+    limits = [5_000, 10_000, 20_000, 50_000, 100_000, 200_000, 500_000, 1_000_000, 3_000_000]
+    people = [0, *(many for limit in limits for many in (limit - 1, limit)), 12_442_373]
+    places = [place(n, f"Town {n}", n, people=many) for n, many in enumerate(people)]
+    first, _ = for_site(places, [light(n, n) for n in reversed(range(len(people)))])
+    assert first["size"] == "00112233445566778899"
 
 
 def test_two_files_that_do_not_belong_together_can_be_noticed():

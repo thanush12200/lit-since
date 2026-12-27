@@ -31,12 +31,12 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: pip install -e .
-      - name: Get the names of the towns, their rivers and the list of what must not be shown
+      - name: Get the names of the towns, their rivers and the lists of what must not be shown
         run: |
           mkdir -p web/public/data
           gh release download site-data --dir archives --pattern site-data.json --pattern data-names.tar.gz
           tar -xzf archives/data-names.tar.gz -C web/public/data
-          gh release download history --dir work --pattern lights.json --pattern river.tar.gz
+          gh release download history --dir work --pattern lights.json --pattern towns.json --pattern river.tar.gz
           tar -xzf work/river.tar.gz -C web/public/data
       - run: python -m pipeline.publish pack archives rivers
       - run: gh release upload site-data archives/data-rivers.tar.gz archives/site-data.json --clobber

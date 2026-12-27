@@ -4,6 +4,7 @@ import shutil
 import tarfile
 from pathlib import Path
 
+import numpy as np
 import pytest
 from PIL import Image
 
@@ -26,10 +27,8 @@ def picture(path, size):
 
 
 def river(data, light, weeks=30):
-    write(
-        data / f"river/{light}.json",
-        {"light": light, "weeks": weeks, "seen": "1" * weeks, "years": {"light": [14.76, 15.5]}},
-    )
+    about = {"light": light, "first": "2012-01-24", "step": 7, "weeks": weeks, "yearly": False, "seen": "1" * weeks}
+    write(data / f"river/{light}.json", about | {"years": {"light": [14.76, 15.5]}})
     picture(data / f"river/{light}.webp", (48, weeks))
 
 
@@ -51,7 +50,8 @@ def data(tmp_path, monkeypatch):
     for tile in ("0-0", "0-1", "1-0"):
         picture(folder / f"map/tiles/{tile}.webp", (12, 24))
     lights = [[15.27, 76.39, 22.44, "Hosapete"], None, [13.35, 74.78, 10.84, "Udupi", "Manipal"]]
-    places = {"match": "d00e", "states": ["Karnataka"], "lights": lights, "state": [0, 0, 0], "from": "ooo"}
+    lists = {"state": [0, 0, 0], "size": "654", "from": "ooo"}
+    places = {"match": "d00e", "states": ["Karnataka"], "lights": lights, **lists}
     write(folder / "places.json", places)
     texts = {"kannada": ["ಹೊಸಪೇಟೆ", "ಉಡುಪಿ", ""], "hindi": ["", "", ""], "other": [["Hospet"], [], []]}
     write(folder / "spellings.json", {"match": "d00e", **texts, "from": {"kannada": "ww-", "hindi": "---"}})
@@ -314,20 +314,52 @@ def test_places_and_spellings_have_to_belong_together(data):
     assert any("match" in problem for problem in check_data(data))
 
 
-@pytest.mark.parametrize("field", ["state", "from", "kannada", "hindi", "other", "from.kannada", "from.hindi"])
+@pytest.mark.parametrize("field", ["state", "size", "from", "kannada", "hindi", "other", "from.kannada", "from.hindi"])
 def test_every_list_has_one_entry_for_every_place(data, field):
     def shorten(content):
         *outer, name = field.split(".")
         inside = content[outer[0]] if outer else content
         inside[name] = inside[name][:-1]
 
-    change(data / ("places.json" if field in ("state", "from") else "spellings.json"), shorten)
+    change(data / ("places.json" if field in ("state", "size", "from") else "spellings.json"), shorten)
     assert any(f"{field} has 2 entries for 3 places" in problem for problem in check_data(data))
 
 
 def test_a_river_says_for_every_week_whether_it_was_seen(data):
     change(data / "river/0.json", lambda one: one.update(seen=one["seen"][:-1]))
     assert any("river/0.json" in problem and "29" in problem for problem in check_data(data))
+
+
+def near_a_border(data, rows, seen):
+    """Makes light 2 a town near a border, with one row and one letter for every week from January 2012 on."""
+    river(data, 2, weeks=len(rows))
+    change(data / "river/2.json", lambda one: one.update(yearly=True, seen=seen))
+    grey = np.repeat(np.array(rows, np.uint8)[:, None], 48, axis=1)
+    Image.fromarray(grey).save(data / "river/2.webp", quality=60)
+
+
+def test_near_a_border_a_river_with_one_value_a_year_may_go_online(data):
+    near_a_border(data, [40] * 49 + [160] * 53 + [60] * 20, "1" * 49 + "0" * 53 + "1" * 20)  # 2013 has 53 Tuesdays
+    assert check_data(data) == []
+
+
+def test_near_a_border_nobody_can_see_when_the_lights_went_out_for_a_week(data):
+    near_a_border(data, [40] * 49 + [160] * 20 + [20] + [160] * 31, "1" * 101)
+    assert any("river/2" in problem and "year" in problem for problem in check_data(data))
+
+
+def test_near_a_border_nobody_can_see_which_weeks_were_clear(data):
+    near_a_border(data, [40] * 49 + [160] * 52, "1" * 60 + "0" + "1" * 40)
+    assert any("river/2" in problem and "year" in problem for problem in check_data(data))
+
+
+def test_a_river_from_before_its_town_was_known_to_be_near_a_border_is_found(data, tmp_path):
+    towns = [{"id": 0, "yearly": False}, {"id": 2, "yearly": True}]
+    write(tmp_path / "work/towns.json", {"lights": towns})
+    problems = check_data(data)
+    assert len(problems) == 1
+    assert "river/2" in problems[0]
+    assert "border" in problems[0]
 
 
 def test_new_lights_have_the_form_that_is_in_the_documents(data):
