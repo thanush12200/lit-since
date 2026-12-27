@@ -1,0 +1,56 @@
+name: Alarm clock
+
+# Starts "Last night" at 05:20 in India. GitHub's own timer does that hours late or not at all. This clock
+# waits in rooms that open after a fixed number of minutes, uses no machine meanwhile, and then starts
+# itself again. docs/morning.md explains it.
+on:
+  workflow_dispatch:
+    inputs:
+      ring:
+        description: Only for the clock itself. The time that it waits for
+      before:
+        description: Only for the clock itself. The run that has started this one
+
+run-name: ${{ inputs.ring && format('Waits for {0}', inputs.ring) || 'Is wound up' }}
+
+permissions:
+  actions: write # to start jobs
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ring: ${{ steps.look.outputs.ring }}
+      room: ${{ steps.look.outputs.room }}
+      since: ${{ steps.look.outputs.since }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m pipeline.alarm look >>"$GITHUB_OUTPUT"
+        id: look
+        env:
+          RING: ${{ inputs.ring }}
+          BEFORE: ${{ inputs.before }}
+      - run: gh workflow run morning.yml --field last=${{ steps.look.outputs.last }}
+        if: steps.look.outputs.rings == 'true'
+  wait:
+    needs: look
+    if: needs.look.outputs.room
+    environment:
+      name: wait-${{ needs.look.outputs.room }}
+      deployment: false # it is only a waiting room
+    runs-on: ubuntu-latest
+    continue-on-error: true # GitHub sends a mail for every run that fails
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RING: ${{ needs.look.outputs.ring }}
+      ROOM: ${{ needs.look.outputs.room }}
+      SINCE: ${{ needs.look.outputs.since }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m pipeline.alarm waited
+      - run: gh workflow run alarm.yml --field ring="$RING" --field before="$GITHUB_RUN_ID"

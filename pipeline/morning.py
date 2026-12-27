@@ -21,6 +21,7 @@ from pipeline.nights import INDIA_TIME
 from pipeline.paths import site
 
 BRANCH = "last-night"
+FIRST = time(5, 10)  # NASA has the pictures at about 05:20. Long before that there is no point in waiting
 WAIT = timedelta(minutes=4)  # between two looks
 KEPT = 60  # mornings in the notes
 
@@ -88,7 +89,8 @@ def main(arguments: list[str] | None = None) -> int:
             published = files
         if wanted <= set(published):
             break
-        if until is None or india_now() + WAIT > datetime.combine(india_now().date(), until):
+        now = india_now()
+        if until is None or now.time() < FIRST or now + WAIT > datetime.combine(now.date(), until):
             return lastnight.OLD_PICTURE
         sleep(WAIT.seconds)
     print(f"night of {night}: all photographs are on the branch {BRANCH}")

@@ -403,8 +403,8 @@ enough. The photo is made from these layers of NASA's map server:
 | `VIIRS_…_Brightness_Temp_BandI5_Night` | cold clouds, when there is no moonlight |
 | `VIIRS_NOAA20_Clear_Sky_Confidence_Night` | the share under cloud, and where the warmth of the ground can be seen |
 
-**Every morning** `.github/workflows/morning.yml` starts `python -m pipeline.morning` several times. It
-puts each new photo on the branch `last-night` as soon as it is there, together with `last-night.json`
+**Every morning** `.github/workflows/morning.yml` runs `python -m pipeline.morning` ([how it starts in
+time](morning.md)). It puts each new photo on the branch `last-night` as soon as it is there, together with `last-night.json`
 and `mornings.json`. The branch holds nothing else and has no history, because a year of photos would
 weigh 800 MB. `mornings.json` tells when each photo came, in Indian time:
 

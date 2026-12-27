@@ -1,20 +1,19 @@
 name: Last night
 
 # Every morning in India: makes the photograph of last night and puts it on the branch last-night.
-# GitHub starts jobs late now and then, and NASA's pictures are not always there at the same time, so
-# there are several starts. Those that find the photograph there already end at once.
+# alarm.yml starts it. GitHub's own timer comes hours late or not at all, so its starts are planned for the
+# whole night. They wind up the clock again, should it ever have stopped, and make a photograph that is missing.
 on:
   schedule:
-    - cron: "13 0 * * *" # 05:43 in India
-    - cron: "28 0 * * *"
-    - cron: "43 0 * * *"
-    - cron: "58 0 * * *"
-    - cron: "13 1 * * *"
-    - cron: "43 1 * * *"
-    - cron: "43 3 * * *" # 09:13
+    - cron: "41 0-3,18-23 * * *"
   workflow_dispatch:
+    inputs:
+      last:
+        description: The last start of the day. Only this one may fail, because GitHub sends a mail for every run that fails
+        type: boolean
 
 permissions:
+  actions: write # to wind up the clock
   contents: write
 
 concurrency:
@@ -23,9 +22,8 @@ concurrency:
 jobs:
   photograph:
     runs-on: ubuntu-latest
-    # GitHub sends a mail for every run that fails. One a day is enough, so only the last start tells
-    continue-on-error: ${{ github.event.schedule != '43 3 * * *' }}
-    timeout-minutes: 20
+    continue-on-error: ${{ !inputs.last }}
+    timeout-minutes: 150 # it may look again until 07:15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -34,9 +32,13 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: pip install -e .
-      - run: python -m pipeline.morning || [ $? = 3 ] # 3: NASA's pictures are not there yet
+      - run: python -m pipeline.morning --until 07:15 || [ $? = 3 ] # 3: NASA's pictures are not there yet
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+      - run: gh workflow run alarm.yml
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}

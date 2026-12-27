@@ -32,6 +32,7 @@ patience: three pictures at a time.
 
 - [What the pictures can and cannot show](docs/measurements.md)
 - [Files](docs/data.md)
+- [The morning job, and why it has its own alarm clock](docs/morning.md)
 
 ## The website
 

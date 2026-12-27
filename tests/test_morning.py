@@ -122,6 +122,11 @@ def test_it_gives_up_at_the_given_time(start):
     assert start([], [], arguments=["--until", "06:39"]) == OLD_PICTURE
 
 
+def test_in_the_middle_of_the_night_it_looks_only_once(start):
+    start.clock.now = lambda: datetime(2026, 12, 27, 3, 0)
+    assert start([], arguments=["--until", "07:15"]) == OLD_PICTURE
+
+
 def test_every_photograph_is_published_as_soon_as_it_is_there(start, monkeypatch):
     seen = []
     monkeypatch.setattr(start.clock, "sleep", lambda seconds: seen.append(names(start)), raising=False)
