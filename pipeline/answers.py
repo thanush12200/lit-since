@@ -110,7 +110,7 @@ def build(file: Path = ANSWERS) -> tuple[int, dict[str, list[str]]]:
             _copy_river(light["id"])
             day = publish(light)
             if "after" not in day:
-                raise LookupError("there is no clear daytime picture")
+                raise LookupError("there is no clear daytime picture that may be shown")
         except (LookupError, NoAnswer) as problem:
             wrong[f"{light['id']} {light['name']}"] = [str(problem)]
         else:

@@ -394,7 +394,9 @@ New lights far from any town, for which somebody has found out what shines there
   a power station. A light has the same four every day, until another light gets a name or loses it.
 - `date` in a source is as exact as the source: a day, a month, a year, or an empty text.
 - `day` has two daytime pictures from the satellites Sentinel-2, square, `across` km wide, with north at the
-  top and the light in the middle. `before` is missing when there is no clear one from the time before the light
+  top and the light in the middle. They are 5 km wide, and narrower where closed land lies beside the light: it
+  must not be in a picture. When it is so near that less than 2.4 km would be left, the light is not on the
+  website. `before` is missing when there is no clear one from the time before the light
   and before the building began. That is the time before the year in `since`, or else before the three years
   around `came`.
 - The order is that of the days: the site shows one light a day, and starts again after the last one.

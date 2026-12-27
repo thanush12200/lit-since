@@ -49,6 +49,7 @@ def satellite(monkeypatch, tmp_path):
     made = Satellite()
     monkeypatch.setattr(daylight, "choose", lambda *asked, **more: made.choose(*asked, **more))
     monkeypatch.setattr(daylight, "crop", lambda *asked: made.crop(*asked))
+    monkeypatch.setattr(daylight, "room", lambda lat, lon, most: most)
     monkeypatch.setenv("LIT_WORK", str(tmp_path / "work"))
     monkeypatch.setenv("LIT_SITE", str(tmp_path / "site"))
     (tmp_path / "work" / "daylight").mkdir(parents=True)
@@ -151,6 +152,25 @@ def test_the_pictures_from_the_search_for_names_are_used_again(satellite, folder
     shown = folder.parents[1] / "site"
     for one in (day["before"], day["after"]):
         assert (shown / one["file"]).read_bytes() == (folder / one["file"].split("/")[1]).read_bytes()
+
+
+def test_closed_land_beside_a_light_is_not_in_its_pictures(satellite, folder, monkeypatch):
+    take(LIGHT, folder)
+    monkeypatch.setattr(daylight, "room", lambda lat, lon, most: 2.09)
+    day = publish(NAMED)
+    assert day["across"] == 3.4  # 1.7 km to each side
+    for name in ("before", "after"):
+        small, whole = pixels(folder.parents[1] / "site" / day[name]["file"]), pixels(folder / f"100007-{name}.webp")
+        assert small.shape == (340, 340, 3)
+        assert np.abs(small.astype(int) - whole[80:-80, 80:-80]).mean() < 3  # the middle, packed once more
+
+
+def test_a_light_with_closed_land_too_near_has_no_picture(satellite, folder, monkeypatch):
+    publish(NAMED)
+    assert names(folder.parents[1] / "site" / "daylight") == ["100007-after.webp", "100007-before.webp"]
+    monkeypatch.setattr(daylight, "room", lambda lat, lon, most: 1.4)  # the map knows more than it did before
+    assert not {"before", "after"} & publish(NAMED).keys()
+    assert names(folder.parents[1] / "site" / "daylight") == []
 
 
 def test_a_picture_in_which_the_building_has_begun_is_not_from_before(satellite, folder):

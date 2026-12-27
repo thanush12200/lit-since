@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .looks import FIRST, Look, choose
 from .nightphoto import FONT
-from .osm import write
+from .osm import room, write
 from .paths import site, work
 from .pictures import NoAnswer
 from .proof import named
@@ -32,6 +32,8 @@ from .tone import develop
 TIMES, BRIGHT = 4, 3  # a new light is this many times as bright as in 2012-14, and has so many nW/cm2/sr
 SIZE = ACROSS // CELL  # every cell of the satellite is a pixel
 QUALITY = 80  # 57 KB for a picture, on average
+SPARE = 0.3  # km between a picture and the closed land beside it, because no map is exact
+LEAST = 240  # cells. A smaller picture does not show what came on
 
 # A sheet: before, now, and the middle of now from nearer
 SIDE, GAP, FOOT = 450, 8, 36  # pixels
@@ -75,15 +77,32 @@ def publish(light: dict) -> dict:
         folder.mkdir(parents=True, exist_ok=True)
         note = take(light, folder, until=until, sheet=True)
     shown.mkdir(parents=True, exist_ok=True)
-    day = {"across": ACROSS / 1000}
+    side = _side(light)
+    day = {"across": side * CELL / 1000}
     for name in ("before", "after"):
         picture = f"{light['id']}-{name}.webp"
-        if note[name] and (name == "after" or _from_before(note, until)):
-            _write(shown / picture, (folder / picture).read_bytes())
+        if side and note[name] and (name == "after" or _from_before(note, until)):
+            _show(folder / picture, shown / picture, side)
             day[name] = {"file": f"daylight/{picture}", "date": note[name]["date"]}
         else:
             (shown / picture).unlink(missing_ok=True)
     return day
+
+
+def _side(light: dict) -> int:
+    """How many cells the pictures on the website have on each side, without any closed land. 0: it is too near."""
+    whole = ACROSS / 2000 + SPARE
+    free = room(light["lat"], light["lon"], whole)
+    side = SIZE if free == whole else 20 * int(10 * (free - SPARE))
+    return side if side >= LEAST else 0
+
+
+def _show(made: Path, shown: Path, side: int) -> None:
+    if side == SIZE:
+        return _write(shown, made.read_bytes())
+    rim = (SIZE - side) // 2
+    with Image.open(made) as picture:
+        _keep(shown, np.asarray(picture.convert("RGB"))[rim:-rim, rim:-rim], QUALITY)
 
 
 def _first_day(moment: str) -> date:

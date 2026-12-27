@@ -541,6 +541,19 @@ def on_closed_land(lat: float, lon: float) -> bool:
     return any(area.get("site") and _fits(area | {"km": 0}, lat, lon) for area in _around(lat, lon))
 
 
+def room(lat: float, lon: float, most: float) -> float:
+    """How many km a square around this place can reach to each side before it touches a closed site. `most` at most."""
+    path = work() / "osm" / "closed.json"
+    here, scale = np.array([lon, lat]), (KM * cos(radians(lat)), KM)
+    for area in _areas(path, path.stat().st_mtime_ns)[0]:
+        west, south, east, north = area["box"]
+        away = max(west - lon, lon - east) * scale[0], max(south - lat, lat - north) * scale[1]
+        if area.get("site") and max(away) < most:
+            a, b = (area["from"] - here) * scale, (area["to"] - here) * scale
+            most = 0 if area["ring"] and _surrounded(a, b) else min(most, _reach(a, b))
+    return most
+
+
 def state_of(lat: float, lon: float) -> str:
     """The state in which a place is. An empty text: it is in the sea or in another country."""
     return next((area["why"] for area in _around(lat, lon, "states.json") if _fits(area, lat, lon)), "")
@@ -581,6 +594,15 @@ def _fits(area: dict, lat: float, lon: float) -> bool:
     along = np.clip(-(a * way).sum(1) / np.maximum((way**2).sum(1), 1e-12), 0, 1)
     near = np.hypot(*(a + way * along[:, None]).T).min() <= area["km"]
     return bool(near != area.get("outside", False))
+
+
+def _reach(a: np.ndarray, b: np.ndarray) -> float:
+    """How far a square around us can reach to each side before it touches one of the lines from `a` to `b`."""
+    (x, y), (right, up) = a.T, (b - a).T
+    # The larger one of |x| and |y| is smallest where both are equal, or at the end of the line that is nearer to there
+    moments = [(y - x, right - up), (-x - y, right + up)]
+    at = np.array([np.divide(part, all_, out=0 * x, where=all_ != 0) for part, all_ in moments]).clip(0, 1)
+    return float(np.maximum(abs(x + at * right), abs(y + at * up)).min())
 
 
 def _surrounded(a: np.ndarray, b: np.ndarray) -> bool:

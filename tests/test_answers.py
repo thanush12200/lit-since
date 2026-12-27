@@ -275,7 +275,7 @@ def test_a_light_without_a_river_or_a_clear_picture_is_left_out_and_reported(cou
     assert make(country, *FOUR)[0] == 1
     said = capsys.readouterr().out
     assert "100001 Works 100001: it has no river" in said
-    assert "120002 Works 120002: there is no clear daytime picture" in said
+    assert "120002 Works 120002: there is no clear daytime picture that may be shown" in said
 
 
 def test_four_answers_are_needed_for_a_question(country, capsys):

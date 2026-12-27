@@ -13,7 +13,7 @@ osmium = pytest.importorskip("osmium", reason="needs the extra 'osm'")
 from osmium.osm.mutable import Node, Relation, Way  # noqa: E402
 
 from pipeline import osm  # noqa: E402
-from pipeline.osm import closed, on_closed_land, outline, read, select, state_of  # noqa: E402
+from pipeline.osm import closed, on_closed_land, outline, read, room, select, state_of  # noqa: E402
 
 LAND = (70.0, 10.0, 90.0, 30.0)  # west, south, east, north of the invented country
 PLAIN = (70.0, 10.0, 90.0, 28.0)  # the open state
@@ -339,6 +339,41 @@ def test_what_stands_on_military_nuclear_or_prison_land_is_closed_and_a_little_a
     assert on_closed_land(20.0, 80.0)
     assert not on_closed_land(20.0 + 1.5 / 111.2, 80.0)  # 500 m from its fence
     assert not on_closed_land(29.0, 80.0)  # a closed state, but nothing stands here
+
+
+def test_a_picture_has_room_until_its_edge_or_its_corner_meets_closed_land(build):
+    m = country()
+    up, right = 1 / 111.2, 1 / (111.2 * cos(radians(20)))  # a kilometre
+    m.square(20 + 3 * up, 80.0, 2, landuse="military")  # begins two km north of the first place
+    m.square(20 - 2.4 * up, 82 + 2.4 * right, 1, landuse="military")  # its corner is 1.9 km away in both directions
+    m.square(20.0, 84.0, 9, landuse="military")  # all around the third place
+    m.square(20 + 1.5 * up, 86.0, 1, landuse="industrial", name="Ordinary Works")
+    build(m)
+    assert room(20.0, 80.0, 2.5) == pytest.approx(2.0, abs=0.03)
+    assert room(20.0, 82.0, 2.5) == pytest.approx(1.9, abs=0.03)
+    assert room(20.0, 80.0, 1.5) == 1.5  # nobody asked for more
+    assert room(20.0, 84.0, 2.5) == 0
+    assert room(20.0, 86.0, 2.5) == 2.5
+    assert room(27.999, 80.0, 2.5) == 2.5  # a closed state is a rule about its lights, and nothing stands on the line
+
+
+def test_the_long_sides_of_closed_land_count_and_not_only_its_corners(build):
+    m = country()
+    up, right = 1 / 111.2, 1 / (111.2 * cos(radians(20)))  # a kilometre
+    m.square(20 + 6.5 * up, 80.0, 9, landuse="military")  # its side is two km north of the first place, and nine long
+    m.square(20.0, 82 - 6.2 * right, 9, landuse="military")  # and here 1.7 km in the west
+    first = m.node(20.0, 84 + 3 * right)
+    m.way(first, (20 + 3 * up, 84 + 3 * right), (20 + 3 * up, 84.0), first, landuse="military")  # from the east to the north
+    first = m.node(20.0, 86 - 3.4 * right)
+    m.way(first, (20 + 3.4 * up, 86 - 3.4 * right), (20 + 3.4 * up, 86.0), first, landuse="military")  # and from the west
+    m.way((20 + 1.2 * up, 88.0), (20 + 4 * up, 88.0), military="yes")  # a wall between two places
+    build(m)
+    assert room(20.0, 88.0, 2.5) == pytest.approx(1.2, abs=0.03)
+    assert room(20 + 5.2 * up, 88.0, 2.5) == pytest.approx(1.2, abs=0.03)
+    assert room(20.0, 80.0, 2.5) == pytest.approx(2.0, abs=0.03)
+    assert room(20.0, 82.0, 2.5) == pytest.approx(1.7, abs=0.03)
+    assert room(20.0, 84.0, 2.5) == pytest.approx(1.5, abs=0.03)
+    assert room(20.0, 86.0, 2.5) == pytest.approx(1.7, abs=0.03)
 
 
 def test_a_name_closes_a_place_that_nobody_tagged(build):
