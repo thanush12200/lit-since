@@ -19,7 +19,7 @@ ENGLISH = ("", "en")  # "" is a spelling without a language. Others are how Russ
 def places(folder: Path, session=requests) -> list[dict]:
     """Every inhabited place, also those without a number of people (0)."""
     found = {}
-    for row in _rows(PLACES, folder, session):
+    for row in rows(PLACES, folder, session):
         if row[6] == "P" and row[7] not in GONE:
             found[row[0]] = {
                 "id": int(row[0]),
@@ -30,14 +30,14 @@ def places(folder: Path, session=requests) -> list[dict]:
                 "people": int(row[14] or 0),
                 "quarter": row[7] == QUARTER,
             }
-    for row in _rows(NAMES, folder, session):
+    for row in rows(NAMES, folder, session):
         place, name = found.get(row[1]), plain(row[3])
         if place and row[2] in ENGLISH and name and name not in (place["name"], *place["other"]):
             place["other"].append(name)
     return [place for place in found.values() if place["name"]]
 
 
-def _rows(name: str, folder: Path, session) -> Iterator[list[str]]:
+def rows(name: str, folder: Path, session) -> Iterator[list[str]]:
     """The table in one of the archives. It is downloaded once: delete the file to get a newer one."""
     kept = folder / name.replace("/", "-")
     if not kept.exists():

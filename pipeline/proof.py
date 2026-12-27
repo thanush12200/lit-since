@@ -157,7 +157,7 @@ def problems(answer: dict, light: dict | None, year: dict | None) -> list[str]:
         return found
     if light is None:
         return [*_sources(answer), "there is no such light"]
-    return [*_sources(answer), *_place(answer, light), *_year(answer, year)]
+    return [*_sources(answer), *_place(answer, light), *out_of_time(answer, year)]
 
 
 def _form(thing: dict, form: dict) -> Iterator[str]:
@@ -209,7 +209,7 @@ def _place(answer: dict, light: dict) -> Iterator[str]:
         yield "it is on closed land"
 
 
-def _year(answer: dict, year: dict | None) -> Iterator[str]:
+def out_of_time(answer: dict, year: dict | None) -> Iterator[str]:
     """What was built must have brought the first light of a dark place, or most of the light of any place."""
     began, opened = answer.get("building_began"), answer.get("opened")
     lit = []

@@ -9,15 +9,17 @@ dependencies = ["numpy==2.5.5", "pillow==13.0.0", "requests==2.34.2"]
 [project.optional-dependencies]
 dev = ["pytest==9.2.0", "ruff==0.17.8"]
 osm = ["osmium==4.4.0", "shapely==2.2.0"]
+agent = ["mcp==2.4.1", "openpyxl==3.1.5", "opentelemetry-sdk==1.46.2"]
 
 [build-system]
 requires = ["setuptools>=80"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["pipeline"]
+packages = ["agent", "pipeline"]
 
 [tool.setuptools.package-data]
+agent = ["*.json"]
 pipeline = ["*.json", "fonts/*"]
 
 [tool.pytest.ini_options]

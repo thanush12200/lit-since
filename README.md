@@ -11,7 +11,7 @@ night work, and the website shows the globe. The search for a town is next.
 ## Run it
 
 ```bash
-python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev,osm]'
+python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev,osm,agent]'
 .venv/bin/python -m pytest                  # without the internet
 .venv/bin/python -m pytest -m network       # asks NASA for one small picture
 
@@ -38,6 +38,7 @@ patience: three pictures at a time.
 - [Files](docs/data.md)
 - [The morning job, and why it has its own alarm clock](docs/morning.md)
 - [How the website goes online, and how to take it back](docs/publishing.md)
+- [The agent that finds out what a light is, and how it is judged](docs/agent.md)
 
 ## The website
 
@@ -79,6 +80,12 @@ Names and places: © [OpenStreetMap](https://www.openstreetmap.org/copyright) co
 [Geofabrik](https://download.geofabrik.de/asia/india.html); [GeoNames](https://www.geonames.org/),
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); [Wikidata](https://www.wikidata.org/),
 CC0. The files `places.json` and `spellings.json` are offered under the ODbL 1.0 again.
+
+What the agent looks things up in: also [Global Energy Monitor](https://globalenergymonitor.org/), under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); [OurAirports](https://ourairports.com/data/), public
+domain; the applications on [PARIVESH](https://parivesh.nic.in/), collected by
+[Vonter](https://github.com/Vonter/india-environmental-approvals) under the ODbL 1.0; and
+[Wikipedia](https://en.wikipedia.org/), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The website and the date on the wallpaper are set in Anek Latin by The Anek Project Authors, under the
 SIL Open Font License 1.1 ([text](web/public/licences/anek.txt)).

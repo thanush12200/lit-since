@@ -1,0 +1,98 @@
+name: Agent
+
+# Everybody answers the same places: the two programs, and the agent three times with a small model that runs on
+# these machines. docs/agent.md tells the rules. The answers are kept with the run for 90 days; whoever has read them
+# commits them. Then a round only asks for the places that are missing. Answers of an older version stop it: move them
+# to another folder first, from tuning to tuning-1. Look at the jobs: a run that somebody starts by hand never fails
+# as a whole, because GitHub sends a mail for each that does.
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: Six places of our own for practice, the 20 to learn from, or the 40 that are asked once
+        type: choice
+        options: [practice, tuning, locked]
+      model:
+        description: One of agent/models.json
+        type: choice
+        options: [bolt-e4b-thinks, bolt-e4b, bolt-e2b]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent
+  queue: max
+
+defaults:
+  run:
+    shell: bash # stops when any part of a pipe fails
+
+env:
+  GH_REPO: ${{ github.repository }}
+  PART: ${{ inputs.part }}
+  MODEL: ${{ inputs.model }}
+
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        round: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e '.[agent]'
+      - name: Load what the tools look things up in
+        run: gh release download atlas --dir work --pattern atlas.db.gz && gunzip work/atlas.db.gz
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python -m agent.round "$PART" --model "$MODEL" --round "$ROUND"
+        timeout-minutes: 330 # what is there until then is kept
+        env:
+          ROUND: ${{ matrix.round }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: answers-${{ inputs.part }}-${{ matrix.round }}
+          path: |
+            agent/results/${{ inputs.part }}/agent-${{ matrix.round }}.jsonl
+            work/wikipedia
+            work/traces.jsonl
+            work/models/server.log
+
+  report:
+    needs: round
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e '.[agent]'
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: answers-${{ inputs.part }}-*
+          path: answers
+      - name: Put the rounds together
+        run: mkdir -p agent/results && cp -R answers/*/agent/results/. agent/results/
+      - run: gh release download atlas --dir work --pattern atlas.db.gz && gunzip work/atlas.db.gz
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python -m agent.round "$PART" # the two programs
+      - run: python -m agent.round "$PART" --report | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ inputs.part }}
+          path: agent/results/${{ inputs.part }}
