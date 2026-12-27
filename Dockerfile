@@ -13,6 +13,7 @@ FROM python:3.13-slim
 WORKDIR /src
 COPY pyproject.toml LICENSE ./
 COPY pipeline ./pipeline
+COPY agent ./agent
 RUN pip install --no-cache-dir . && rm -rf /src/*
 
 RUN useradd --uid 10001 --no-create-home lit && install -d -o lit -g lit /data

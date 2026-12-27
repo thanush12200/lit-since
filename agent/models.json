@@ -1,0 +1,27 @@
+{
+  "program": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz",
+    "sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83"
+  },
+  "server": ["-c", "16384", "-np", "1", "-fa", "on", "--cache-ram", "0", "--no-ui", "--offline"],
+  "models": {
+    "bolt-e2b": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/resolve/2d9e14bfc11f514814d65fd3c1f7126ded6cc524/Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf",
+      "sha256": "ca72b685d193c997f7a118aa00d95bf82b6ca69de7b91e540b4b602ac570c014",
+      "server": ["-lm", "mmap", "-lzm", "on", "--reasoning", "off", "--reasoning-budget", "0"],
+      "how": {"temperature": 1.0, "top_p": 0.95, "top_k": 64, "min_p": 0}
+    },
+    "bolt-e4b": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/resolve/f42033d1f1cbbb6c01610ee05d33644e7a611f49/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+      "sha256": "813360d24b7a366bd376f6ad479d4064d33c00568a9ca69eee514832f31f6514",
+      "server": ["-lm", "mmap", "-lzm", "on", "--reasoning", "off", "--reasoning-budget", "0"],
+      "how": {"temperature": 1.0, "top_p": 0.95, "top_k": 64, "min_p": 0}
+    },
+    "bolt-e4b-thinks": {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/resolve/f42033d1f1cbbb6c01610ee05d33644e7a611f49/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+      "sha256": "813360d24b7a366bd376f6ad479d4064d33c00568a9ca69eee514832f31f6514",
+      "server": ["-lm", "mmap", "-lzm", "on", "--reasoning", "on", "--reasoning-budget", "800"],
+      "how": {"temperature": 1.0, "top_p": 0.95, "top_k": 64, "min_p": 0}
+    }
+  }
+}

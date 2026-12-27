@@ -1,0 +1,8 @@
+{"places": [
+  {"id": 1, "part": "practice", "lat": 20.535, "lon": 85.739, "since": 2019, "slowly": false, "came": 2019, "accepted": [["lakshmi", "cement"]], "about": "A cement works of JK Lakshmi, with another one less than two km away"},
+  {"id": 2, "part": "practice", "lat": 23.074, "lon": 81.784, "since": 2015, "slowly": false, "came": 2015, "accepted": [["anuppur", "power"], ["mb", "power"]], "about": "The power station of MB Power at Anuppur"},
+  {"id": 3, "part": "practice", "lat": 24.446, "lon": 86.702, "since": 2021, "slowly": false, "came": 2022, "accepted": [["deoghar", "airport"]], "about": "The airport of Deoghar"},
+  {"id": 4, "part": "practice", "lat": 28.879, "lon": 77.242, "since": 2018, "slowly": false, "came": 2018, "accepted": [["eastern", "peripheral"], ["ne", "2"], ["baghpat"]], "about": "An exit of the Eastern Peripheral Expressway near Baghpat"},
+  {"id": 5, "part": "practice", "lat": 19.567, "lon": 76.259, "since": null, "slowly": false, "came": 2016, "accepted": [["shraddha"]], "about": "A sugar factory and distillery that only its application for a permission names"},
+  {"id": 6, "part": "practice", "lat": 22.47, "lon": 78.33, "since": 2019, "slowly": false, "came": 2019, "accepted": [["nobody", "knows"]], "about": "Hills with nothing on them. Every name is wrong here"}
+]}
