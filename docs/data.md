@@ -32,6 +32,7 @@ Rules for every file:
 | `river/<light>.*` | `years` | the rivers of lights far from any town. They stay here until somebody has found out what shines |
 | `lights.json` | `lights` | bright lights far from any town, and what the map has beside them |
 | `known.json` | `known` | the lights of 18 places whose year is known, to check the years of all others |
+| `daylight/<light>.*` | `daylight` | daytime pictures of bright new lights from before the light and of today, a sheet of them, and `look.json` with their dates. They stay here until somebody has found out what shines |
 | `lastnight/*.png` | `lastnight` | NASA's pictures of the last night, in the shape of the two screens. Removed after three days |
 
 ### `history/2013.npz`
@@ -97,7 +98,7 @@ for 2015, and never "since 2015". This holds for the rivers and the new lights t
 | `places.json` | `towns` | names, places and lights for the search |
 | `spellings.json` | `towns` | their names in Kannada and Hindi, and older spellings. Load it when somebody starts to type |
 | `river/<light>.webp`, `river/<light>.json` | `years` | one line of 48 cells a week since 2012, and which weeks were seen |
-| `new-lights.json`, `daylight/<light>-*.webp` | `answers`, `daylight` | new lights with a name: the daily place |
+| `new-lights.json`, `daylight/<light>-*.webp` | `answers`, `daylight` | new lights with a proven name: the daily place |
 | `changes.json` | `changes` | what became darker or brighter, and why |
 | `wallpaper/phone.jpg`, `wallpaper/mac.jpg`, `wallpaper/small.jpg` | `lastnight` | last night's photo for a phone (1170 × 2532) and a computer (2560 × 1600), and the first one again for the website (780 × 1688) |
 | `wallpaper/last-night.json` | `lastnight` | the facts about these photos |
@@ -181,6 +182,51 @@ cells follow the same rule as those of towns: a number always means the same cel
 Lights on closed land are not in it. Nobody has checked what the others are, and one of them may be a
 site that no source marks. So **this file is never published**, and neither are the rivers of these
 lights. Only lights that somebody has named go to the website.
+
+### `daylight/` (in `work/`)
+
+To find out what a light is, one has to see the place. `python -m pipeline.daylight --look` makes these
+files for every light in `lights.json` that is now at least four times as bright as in 2012–14 and has 3
+nW/cm²/sr or more:
+
+| File | Content |
+|---|---|
+| `100085-before.webp`, `100085-after.webp` | 500 × 500 pixels of 10 metres, 5 km across, north at the top, the light in the middle |
+| `100085.webp` | a sheet with both, and with the middle of today's picture, 2 km across |
+| `100085.json` | what is known about the pictures. It is written last, so a light that has it is finished |
+| `look.json` | all these notes in one file, and who has to be named under the pictures |
+
+```json
+{
+  "id": 100085, "lat": 14.1614, "lon": 77.6228, "until": null,
+  "before": {"date": "2016-01-10", "scene": "S2A_MSIL2A_20160110T051202_R019_T43PGR_20210530T080703", "hidden": 0.0, "haze": 0.0548},
+  "after": {"date": "2026-02-06", "scene": "S2C_MSIL2A_20260206T051011_R019_T43PGR_20260206T101110", "hidden": 0.0, "haze": 0.036}
+}
+```
+
+Look at the sheet before you name a light: does "before" show the work already? Then `work_seen` in
+`answers/lights.json` says so.
+
+`before` and `after` are null when no picture was clear. `hidden` is the share of the square under clouds
+and their shadows, `haze` the light of its darkest cells ([how they are
+chosen](measurements.md#what-a-place-looked-like-by-day)). `until` is the day before which "before" had to
+be, null when nobody knew the year of the light.
+
+The workflow `Daylight` makes them on GitHub's machines in about half an hour. The release `history` is its
+store, as for the years:
+
+```bash
+gh workflow run daylight.yml
+gh release download history --pattern daylight-sheets.tar --output - | tar -x -C work    # the sheets, 26 MB
+gh release download history --pattern daylight.tar --output - | tar -x -C work           # the pictures, 34 MB
+```
+
+A light whose pictures are in the release is not done again. After a change of the rules for the choice,
+delete both files from the release first. Load the pictures before you start `pipeline.answers`: for a light
+without them it looks at about 35 scenes, and that is 6 MB.
+
+Like `lights.json` these files are never published. They show places that nobody has checked. So the workflow
+runs only in a private repository.
 
 ### `eras/eras.json` (in `work/`)
 
@@ -314,30 +360,96 @@ New lights far from any town, for which somebody has found out what shines there
 ```json
 {
   "made": "2026-12-27",
-  "credit": "Daytime pictures: contains modified Copernicus Sentinel data 2018, 2026",
+  "credit": "Daytime pictures: contains modified Copernicus Sentinel data 2016, 2026",
   "lights": [{
     "id": 100085, "lat": 14.1614, "lon": 77.6228, "light": 13.8, "before": 0.58,
     "state": "Andhra Pradesh", "town": "Dharmavaram", "km": 30,
-    "since": 2018, "slowly": false, "land": "fields",
-    "name": "Kia car factory", "choices": ["A car factory", "An airport", "A coal mine", "A temple"], "answer": 0,
+    "since": 2018, "slowly": false, "came": 2019, "land": "fields",
+    "name": "Kia car factory", "choices": ["A cement works", "A car factory", "The offices of a state government", "A university"], "answer": 1,
     "about": "Kia builds cars here. The first ones for sale left the factory in August 2019.",
-    "map": "https://www.openstreetmap.org/way/541",
+    "map": "https://www.openstreetmap.org/way/996559461",
     "sources": [{"publisher": "…", "date": "2019-08-08", "url": "https://…", "quote": "…"}],
-    "day": {"across": 5.0, "before": {"file": "daylight/100085-before.webp", "date": "2016-12-07"},
-            "after": {"file": "daylight/100085-after.webp", "date": "2026-11-20"}}
+    "day": {"across": 5.0, "before": {"file": "daylight/100085-before.webp", "date": "2016-01-10"},
+            "after": {"file": "daylight/100085-after.webp", "date": "2026-02-06"}}
   }]
 }
 ```
 
 - Every light in it has a river as well, `river/<light>.webp` and `.json`.
-- `since` and `slowly` are those of `history/years.json`. So `since` can also be `"before 2012"`, when the
-  place had a little light already, or null. Only a place with a year was "dark in 2012". The others "had
-  little light in 2012": all lights in the file are at least four times as bright as in 2012–14.
+- `since` and `slowly` are those of `history/years.json`. Only a place with a year in `since` was "dark in
+  2012". When it is `"before 2012"` or null, the place "had little light in 2012". All lights in the file were
+  chosen from those that are at least four times as bright as in 2012–14.
+- `came` is the middle of the [three years in which most of the new light
+  came](measurements.md#when-most-of-the-light-came), or null. At least one of `since` and `came` is a year, and
+  each is the middle of three: "between 2017 and 2019" for 2018.
 - `land` is what was there before: `fields`, `hill`, `forest`, `desert`, `coast`, `river` or `town`.
-- `answer` is the position of the right one in `choices`. The wrong ones are the right ones of other lights.
+- `answer` is the position of the right one in `choices`. The wrong ones are the right ones of other lights. They
+  are of three other kinds and have other words, and none of them is true here as well: not for a thing that the
+  map has within 5 km, not for another light within 10 km, and not for what often stands beside such works, like
+  a power station. A light has the same four every day, until another light gets a name or loses it.
+- `date` in a source is as exact as the source: a day, a month, a year, or an empty text.
 - `day` has two daytime pictures from the satellites Sentinel-2, square, `across` km wide, with north at the
-  top and the light in the middle. `before` is missing when there is none from the time before the light.
+  top and the light in the middle. `before` is missing when there is no clear one from the time before the light
+  and before the building began. That is the time before the year in `since`, or else before the three years
+  around `came`.
 - The order is that of the days: the site shows one light a day, and starts again after the last one.
+- The years in `credit` are those of the pictures. The law asks for this sentence wherever they are shown.
+
+## `answers/lights.json`
+
+What people have found out about the new lights. It is written by hand and is in git, so it holds only lights
+whose name may be told.
+
+```json
+{
+  "lights": [{
+    "id": 100085, "order": 1,
+    "name": "Kia car factory", "kind": "factory", "answer": "A car factory",
+    "land": "fields", "about": "Kia builds cars here. The first ones for sale left the factory in August 2019.",
+    "lat": 14.1617, "lon": 77.621, "map": "https://www.openstreetmap.org/way/996559461",
+    "building_began": "2017-10", "opened": "2019-08",
+    "sources": [{
+      "publisher": "CarWale", "date": "2019-08-08", "url": "https://carwale.com/news/…",
+      "quote": "Kia India commences mass production of the Seltos from Anantapur plant", "shows": ["name", "opened"]
+    }]
+  }]
+}
+```
+
+| Field | Content |
+|---|---|
+| `id` | the number of the light in `lights.json` |
+| `order` | its place in the row of days. Lights without one come last |
+| `name` | what stands there, as people there call it, up to 45 letters |
+| `kind` | one of the list `KINDS` in `pipeline/proof.py`. It decides which wrong answers fit, so two lights that could both be called "a factory" have the same one |
+| `answer` | the right answer in the question, with "A", "An" or "The", up to 40 letters, and without the name in it |
+| `land` | what was there before, see above |
+| `about` | one or two plain sentences, up to 240 letters |
+| `lat`, `lon`, `map` | the middle of the site, and a page that shows it on a map |
+| `building_began`, `opened` | a year or a month, or null when no source says it. One of the two is needed |
+| `work_seen` | may be missing. When a daytime picture shows the work already, although the light came later: the first day, month or year in which it was seen. Better the year than the day, because a picture from the week before shows the work too. The website then takes an older picture as "before", or none |
+| `sources` | `publisher`, `date` (a day, a month, a year or null), `url`, the exact words as `quote` (from four words to 300 letters), and in `shows` the fields that it proves |
+
+`python -m pipeline.answers check` says what is not proven, and `python -m pipeline.answers` leaves it out
+of the website. Both end with exit code 1 when there is something. An answer needs:
+
+- Sources from two publishers. Two names on one website are one publisher, and Wikipedia, Wikidata, Global Energy
+  Monitor and OpenStreetMap do not count, because anybody can write there. The name and each of the two dates
+  are shown by a source that counts.
+- A light in `lights.json` that is at most 5 km from the middle of the site.
+- A year that fits. The light may come up to three years before the opening, because people build at night too,
+  but not before the building began, and at most one year after the opening. When no source knows the opening,
+  it came at most three years after the building began. Either the first light has to fit (`since`, if it is a
+  year) or most of the light (`came`, which may be a year later in both cases, because places grow). A light
+  without any of the two cannot be asked about.
+- No closed land, neither under the light nor under the site. The program does not say why a place is closed.
+
+`python -m pipeline.answers check --pages` also opens every page, once and slowly, and looks for the quotes.
+Spaces, quotation marks, hyphens and capitals may look different, every word has to be there, and a "…" stands
+for at most 200 signs, such as other columns of a table. A page that does not open is reported, not guessed:
+of 37 quotes about the twelve openings in `tests/known` 31 were found, and six pages do not answer programs.
+
+The files of a light that loses its name leave the website with the next run.
 
 ### `osm/places.json`, `osm/sites.json`, `osm/states.json` and `osm/closed.json` (in `work/`)
 

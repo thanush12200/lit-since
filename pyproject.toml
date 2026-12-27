@@ -9,7 +9,6 @@ dependencies = ["numpy==2.5.5", "pillow==13.0.0", "requests==2.34.2"]
 [project.optional-dependencies]
 dev = ["pytest==9.2.0", "ruff==0.17.8"]
 osm = ["osmium==4.4.0", "shapely==2.2.0"]
-daylight = ["rasterio==1.5.2"]
 
 [build-system]
 requires = ["setuptools>=80"]

@@ -8,7 +8,7 @@ from PIL import Image
 from pipeline.history import weeks
 from pipeline.pictures import to_grey
 from pipeline.spots import FIRST_FAR
-from pipeline.years import BEFORE_2012, build, filled, join, main, ranks, since, yearly
+from pipeline.years import BEFORE_2012, build, came, filled, join, main, ranks, since, yearly
 
 NO = np.nan  # a year with fewer than nine clear weeks
 
@@ -123,6 +123,60 @@ def test_the_noise_of_ordinary_years_never_makes_a_start(seed):
     brighter = np.where(np.arange(15) >= 8, 1.16, 1.0)
     for level in (0.8, 1.2, 1.5, 3.0, 12.0):
         assert since(level * noise * brighter, first=2012)[0] in (BEFORE_2012, None)
+
+
+# --- when most of the light came ---
+
+# A place with the light of some villages, beside which something large was built
+AIRPORT = [1.0, 1.1, 1.2, 1.1, 1.4, 1.9, 2.0, 1.8, 1.4, 1.3, 1.7, 19.0, 18.2, 17.0, 19.5]
+
+
+def test_a_sudden_light_beside_villages_has_the_year_in_which_it_came():
+    assert year_and_pace(*AIRPORT) == (BEFORE_2012, False)
+    assert came(AIRPORT) == 2023
+
+
+def test_a_place_that_was_dark_has_both_years():
+    assert (year_and_pace(*FACTORY)[0], came(FACTORY)) == (2018, 2020)
+    assert (year_and_pace(*MINE)[0], came(MINE)) == (2022, 2024)
+
+
+def test_a_place_that_grew_evenly_has_no_such_year():
+    assert came(np.linspace(2.0, 9.0, 15)) is None
+    assert came([2.4, 2.8, 3.4, 4.8, 4.9, 4.8, 5.9, 7.9, 8.8, 9.1, 9.1, 11.4, 11.9, 13.9, 16.1]) is None
+
+
+def test_a_place_without_twice_its_first_light_has_no_such_year():
+    assert came(OLD_TOWN) is None
+    assert came([3.0] * 7 + [5.8] * 8) is None
+    assert came([0.2] * 7 + [0.7] * 8) is None  # open land in better pictures
+
+
+def test_light_that_did_not_stay_did_not_come():
+    assert came([1.0] * 8 + [9.0] + [1.0] * 6) is None
+    assert came([1.0] * 14 + [9.0]) is None  # no later year can confirm it
+    assert came([1.0] * 13 + [9.0, 9.0]) == 2025
+
+
+def test_more_than_half_of_the_growth_lies_in_the_three_years():
+    steps = [1.0] * 5 + [4.0] * 4 + [9.0] * 6  # three in 2017, five in 2021
+    assert came(steps) == 2021
+    assert came([1.0] * 5 + [5.0] * 4 + [9.0] * 6) is None  # two equal steps
+
+
+def test_years_that_were_not_seen_move_the_three_years_or_leave_them_out():
+    before, after = [1.0] * 8, [9.0] * 5  # until 2019, and from 2022 on
+    assert came([*before, 1.0, NO, *after]) == 2022
+    assert came([*before, NO, NO, *after]) == 2021  # all of it came after 2019 and until 2022
+    assert came([*before[:-1], NO, NO, NO, *after]) is None
+    assert came([NO] * 3 + [1.0] * 6 + [9.0] * 6) is None  # nobody saw the beginning
+    assert came([1.0, 1.0, 1.0, None, 1.0, 1.0, 1.0, 1.0, 1.0, *[9.0] * 6]) == 2021  # as it is written in years.json
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_the_noise_of_ordinary_years_is_no_growth(seed):
+    chance = np.random.default_rng(seed)
+    assert came(4.0 * chance.lognormal(0, 0.15, 15)) is None
 
 
 def table(folder, year, lights=((7, 48, 30), (9, 30, 40)), level=5.0, seen=None, swing=(0.2, 0.2)):

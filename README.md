@@ -23,6 +23,9 @@ python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev,osm]'
 .venv/bin/python -m pipeline.known          # 18 places whose year is known, to check the years of all others
 .venv/bin/python -m pipeline.history 2013   # one year, one night a week
 .venv/bin/python -m pipeline.years          # all years of every light, and since when it has been on
+.venv/bin/python -m pipeline.daylight --look # what bright new lights look like by day, to find out what they are
+.venv/bin/python -m pipeline.answers check  # is it proven what stands there? The names are in answers/lights.json
+.venv/bin/python -m pipeline.answers        # the question of the day, with rivers and daytime pictures
 .venv/bin/python -m pipeline.lastnight      # last night's photo for a lock screen, in web/public/data/wallpaper
 .venv/bin/python -m pipeline.morning        # the same, and publishes it. Only GitHub runs this
 ```
@@ -63,6 +66,11 @@ npx playwright install chromium && npm run test:browser         # the page, with
 
 Night pictures: NASA Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and
 Information System.
+
+Daytime pictures: contains modified Copernicus Sentinel data, from 2015 to today, cut out by Microsoft's
+[Planetary Computer](https://planetarycomputer.microsoft.com/). The years of the pictures stand beside them
+on the website, as the [legal notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice)
+of the European Union asks.
 
 Names and places: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under the
 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), the extract by

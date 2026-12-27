@@ -65,6 +65,36 @@ def since(light: Sequence[float], first: int = 2012) -> tuple[int | str | None, 
     return None, False
 
 
+def came(light: Sequence[float | None], first: int = 2012) -> int | None:
+    """The middle of the three years in which most of the new light of a place came.
+
+    For places that had a little light in 2012 and never were dark, so that `since` says nothing about them.
+    More than half of all that was added since 2012-14 came after the year before these three, and until the
+    last of them. None: the light grew evenly, it is less than twice the light of 2012-14, or too few years
+    were seen.
+    """
+    known = {first + i: float(value) for i, value in enumerate(light) if value is not None and not np.isnan(value)}
+    years, last = sorted(known), first + len(light) - 1
+    early = [known[year] for year in years if year < first + 3]
+    late = [known[year] for year in years if year > last - 3]
+    if not early or not late:
+        return None
+    start, now = float(np.median(early)), float(np.median(late))
+    if now < STAYS * max(start, OPEN_LAND):
+        return None
+    half, quarter = (start + now) / 2, (3 * start + now) / 4
+    passed = next((year for i, year in enumerate(years) if _begins([known[one] for one in years[i:]], half, quarter)), None)
+    if passed is None:
+        return None
+    added = {
+        year: known[year + 1] - known[year - 2]
+        for year in (passed - 1, passed, passed + 1)
+        if year + 1 in known and year - 2 in known
+    }
+    most = [year for year in added if added[year] > (now - start) / 2]
+    return max(most, key=lambda year: (year == passed, added[year]), default=None)
+
+
 def _begins(values: Sequence[float], start: float, least: float) -> bool:
     """Whether a light comes on in the first of these years, and stays."""
     first, *later = values

@@ -293,6 +293,70 @@ come from a source.
 Of the 9,374 lights of towns, 6,228 were on before 2012, 117 have a year, 1,133 came slowly, and for 1,896
 the pictures do not say.
 
+### When most of the light came
+
+Some villages shine a little at many places where something large was built later. Such a place is
+"before 2012", and that says nothing about what came. So the new lights far from any town have a second
+year, `came` in `pipeline/years.py`: the middle of the three years in which most of the new light came. It is
+the first year with more than half of what was added between 2012–14 and today (the middle value of three
+years at both ends), if the light stayed, and if more than half of it was really added in these three years.
+Otherwise it is the year before or after, or none. A place needs twice the light of 2012–14, and one that
+grew evenly has no such year.
+
+Of the 290 bright new lights 79 have no year in which they came on. For 67 of these 79 there is a year in
+which most of their light came. The 76 lights that came on quickly show that both years mean the
+same thing there: they are equal for 43 of them, and `came` is a year later for 16 more, because such places
+keep growing.
+
+## What a place looked like by day
+
+Whoever finds out what a light is has to see the place, and the website shows it too: before the light came,
+and today. The pictures come from the satellites Sentinel-2, with cells of 10 metres. On 27 December 2026 two
+pictures were chosen for each of the 290 bright new lights, out of 10,132 looks at their squares of 5 km.
+
+- **Pictures of India begin in October 2015.** The first one of Penukonda that Microsoft's Planetary Computer
+  has is of 2 October 2015, and there are 56 until the end of 2016. Earth Search, another open archive, has
+  none of them. A place that was built before the winter of 2015/16 has only the picture of today.
+- **Landsat 8 does not fill the gap.** It has seen India since 2013, but its cells are 30 metres wide. Beside
+  Sentinel-2, as wide as a phone, it looks out of focus, and single fields disappear.
+- **Clouds are counted in the square, not in the scene.** The makers of the data say of every cell of 20 metres
+  whether it is a cloud or a shadow. Some clouds are missed: in 28 of 7,862 looks with less than 1% of cloud, the
+  bright cells sent back far more blue light than usual at that place. The one that was opened showed small clouds
+  everywhere. Bright roofs, sand and surf are hardly ever taken for clouds today: only at 3 of 290 places more than
+  0.1% of the square seems to be hidden on most clear days. In the first three winters it was so at 58 of the 144
+  places with four clear days or more.
+- **The kinds of ground must not be averaged.** They are numbers: 2 is dark ground, 3 is the shadow of a cloud, 4
+  are plants. For a smaller picture the server sends the mean of several cells, and dark ground beside plants
+  becomes a shadow. In cells of 40 metres more than 0.2% of the square seemed to be hidden in 756 of 6,174 looks
+  without any cloud, and nearly 8% in the worst one. So the program asks for cells of 20 metres. After this repair
+  143 of the 290 lights had another picture before or after, 209 pictures in all. Compared by eye, 60 of them are
+  clearer than the ones they replaced, 18 are duller and 131 are as good.
+- **In the first winter the list of scenes promises too much.** 519 of 1,798 looks from the winter of 2015/16 had no
+  data for the square, although the list said that the scene holds it. Then the next scene of the same two weeks
+  is looked at as well.
+- **Haze shows in the darkest cells.** Woods and water send back 1 to 3% of the light in clear air. Haze makes
+  them brighter and bluer. In a desert nothing is dark, so a picture is only compared with the clearest one of
+  its own time. In the chosen pictures of today it is 2% (the middle of all), in the old ones 3%. A thin veil over
+  one part of the square is not noticed, because the darkest cells lie in the other part.
+- **Mist takes the contrast away**, also where the dark cells stay dark. A picture with less than 90% of the
+  usual contrast of its place counts as flat. When this rule was added, eight lights got other pictures. Compared
+  by eye, five got better, two got worse and one stayed the same.
+- **The clearest picture is not the best one.** In a trial haze counted a quarter more, and 30 other lights got
+  other pictures. Of 16 that were compared by eye, five were better, seven worse and four the same: a later
+  winter shows more of the work, and another month shows other fields. So haze counts as before.
+- **No program sees that the work has begun.** On one of the old pictures the ground was cleared already, two
+  years before the light came. The person who names a light has to look, and can write it down as `work_seen`.
+- **At the edge of a zone the next one has to be asked too.** The scenes lie on flat maps, one for each strip of
+  6 degrees, and their tiles can end some km before the strip does, at 72, 78, 84 or 90° E. In the first trial
+  3 of 40 places seemed to have no picture for this reason. 36 of the 290 lights are within 35 km of an edge.
+
+**What came out.** All 290 lights have both pictures. 224 of the old ones are from the winter of 2015/16, 62
+from the next one, and 4 are younger because there was always cloud or haze before. In 248 pairs the two days
+are at most two weeks of the year apart, in 6 pairs more than a month. The old picture is really older than
+the light for 250 lights: for 184 of the 211 with a year since when they are on, and for 66 of the 67 where only
+the three years are known in which most of the light came. A picture has 57 KB on average. Four machines of
+GitHub needed 29 minutes for all of them.
+
 ## The pictures of last night
 
 The corrected pictures come days later. The photo of last night is made from the quick ones. On the
