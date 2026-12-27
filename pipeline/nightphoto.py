@@ -4,6 +4,7 @@ Nothing is downloaded here. Light is in nW/cm2/sr and heat in kelvin. Arrays hav
 finished picture, except the greys, which are twice as large: a mean of four cells has less noise.
 """
 
+from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
 
@@ -20,6 +21,8 @@ _RED = (0, 61, 145, 165, 197, 255)
 _KELVIN = (180.3, 210.4, 240.5, 250.5, 270.6, 305.7)
 
 FAINT, SURE = 0.3, 0.7  # below FAINT a known light is the camera's noise, from SURE on it is a village
+
+STRANGE = 12  # kelvin: a cell that differs so much from the ground around it does not show the ground
 
 
 # --- from grey to light
@@ -59,8 +62,16 @@ def moonlit(scale: np.ndarray) -> float:
     return float(_smooth(np.log(max(scale[128], 1e-3)), np.log(0.6), np.log(2.0)))
 
 
-def kelvin(red: np.ndarray) -> np.ndarray:
-    return np.interp(np.arange(256), _RED, _KELVIN).astype(np.float32)[red]
+def kelvin(picture: np.ndarray) -> np.ndarray:
+    """The heat of a picture that has red and alpha, nan where nothing has arrived.
+
+    NASA has no colour for the coldest cells of a storm, one or two of them here and there. They are as cold as the
+    coldest cell beside them.
+    """
+    heat = np.interp(np.arange(256), _RED, _KELVIN).astype(np.float32)[picture[..., 0]]
+    heat[picture[..., 1] == 0] = np.inf
+    heat = np.where(np.isinf(heat), -_brightest_near(-heat), heat)
+    return np.where(np.isinf(heat), np.nan, heat)
 
 
 # --- towns
@@ -134,22 +145,45 @@ def clouds_by_moon(rest: np.ndarray, known: np.ndarray, moon: float) -> np.ndarr
     return _crisp((rest - low) / (high - low), 14) ** 1.35
 
 
-def ground_heat(heat: np.ndarray, clear: np.ndarray) -> np.ndarray:
-    """How warm the ground is, also below the clouds: the mean of the clear cells around.
+def ground_heat(tonight: np.ndarray, before: Iterable[tuple[np.ndarray, np.ndarray]]) -> np.ndarray | None:
+    """How warm the ground is, also below the clouds. None if no night has shown it.
 
-    Over snow the mask sometimes calls a cold cloud clear. So the ground is never taken to be more than
-    ten degrees colder than the clear ground within some 300 km. Only the highest mountains are.
+    `tonight` is the heat of the cells that are clear, nan elsewhere. `before` are some nights not long ago, the
+    newest last, each with its heat and with the cells that were clear.
+
+    A cloud is colder than the ground, so the ground is at least as warm as on the warmest of these nights. It is
+    also about as warm as the ground around it. Only a cell that was often clear may be much colder, like the top of
+    a mountain, because NASA's mask sometimes calls a cold cloud clear. Then comes the weather: tonight the ground
+    is as much warmer or colder as the clear cells within some 300 km are. When nobody knows which cells are clear
+    tonight, the weather of the newest night is the best guess.
     """
-    return np.maximum(typical(heat, clear, 12), typical(heat, clear, 64) - 10)
+    warmest, often, nights, newest = np.zeros_like(tonight), np.zeros_like(tonight), 0, tonight
+    for heat, was_clear in before:
+        seen = np.where(was_clear, heat, np.nan)
+        warmest, often, nights = np.fmax(warmest, heat), often + ~np.isnan(seen), nights + 1
+        newest = newest if np.isnan(seen).all() else seen
+    tonight = newest if np.isnan(tonight).all() else tonight
+    clear = ~np.isnan(tonight)
+    if not often.any():
+        warmest, often, nights = np.nan_to_num(tonight), clear.astype(np.float32), 1
+    if not often.any():
+        return None
+    often /= nights
+    usual = np.maximum(warmest, typical(warmest, often, 12) - STRANGE * often)
+    change = np.where(clear, tonight - usual, 0)
+    sure = clear & (np.abs(change - typical(change, clear, 64)) < STRANGE)
+    return usual + typical(change, sure, 64)
 
 
 def clouds_by_heat(heat: np.ndarray, ground: np.ndarray) -> np.ndarray:
     """Clouds of a night without moonlight, from 0 to about 1: the colder than the ground, the higher.
 
-    Compared with the ground around it, because Tibet in winter is colder than many clouds.
+    Compared with the ground below it, because Tibet in winter is colder than many clouds. But a thick cloud is
+    compared with a wide area, because nobody sees valleys and lakes through it.
     """
-    cold = np.clip(ground - heat - 5, 0, None)
-    return _crisp(cold / 85 * _smooth(cold, 0, 14), 12)
+    cold, wide = (np.clip(warm - heat - 5, 0, None) for warm in (ground, blur(ground, 12)))
+    height = cold + _smooth(cold, 10, 30) * (wide - cold)
+    return _crisp(height / 85 * _smooth(cold, 0, 14), 12)
 
 
 def _crisp(scene: np.ndarray, radius: float) -> np.ndarray:
@@ -236,7 +270,7 @@ def blur(a: np.ndarray, radius: float) -> np.ndarray:
 
 
 def typical(a: np.ndarray, use: np.ndarray, size: int) -> np.ndarray:
-    """The mean of the cells in `use` around every cell. Where there are none, look further away."""
+    """The mean around every cell, in which `use` is the weight, from 0 to 1. Where it is small, look further away."""
     share = _around(_blocks(use.astype(np.float32), size))
     return _widen(_fill(_around(_blocks(a * use, size)), share), size, a.shape)
 
@@ -251,8 +285,9 @@ def _fill(total: np.ndarray, share: np.ndarray, enough: float = 0.25) -> np.ndar
     return np.where(good, own, _widen(_fill(_blocks(total, 2), _blocks(share, 2), enough), 2, total.shape))
 
 
-def _near(a: np.ndarray, size: int = 4) -> np.ndarray:
-    return _widen(_around(_blocks(a, size)), size, a.shape)
+def _near(a: np.ndarray) -> np.ndarray:
+    """The mean within some 10 cells. A round window, because a square one can be seen around every city."""
+    return blur(a, 4)
 
 
 def _blocks(a: np.ndarray, size: int) -> np.ndarray:
@@ -270,6 +305,15 @@ def _widen(a: np.ndarray, size: int, shape: tuple[int, int]) -> np.ndarray:
 def _around(a: np.ndarray) -> np.ndarray:
     wide = np.pad(a, 1, mode="edge")
     return sum(wide[i : i + a.shape[0], j : j + a.shape[1]] for i in range(3) for j in range(3)) / 9
+
+
+def away_from(some: np.ndarray, size: int = 16) -> np.ndarray:
+    """How many cells it is from everywhere to the nearest of `some` cells, give or take `size`."""
+    square = np.where(_blocks(some.astype(np.float32), size) > 0, 0, 1e6)
+    for _ in range(2):  # the best way down every column, then along every row
+        step = np.arange(len(square))
+        square = (square[None] + ((step[:, None] - step) ** 2)[..., None]).min(1).T
+    return _widen(size * np.sqrt(square).astype(np.float32), size, some.shape)
 
 
 def _middle(a: np.ndarray, size: int) -> tuple[np.ndarray, np.ndarray]:

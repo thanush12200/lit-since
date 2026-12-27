@@ -28,6 +28,7 @@ python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev,osm]'
 .venv/bin/python -m pipeline.answers        # the question of the day, with rivers and daytime pictures
 .venv/bin/python -m pipeline.lastnight      # last night's photo for a lock screen, in web/public/data/wallpaper
 .venv/bin/python -m pipeline.morning        # the same, and publishes it. Only GitHub runs this
+.venv/bin/python -m pipeline.publish check web/dist  # may this website go online? Is anything missing?
 ```
 
 No account and no key is needed. The first run of `eras` downloads about 5 GB, and NASA asks for
@@ -36,6 +37,7 @@ patience: three pictures at a time.
 - [What the pictures can and cannot show](docs/measurements.md)
 - [Files](docs/data.md)
 - [The morning job, and why it has its own alarm clock](docs/morning.md)
+- [How the website goes online, and how to take it back](docs/publishing.md)
 
 ## The website
 

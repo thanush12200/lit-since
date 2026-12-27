@@ -1,9 +1,21 @@
 name: Website
 
-# Puts the photographs of last night on https://thanush.app/lit-since/last-night/. pipeline/morning.py
-# starts it after every new photograph.
+# Puts the website and the photographs of last night on https://thanush.app/lit-since/. pipeline/morning.py
+# starts it with `photograph` after every new photograph. docs/publishing.md tells the rest.
+#
+# The first job builds a website with the data from the release site-data, and keeps it in this release when the
+# check finds nothing wrong. The second job puts the newest of these online, with the photographs of last night.
+# So a website that cannot be built never takes away what is online, and no photograph waits for a repair.
+# As long as there is no such release, the photographs go online alone.
 on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/deploy.yml, pipeline/public.py, pipeline/publish.py, "web/**"]
   workflow_dispatch:
+    inputs:
+      photograph:
+        description: Only renew the photographs. The website stays as it is
+        type: boolean
 
 permissions: {}
 
@@ -11,9 +23,79 @@ concurrency:
   group: website
   queue: max
 
+defaults:
+  run:
+    shell: bash # stops when any part of a pipe fails
+
+env:
+  GH_REPO: ${{ github.repository }}
+
 jobs:
+  build:
+    if: ${{ !github.event.repository.private && !inputs.photograph }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to keep the website in the release
+    outputs:
+      website: ${{ steps.keep.outputs.website }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false # npm runs programs of others
+      - name: Load the data
+        id: data
+        run: |
+          there=$(gh api "repos/{owner}/{repo}/releases" --jq 'any(.[]; .tag_name == "site-data")')
+          echo "there=$there" >> "$GITHUB_OUTPUT"
+          [ "$there" = false ] || gh release download site-data --dir archives --pattern site-data.json --pattern "data-*"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/setup-python@v6
+        if: steps.data.outputs.there == 'true'
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-node@v6
+        if: steps.data.outputs.there == 'true'
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build the website
+        if: steps.data.outputs.there == 'true'
+        run: |
+          pip install -e .
+          python -m pipeline.publish unpack archives
+          cd web
+          npm ci
+          npm run build
+      - name: Take the photographs from their branch
+        if: steps.data.outputs.there == 'true'
+        run: |
+          mkdir -p web/dist/last-night
+          git fetch --quiet --depth 1 origin last-night
+          git archive FETCH_HEAD | tar -x -C web/dist/last-night
+      - run: python -m pipeline.publish check web/dist
+        if: steps.data.outputs.there == 'true'
+      - name: Keep the website, and the two before it
+        id: keep
+        if: steps.data.outputs.there == 'true'
+        run: |
+          website=website-$(date -u +%Y-%m-%d-%H%M).tar.gz
+          tar -czf "$website" -C web/dist .
+          gh release upload site-data "$website"
+          gh api "repos/{owner}/{repo}/releases" --jq '[.[] | select(.tag_name == "site-data").assets[].name
+            | select(startswith("website-"))] | sort | .[:-3][]' | xargs -r -n 1 gh release delete-asset site-data --yes
+          echo "website=$website" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   online:
-    if: ${{ !github.event.repository.private }}
+    needs: build
+    # A push into a new repository may find neither a website nor a photograph, and that is no failure
+    if: ${{ !cancelled() && !github.event.repository.private && (inputs.photograph || needs.build.outputs.website || (github.event_name == 'workflow_dispatch' && needs.build.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -23,6 +105,19 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/checkout@v5
+      - name: Take the newest website from the release
+        run: |
+          mkdir -p site
+          for wait in 0 30 90; do # GitHub has a bad minute now and then
+            sleep $wait
+            website=$(gh api "repos/{owner}/{repo}/releases" --jq '[.[] | select(.tag_name == "site-data").assets[]
+              | select(.state == "uploaded").name | select(startswith("website-"))] | sort | last // ""') || continue
+            [ -n "$website" ] || exit 0 # there is none yet
+            gh release download site-data --pattern "$website" --clobber && tar -xzf "$website" -C site && exit 0
+          done
+          exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Take the photographs from their branch
         run: |
           mkdir -p site/last-night
@@ -34,5 +129,5 @@ jobs:
       - uses: actions/deploy-pages@v5
         id: first
         continue-on-error: true
-      - uses: actions/deploy-pages@v5 # GitHub Pages has a bad minute now and then
+      - uses: actions/deploy-pages@v5
         if: steps.first.outcome == 'failure'

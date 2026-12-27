@@ -56,7 +56,8 @@ def publish(folder: Path, title: str) -> None:
 
 def renew_website() -> None:
     """The photograph is on its branch already, so a website that cannot be asked now is no reason to stop."""
-    asked = subprocess.run(["gh", "workflow", "run", "deploy.yml"], capture_output=True, text=True)
+    command = ["gh", "workflow", "run", "deploy.yml", "-f", "photograph=true"]
+    asked = subprocess.run(command, capture_output=True, text=True)
     if asked.returncode:
         print(f"the website does not have the new photograph: {asked.stderr.strip()}")
 

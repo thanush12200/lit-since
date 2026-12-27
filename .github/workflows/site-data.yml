@@ -1,0 +1,42 @@
+name: Rivers of the website
+
+# Started by hand, when the release "history" has new rivers or the release "site-data" has new names. Packs the
+# rivers of all towns for the website. They are about 19,000 small files, too many for a slow connection.
+#
+# Only for a private repository, like history.yml, which makes these rivers.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-data
+
+jobs:
+  pack:
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e .
+      - name: Get the names of the towns, their rivers and the list of what must not be shown
+        run: |
+          mkdir -p web/public/data
+          gh release download site-data --dir archives --pattern site-data.json --pattern data-names.tar.gz
+          tar -xzf archives/data-names.tar.gz -C web/public/data
+          gh release download history --dir work --pattern lights.json --pattern river.tar.gz
+          tar -xzf work/river.tar.gz -C web/public/data
+      - run: python -m pipeline.publish pack archives rivers
+      - run: gh release upload site-data archives/data-rivers.tar.gz archives/site-data.json --clobber

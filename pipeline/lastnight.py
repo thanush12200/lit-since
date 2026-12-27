@@ -12,6 +12,7 @@ import io
 import json
 import os
 import sys
+from collections.abc import Iterator
 from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import suppress
 from dataclasses import dataclass
@@ -23,7 +24,7 @@ from PIL import Image, ImageFile
 
 from pipeline import nightphoto
 from pipeline.nights import INDIA_TIME, moonless, moonlight, morning_of, seen_at
-from pipeline.passes import away_from_seam, trust
+from pipeline.passes import away_from_end, away_from_seam, trust
 from pipeline.paths import site, work
 from pipeline.pictures import CORRECTED, SATELLITES, NoPicture, ask, light
 
@@ -33,6 +34,7 @@ HEAT = "VIIRS_{}_Brightness_Temp_BandI5_Night"
 MASK = "VIIRS_{}_Clear_Sky_Confidence_Night"
 CLOUD_WATCHER = "NOAA20"  # NOAA-21 has no cloud mask on the server
 CLEAR, CLOUDY = 28, 86  # green of the mask: surely clear below, probably cloudy above
+BEFORE = (1, 2, 3, 5, 8, 16)  # nights ago, to see the ground where clouds are tonight
 
 FULL = 0.99  # a picture with fewer filled cells is still on its way
 OLD_PICTURE = 3  # exit code: at least one file is still from an earlier night
@@ -84,16 +86,16 @@ def last_night(now: datetime) -> date:
 # --- downloads
 
 
-def download(layer: str, night: date, frame: Frame, larger: int = 1, colour: int = 0) -> np.ndarray:
+def download(layer: str, night: date, frame: Frame, larger: int = 1, colour: int = 0, tries: int = 3) -> np.ndarray:
     """One colour of a layer and its alpha, which is 0 without data. The other colours are only for the eye."""
     size = (larger * frame.width, larger * frame.height)
-    return _download(layer, night, frame.box, size, "EPSG:3857", frame.name, frame.bright)[..., [colour, 3]]
+    return _download(layer, night, frame.box, size, "EPSG:3857", frame.name, frame.bright, tries)[..., [colour, 3]]
 
 
-def _download(layer, night, box, size, srs, place, bright=0.0) -> np.ndarray:
+def _download(layer, night, box, size, srs, place, bright=0.0, tries=3) -> np.ndarray:
     """Red, green, blue and alpha of a layer. Only a complete picture is kept for the next run."""
     kept = work() / "lastnight" / f"{layer}_{night}_{place}-{size[0]}x{size[1]}.png"
-    picture = ask(layer, night, box, size, srs=srs, kept=kept, tries=3, wait=2)
+    picture = ask(layer, night, box, size, srs=srs, kept=kept, tries=tries, wait=2)
     if filled(picture, bright) < FULL:
         kept.unlink(missing_ok=True)
     return picture
@@ -155,7 +157,7 @@ def photograph(
     `seen` is their light and `heat` their kelvin, nan where nothing has arrived yet. `ground` is how
     warm the ground is. Heat and ground are only needed when the moon does not show the clouds.
     """
-    away = [away_from_seam(satellite, night, *frame.places()) for satellite in seen]
+    away = _away(night, frame, seen, away_from_seam, away_from_end)
     twice = ~np.isnan(sum(seen.values()))  # both satellites were here
     seen = _complete(list(seen.values()))
     known = nightphoto.without_shine(known)
@@ -163,7 +165,8 @@ def photograph(
     lamps = parts[0][0]
     if len(parts) == 2:
         # A cloud may hide a town from one satellite and not from the other, 50 minutes later.
-        lamps = np.maximum(*(part[0] * np.clip(5 * trust(far), 0, 1) for part, far in zip(parts, away, strict=True)))
+        weights = [np.clip(5 * trust(far), 0, 1) + 1e-3 for far in away]
+        lamps = np.maximum(*(part[0] * weight for part, weight in zip(parts, weights, strict=True))) / np.maximum(*weights)
     rest = _mix([part[1] for part in parts], away)
     del parts
 
@@ -174,11 +177,22 @@ def photograph(
     if moonlit < 1 and len(seen) == 2:
         lamps = np.maximum(lamps, (1 - moonlit) * twice * nightphoto.unknown_lights(*seen, known))
     if moonlit < 1 and heat and ground is not None:
-        away = [away_from_seam(satellite, night, *frame.places()) for satellite in heat]
-        kelvins = _mix(_complete(list(heat.values()), ground), away)
+        kelvins = _mix(_complete(list(heat.values()), ground), _away(night, frame, heat, away_from_seam))
         clouds += (1 - moonlit) * 0.40 * nightphoto.clouds_by_heat(kelvins, ground)
     picture = nightphoto.develop(clouds, lamps, frame.clock)
     return nightphoto.stamp(picture, nightphoto.two_lines(night), frame.date, frame.text)
+
+
+def _away(night: date, frame: Frame, pictures: dict[str, np.ndarray], *lines) -> list[np.ndarray]:
+    """For every satellite: degrees to the nearest of these `lines`, or to the edge of what it has sent."""
+    lat, lon = frame.places()
+    cell = lon[0, 1] - lon[0, 0]
+    return [
+        np.minimum.reduce(
+            [line(satellite, night, lat, lon) for line in lines] + [cell * nightphoto.away_from(np.isnan(picture))]
+        )
+        for satellite, picture in pictures.items()
+    ]
 
 
 def _complete(values: list[np.ndarray], otherwise: np.ndarray | None = None) -> list[np.ndarray]:
@@ -197,13 +211,15 @@ def _complete(values: list[np.ndarray], otherwise: np.ndarray | None = None) -> 
 def _mix(values: list[np.ndarray], away: list[np.ndarray]) -> np.ndarray:
     """One scene without the seams of either satellite.
 
-    Clouds are those of the first satellite, and of the second one at the seam of the first. A mean would
-    blur them, because they moved in 50 minutes. But the brightness of wide areas, such as the shine of the
-    moon on the sea, changes slowly from one satellite to the other.
+    Clouds are those of the first satellite, and of the second one where the picture of the first jumps. Where both
+    jump, it is the one whose line is further away. A mean would blur the clouds, because they moved in 50 minutes.
+    But the brightness of wide areas, such as the shine of the moon on the sea, changes slowly from one satellite to
+    the other.
     """
     if len(values) == 1:
         return values[0]
-    share, sharp = away[0] / (away[0] + away[1] + 1e-3), trust(away[0])
+    share, (first, second) = away[0] / (away[0] + away[1] + 1e-3), map(trust, away)
+    sharp = first + (1 - first) * (1 - second) * share
     wide = [np.maximum(nightphoto.blur(value, 60), 0.05) for value in values]
     detail = sharp * (values[0] / wide[0]) + (1 - sharp) * (values[1] / wide[1])
     return (share * wide[0] + (1 - share) * wide[1]) * detail
@@ -228,10 +244,22 @@ def make(night: date) -> tuple[dict[str, bytes], list[str]]:
         known = {frame: later(layer, known_night, frame, larger=2) for frame in FRAMES}
         dark = nightphoto.moonlit(rule) < 1  # only then is the heat needed to find the clouds
         heat = {frame: {name: later(HEAT.format(name), night, frame) for name in pair if dark} for frame in FRAMES}
+        # These only help, so one try is enough: when the server hangs, each of the 24 takes two minutes
+        earlier = [night - timedelta(days) for days in BEFORE if dark]
+        before = {
+            frame: [
+                (
+                    later(HEAT.format(CLOUD_WATCHER), day, frame, tries=1),
+                    later(MASK.format(CLOUD_WATCHER), day, frame, colour=1, tries=1),
+                )
+                for day in earlier
+            ]
+            for frame in FRAMES
+        }
 
         for frame in FRAMES:
             # pop: the pictures of one frame make room for those of the next one
-            asked = (pictures.pop(frame) for pictures in (quick, known, heat, mask))
+            asked = (pictures.pop(frame) for pictures in (quick, known, heat, mask, before))
             drawn = _draw(night, frame, rule, *asked)
             if drawn is None:
                 missing.append(f"{frame.name}: the satellites' pictures are not complete yet")
@@ -265,6 +293,7 @@ def _draw(
     known: Future,
     heat: dict[str, Future],
     mask: Future,
+    before: list[tuple[Future, Future]],
 ) -> tuple[np.ndarray, list[str], float | None] | None:
     """The picture for one screen, its satellites and the share under cloud. None if something has not arrived yet."""
     quick = _arrived(quick)
@@ -275,8 +304,11 @@ def _draw(
     if heat:
         heat = _arrived(heat)
         complete = _together(heat, frame) >= FULL
-        heat = {name: _kelvin(picture) for name, picture in heat.items()}
-        ground = ground_of(night, frame, heat.get(CLOUD_WATCHER), clouds)
+        tonight = np.full((frame.height, frame.width), np.nan, np.float32)
+        if CLOUD_WATCHER in heat and clouds is not None:
+            tonight = np.where(_clear(clouds), nightphoto.kelvin(heat[CLOUD_WATCHER]), np.nan)
+        ground = nightphoto.ground_heat(tonight, _one_by_one(before))
+        heat = {name: nightphoto.kelvin(picture) for name, picture in heat.items()}
         if nightphoto.moonlit(rule) < 0.5 and not (complete and ground is not None):
             return None  # nobody would see that clouds hide the towns
     known = np.nan_to_num(light(known.result()[..., 0]), copy=False)
@@ -312,29 +344,16 @@ def _together(pictures: dict[str, np.ndarray], frame: Frame) -> float:
     return filled(np.max(list(pictures.values()), axis=0), frame.bright) if pictures else 0.0
 
 
-def _kelvin(picture: np.ndarray) -> np.ndarray:
-    return np.where(picture[..., 1] > 0, nightphoto.kelvin(picture[..., 0]), np.nan)
+def _clear(clouds: np.ndarray) -> np.ndarray:
+    return (clouds[..., 0] < CLEAR) & (clouds[..., 1] > 0)
 
 
-def ground_of(night: date, frame: Frame, heat: np.ndarray | None, clouds: np.ndarray | None) -> np.ndarray | None:
-    """How warm the ground is, from the cloud mask and the heat of the same pass, or of the newest earlier one.
-
-    In India the ground of 16 nights ago is within some ten degrees of tonight's, and clouds are much colder.
-    """
-    for days in (0, 1, 2, 4, 8, 16):
+def _one_by_one(nights: list[tuple[Future, Future]]) -> Iterator[tuple[np.ndarray, np.ndarray]]:
+    """The heat and the clear cells of the nights that have come, the last one first. Each makes room for the next."""
+    while nights:
+        heat, clouds = nights.pop()
         with suppress(NoPicture):
-            if days:
-                before = night - timedelta(days)
-                clouds = download(MASK.format(CLOUD_WATCHER), before, frame, colour=1)
-                if filled(clouds) < 0.9:
-                    continue
-                heat = _kelvin(download(HEAT.format(CLOUD_WATCHER), before, frame))
-            if heat is None or clouds is None:
-                continue
-            clear = (clouds[..., 0] < CLEAR) & (clouds[..., 1] > 0) & ~np.isnan(heat)
-            if clear.any():
-                return nightphoto.ground_heat(np.nan_to_num(heat), clear)
-    return None
+            yield nightphoto.kelvin(heat.result()), _clear(clouds.result())
 
 
 def share_under_cloud(clouds: np.ndarray | None, known: np.ndarray, frame: Frame) -> float | None:
@@ -384,7 +403,7 @@ def save(files: dict[str, bytes], folder: Path) -> None:
 
 
 def tidy(folder: Path, now: datetime) -> None:
-    """A night is 100 MB of downloads. Nobody else uses them."""
+    """A night is up to 150 MB of downloads. Nobody else uses them."""
     for file in folder.glob("*.png"):
         with suppress(FileNotFoundError):  # another run was faster
             if now - datetime.fromtimestamp(file.stat().st_mtime, UTC) > KEEP:

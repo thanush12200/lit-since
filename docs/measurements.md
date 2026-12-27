@@ -382,10 +382,23 @@ newest pictures in real light five and six hours.
   the photo shows what the other satellite saw. Where both have nothing, far north of India, it goes on
   with the brightness around the gap. The last cells before the edge of the data are much too bright and
   are not used.
-- **Clouds are found by their cold when there is no moon.** They are compared with the ground, whose
-  warmth comes from places that NASA's cloud mask calls clear. When the mask is missing, a ground that is
-  up to 16 nights old draws false cloud over at most 2% of India. One from August used in December draws
-  it over 43% of the frame.
+- **In June and July a strip ends where the sun is ten degrees below the horizon.** The next strip begins
+  there, with another brightness and other clouds. In the pictures of 14, 21 and 29 June and 14 July 2026
+  the sun stood within 0.6° of that at the ends of the strips of both satellites. So this line is calculated
+  like the edge of a pass, and there the photo shows what the other satellite saw. The heat does not end there.
+- **Clouds are found by their cold when there is no moon.** They are compared with the ground, whose warmth
+  has to be known below the clouds too. A cloud is colder than the ground, so the warmest of six earlier
+  nights, up to 16 days back, comes close to it. The clear places of tonight say how much warmer or colder
+  the ground has become since. NASA's cloud mask sometimes calls a cold cloud clear, so only a place that was
+  often clear may be much colder than the ground around it.
+- **The ground of tonight alone leaves black holes in the clouds.** Both ways were tested on 18 pictures of
+  ten moonless nights, against the ground that the 8 nights before and the 8 nights after show. With tonight
+  alone 13% of the cloud had less than 40% of its strength, and with six earlier nights 2.6%. Both ways drew
+  false cloud over 0.1% of the clear places. When the mask of tonight is missing, it is 0.3%, and 1.2% in the
+  worst picture.
+- **The coldest cells of a storm have no colour.** Nine of 20 pictures of the heat, from ten moonless nights,
+  had 1 to 28 such cells, with about 185 K around them. They are taken to be as cold as the coldest cell
+  beside them.
 - **A lamp is drawn only where a satellite saw light.** Real light of the same passes, published hours
   later, was compared with the lamps in the photos of two nights that were not used to make the rules, 10
   and 21 December 2026. Where the known light is above 10 nW/cm²/sr, fewer than 0.1% of the lamps stood

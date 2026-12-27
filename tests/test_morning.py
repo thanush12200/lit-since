@@ -100,8 +100,8 @@ def test_the_photographs_are_published_on_their_own_branch(start):
 def test_the_website_gets_every_photograph_as_soon_as_it_is_there(start):
     start(["phone.jpg", "small.jpg"], BOTH, arguments=["--until", "07:00"])
     assert start.asked() == [
-        "workflow run deploy.yml | phone.jpg small.jpg",
-        "workflow run deploy.yml | mac.jpg phone.jpg small.jpg",
+        "workflow run deploy.yml -f photograph=true | phone.jpg small.jpg",
+        "workflow run deploy.yml -f photograph=true | mac.jpg phone.jpg small.jpg",
     ]
     start()
     assert len(start.asked()) == 2, "nothing was new"

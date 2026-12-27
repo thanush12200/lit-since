@@ -10,7 +10,7 @@ from PIL import Image, ImageFile
 
 from pipeline import lastnight
 from pipeline.lastnight import Frame, jpeg, last_night, main, satellites, save
-from pipeline.passes import SPACING, seam
+from pipeline.passes import SPACING, away_from_end, away_from_seam, seam
 from pipeline.pictures import light, to_grey
 
 FULL_MOON, NEW_MOON = date(2026, 12, 25), date(2026, 12, 9)
@@ -29,7 +29,11 @@ class Nasa:
     def __init__(self):
         self.asked = []
         self.empty = {}  # part of "layer night": which part of the picture has no data
-        self.white = {}  # and which part is as bright as possible
+        self.white = {}  # which part is as bright as possible
+        self.clear = {}  # and which part of a cloud the mask calls clear
+        self.green = 0  # and with which green. NASA is sure when it is 0
+        self.cold = 40  # the red in which NASA paints the heat of the cloud
+        self.frost = []  # nights on which the ground is twenty degrees colder
 
     def get(self, url, params, timeout):
         layer, night = params["LAYERS"], date.fromisoformat(params["TIME"])
@@ -39,6 +43,9 @@ class Nasa:
         for name, part in self.white.items():
             if name in f"{layer} {night}":
                 red[part] = 255
+        for name, part in self.clear.items():
+            if name in f"{layer} {night}":
+                green[part] = self.green
         for name, part in self.empty.items():
             if name in f"{layer} {night}":
                 alpha[part] = red[part] = green[part] = 0
@@ -57,7 +64,7 @@ class Nasa:
         if "Clear_Sky" in layer:
             return 0 * row, 247 * cloud, None
         if "Brightness_Temp" in layer:
-            return np.where(cloud, 40, 220), 0 * row, None
+            return np.where(cloud, self.cold, 190 if night in self.frost else 220), 0 * row, None
         moon = 6 if night == FULL_MOON else 0.1
         there = moon * (1 + 2 * cloud * (night == FULL_MOON)) + 16 * town * ~cloud
         grey = np.clip(np.searchsorted(scale(night), there), 1, 255)
@@ -123,7 +130,7 @@ def test_towns_are_amber_and_clouds_are_grey_with_and_without_the_moon(nasa, fol
     assert amber(south).mean() > 0.02
     assert not amber(clouds).any()
     assert not amber(sea).any()
-    assert clouds.mean() > sea.mean() + 40
+    assert clouds.mean() > sea.mean() + 100  # bright enough to say that something hides the towns there
 
 
 def test_the_share_under_cloud_counts_the_lit_land_only(nasa, folder):
@@ -174,6 +181,38 @@ def test_a_small_hole_in_both_pictures_looks_like_its_surroundings(nasa, folder)
     forget_downloads(folder)
     assert main(["--night", "2026-12-25"]) == 0
     assert np.abs(picture(folder) - complete).max() < 20
+
+
+@pytest.mark.parametrize("wrong", ["2026-12-09", "2026-12-08"])
+def test_a_cloud_of_a_moonless_night_has_no_hole_where_the_mask_has_called_it_clear(wrong, nasa, folder):
+    nasa.cold = 170  # 254 K, as over the mountains in winter
+    main(["--night", "2026-12-09"])
+    complete = picture(folder)
+    assert complete[115:145, 80:115].mean() > complete[115:145, 5:40].mean() + 30
+    nasa.clear[f"Clear_Sky_Confidence_Night {wrong}"] = (slice(115, 145), slice(80, 115))
+    forget_downloads(folder)
+    assert main(["--night", "2026-12-09"]) == 0
+    assert np.abs(picture(folder) - complete).max() < 12
+
+
+def test_a_cold_cloud_is_not_taken_for_the_ground_where_the_mask_is_not_sure(nasa, folder):
+    nasa.cold = 170
+    main(["--night", "2026-12-09"])
+    complete = picture(folder)
+    nasa.clear["Clear_Sky_Confidence_Night"], nasa.green = (slice(115, 145), slice(80, 115)), 50  # on all nights
+    forget_downloads(folder)
+    assert main(["--night", "2026-12-09"]) == 0
+    assert np.abs(picture(folder) - complete).max() < 12
+
+
+def test_a_single_cell_without_heat_does_not_mix_the_storms_of_both_satellites(nasa, folder):
+    nasa.white["NOAA21_Brightness_Temp_BandI5_Night 2026-12-09"] = slice(None)  # an hour later the storm is gone
+    main(["--night", "2026-12-09"])
+    usual = picture(folder)
+    nasa.empty["NOAA20_Brightness_Temp_BandI5_Night 2026-12-09"] = slice(120, 121), slice(90, 91)
+    forget_downloads(folder)
+    main(["--night", "2026-12-09"])
+    assert np.abs(picture(folder) - usual).max() < 5
 
 
 def test_the_white_cells_at_the_edge_of_the_data_are_not_drawn(nasa, folder):
@@ -236,20 +275,118 @@ def test_a_town_below_a_cloud_is_drawn_when_the_other_satellite_saw_it():
     assert towns_in_the_photo(clear, cloud) > 0.8 * both
 
 
-def test_the_edge_of_a_pass_cannot_be_seen_on_a_moonlit_sea():
+def test_a_town_at_the_seam_of_a_satellite_is_drawn_only_when_the_other_one_saw_it():
+    row, column = np.indices((PHONE.height, PHONE.width))
+    known = (20 * ((row % 8 == 0) & (column % 8 == 0))).astype(np.float32)
+    seen = {"NOAA20": 1 + 0.8 * known, "NOAA21": np.ones_like(known)}
+    photo = lastnight.photograph(PHONE, FULL_MOON, np.full(256, 1.5, np.float32), seen, known, {}, None)
+    town = (known > 0) & (row > PHONE.clock[1])
+    away, drawn = away_from_seam("NOAA20", FULL_MOON, *PHONE.places()), photo[..., 0] > 150
+    assert drawn[town & (away < 0.5)].mean() < 0.1  # the light jumps there, and a jump looks like a town
+    assert drawn[town & (away > 3)].mean() > 0.9
+
+
+def strip(south, rows=200):
+    """As wide as the phone and as fine, but only a few rows."""
     west, _, east, _ = lastnight.PHONE.box
-    sea = Frame("sea", (west, 1_000_000, east, 1_000_000 + (east - west) * 200 / 1170), 1170, 200, date=(5, 150), text=12)
-    night = date(2026, 12, 26)
+    return Frame("strip", (west, south, east, south + (east - west) * rows / 1170), 1170, rows, date=(5, rows - 50), text=12)
+
+
+def moonlit_sea(frame, night, first, second):
+    """The brightness of a photo in which two satellites saw nothing but moonlight."""
+    seen = {"NOAA20": first.astype(np.float32), "NOAA21": second.astype(np.float32)}
+    nothing, rule = np.zeros((frame.height, frame.width), np.float32), np.full(256, 6, np.float32)
+    return lastnight.photograph(frame, night, rule, seen, nothing, {}, None)[..., 0].astype(int)
+
+
+def test_the_edge_of_a_pass_cannot_be_seen_on_a_moonlit_sea():
+    sea, night = strip(1_000_000), date(2026, 12, 26)
     lat, lon = sea.places()
     edge = seam("NOAA20", night, lat)
     edge += SPACING * np.round((83 - edge) / SPACING)  # the seam nearest to the middle of the picture
-    seen = {"NOAA20": np.where(lon < edge, 12, 6).astype(np.float32), "NOAA21": np.full((200, 1170), 9, np.float32)}
-    nothing, rule = np.zeros((200, 1170), np.float32), np.full(256, 6, np.float32)
-    row = lastnight.photograph(sea, night, rule, seen, nothing, {}, None)[20, :, 0].astype(int)
+    row = moonlit_sea(sea, night, np.where(lon < edge, 12, 6), np.full((200, 1170), 9))[20]
     there = int(np.argmin(np.abs(lon[0] - edge[20])))
     whole = row[there - 400] - row[there + 400]
     assert whole > 20
     assert max(row[at] - row[at + 100] for at in range(there - 400, there + 300)) < 0.5 * whole
+
+
+def test_clouds_that_moved_between_the_two_satellites_are_drawn_once():
+    sea, night = strip(1_000_000), date(2026, 12, 26)
+    far = np.minimum(*(away_from_seam(one, night, *sea.places())[20] for one in ("NOAA20", "NOAA21"))) > 3
+    clouds = np.arange(1170) % 40 < 10
+    first, second = (np.tile(6 + 14.0 * a, (200, 1)) for a in (clouds, np.roll(clouds, 20)))
+    row = moonlit_sea(sea, night, first, second)[20]
+    assert row[far & clouds].min() > 100
+    assert row[far & ~clouds].max() < 60
+
+
+@pytest.mark.parametrize("last", ["NOAA20", "NOAA21"])
+def test_the_edge_of_what_a_satellite_has_sent_cannot_be_seen_on_a_moonlit_sea(last):
+    sea, night = strip(1_000_000), date(2026, 12, 26)
+    column = int(np.argmax(np.minimum(*(away_from_seam(one, night, *sea.places())[20] for one in ("NOAA20", "NOAA21")))))
+    part, whole = np.full((200, 1170), 12.0), np.full((200, 1170), 6)
+    part[:, :column] = np.nan
+    row = moonlit_sea(sea, night, *((part, whole) if last == "NOAA20" else (whole, part)))[20, column - 100 : column + 200]
+    assert np.ptp(row) > 30
+    assert np.abs(row[10:] - row[:-10]).max() < 0.3 * np.ptp(row)
+
+
+def test_the_line_where_a_strip_ends_in_june_cannot_be_seen():
+    """The next strip begins there. The other satellite has its own lines somewhere else."""
+    north, night = strip(5_500_000, 620), date(2026, 6, 29)
+    ends = away_from_end("NOAA20", night, *north.places())
+    line = np.where(ends.min(axis=0) < 0.1, np.argmin(ends, axis=0), 0)
+    assert 300 < line[900] < 400
+    first = np.where(np.arange(620)[:, None] > line, 12, 6)
+    column = moonlit_sea(north, night, first, np.full((620, 1170), 9))[line[900] - 200 : line[900] + 200, 900]
+    assert np.ptp(column) > 30
+    assert np.abs(column[10:] - column[:-10]).max() < 0.3 * np.ptp(column)
+
+
+def edges(photo):
+    """How many cells differ much from those eight cells further on."""
+    whole = np.ptp(photo)
+    assert whole > 30
+    return sum(np.count_nonzero(np.abs(a[8:] - a[:-8]) > 0.25 * whole) for a in (photo, photo.T))
+
+
+def north_in_july():
+    """Where the seam of NOAA-20 crosses the line at which the strip of NOAA-21 ends."""
+    frame, night = strip(5_500_000, 620), date(2026, 7, 14)
+    lat, lon = frame.places()
+    east = (lon - seam("NOAA20", night, lat)) % SPACING / SPACING  # it jumps from 1 to 0 at the seam
+    assert away_from_end("NOAA21", night, lat, lon)[(east < 0.01) & (lon < 72)].min() < 0.1
+    return frame, night, east.astype(np.float32)
+
+
+def test_where_the_lines_of_both_satellites_cross_the_photo_shows_neither():
+    frame, night, east = north_in_july()
+    ends = away_from_end("NOAA21", night, *frame.places())
+    second = 9 + 3 * np.exp(-ends / 3) * np.where(np.gradient(ends, axis=0) < 0, 1, -1)  # brighter north of the line
+    photo = moonlit_sea(frame, night, 12 - 6 * east, second)[:540, 5:-5]
+    assert edges(photo) < 2000  # 4990 when only the lines of the first satellite count
+
+
+def test_the_seam_of_the_heat_cannot_be_seen_where_the_light_of_the_other_satellite_ends():
+    frame, night, east = north_in_july()
+    heat = {"NOAA20": 240 + 30 * east, "NOAA21": np.full_like(east, 255)}
+    nothing, dark = np.zeros_like(east), np.full(256, 0.25, np.float32)
+    seen = {"NOAA20": nothing, "NOAA21": nothing}
+    photo = lastnight.photograph(frame, night, dark, seen, nothing, heat, nothing + 290)[:540, 5:-5, 0].astype(int)
+    assert photo.min() > 50
+    assert np.abs(photo[:, 8:] - photo[:, :-8]).max() < 10
+
+
+def test_towns_are_drawn_at_a_seam_where_only_that_satellite_has_been():
+    row, column = np.indices((PHONE.height, PHONE.width))
+    known = (20 * ((row % 8 == 0) & (column % 8 == 0))).astype(np.float32)
+    away = away_from_seam("NOAA21", FULL_MOON, *PHONE.places())
+    seen = {"NOAA20": np.where(away < 6, np.nan, 1 + 0.8 * known), "NOAA21": 1 + 0.8 * known}
+    photo = lastnight.photograph(PHONE, FULL_MOON, np.full(256, 1.5, np.float32), seen, known, {}, None)
+    town = (known > 0) & (row > PHONE.clock[1]) & (row < PHONE.date[1]) & (away < 0.4)
+    assert np.count_nonzero(town) > 5
+    assert np.all(photo[town][:, 0] > 150)
 
 
 def test_own_downloads_are_removed_after_three_days(nasa, tmp_path):
@@ -288,6 +425,24 @@ def test_the_heat_of_one_satellite_is_enough(nasa, folder):
     assert picture(folder)[105:140, 75:115].mean() > picture(folder)[105:140, 5:45].mean() + 40
 
 
+def test_the_photo_waits_only_once_for_each_picture_of_an_earlier_night(nasa, folder, monkeypatch):
+    """A server that hangs costs two minutes each time, and there are 24 of them. The phone looks at 06:45."""
+    answer, earlier = nasa.get, []
+
+    def get(url, params, timeout):
+        layer, night = params["LAYERS"], date.fromisoformat(params["TIME"])
+        if night < NEW_MOON and ("Brightness_Temp" in layer or "Clear_Sky" in layer):
+            earlier.append((layer, night, params["WIDTH"]))
+            raise requests.ReadTimeout
+        return answer(url, params, timeout)
+
+    monkeypatch.setattr(requests, "get", get)
+    monkeypatch.setattr("time.sleep", lambda seconds: None)
+    assert main(["--night", "2026-12-09"]) == 0
+    assert picture(folder)[105:140, 75:115].mean() > picture(folder)[105:140, 5:45].mean() + 40
+    assert len(earlier) == len(set(earlier)) == 24
+
+
 def test_when_the_first_satellite_has_been_silent_for_weeks_the_clouds_are_still_drawn(nasa, folder):
     for layer in (lastnight.QUICK, lastnight.REAL, lastnight.HEAT, lastnight.MASK, lastnight.CORRECTED):
         nasa.empty[f"{layer.format('NOAA20')} 2026-12"] = slice(None)
@@ -303,6 +458,16 @@ def test_without_a_cloud_mask_the_share_is_unknown_and_the_ground_comes_from_the
     assert main(["--night", "2026-12-09"]) == 0
     assert facts(folder)["cloud"] is None
     assert picture(folder)[105:140, 75:115].mean() > picture(folder)[105:140, 5:45].mean() + 40
+
+
+def test_without_a_cloud_mask_the_first_cold_nights_of_winter_are_not_taken_for_cloud(nasa, folder):
+    nasa.empty["Clear_Sky_Confidence_Night 2026-12-09"] = slice(None)
+    main(["--night", "2026-12-09"])
+    usual = picture(folder)
+    nasa.frost = [date(2026, 12, 8), date(2026, 12, 9)]
+    forget_downloads(folder)
+    assert main(["--night", "2026-12-09"]) == 0
+    assert np.abs(picture(folder) - usual)[105:140, 5:45].max() < 5
 
 
 def test_the_rule_of_the_greys_can_come_from_the_other_satellite(nasa, folder):

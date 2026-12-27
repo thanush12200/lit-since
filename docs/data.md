@@ -515,6 +515,10 @@ enough. The photo is made from these layers of NASA's map server:
 | `VIIRS_…_Brightness_Temp_BandI5_Night` | cold clouds, when there is no moonlight |
 | `VIIRS_NOAA20_Clear_Sky_Confidence_Night` | the share under cloud, and where the warmth of the ground can be seen |
 
+On a night without moonlight the last two are also asked for the nights 1, 2, 3, 5, 8 and 16 days before, to know
+how warm the ground is below the clouds. Each of these is asked for only once, and one that does not come is
+left out.
+
 **Every morning** `.github/workflows/morning.yml` runs `python -m pipeline.morning` ([how it starts in
 time](morning.md)). It puts each new photo on the branch `last-night` as soon as it is there, together with `last-night.json`
 and `mornings.json`. From there `deploy.yml` takes these files to `last-night/` on the website. The branch holds nothing else and has no history, because a year of photos would
@@ -523,3 +527,37 @@ weigh 800 MB. `mornings.json` tells when each photo came, in Indian time:
 ```json
 {"2026-12-27": {"phone.jpg": "06:21", "small.jpg": "06:21", "mac.jpg": "06:36"}}
 ```
+
+## The release `site-data`
+
+The website is built on a machine of GitHub, which gets the data from here. `python -m pipeline.publish` packs it
+and puts it back, and [How the website goes online](publishing.md) has the commands.
+
+| File | Content |
+|---|---|
+| `site-data.json` | the size and the hash of every archive |
+| `data-map.tar.gz` | `map/` |
+| `data-names.tar.gz` | `places.json` and `spellings.json` |
+| `data-rivers.tar.gz` | the rivers of all lights in `places.json` |
+| `data-new-lights.tar.gz` | `new-lights.json` with its rivers and daytime pictures. Missing until there are some |
+| `website-2026-12-28-0631.tar.gz` | a finished website that passed the check. `deploy.yml` makes these and keeps three |
+
+```json
+{
+  "made": "2026-12-27",
+  "archives": {"data-names.tar.gz": {"files": 2, "bytes": 227368, "sha256": "ff8219f7…"}}
+}
+```
+
+The names in the archives are those in `web/public/data/`, and the photos in `wallpaper/` are left out. The same
+files always give the same archive, and nothing in it says who packed it or when. When an archive is not the
+one in the list, or when the list does not name it, nothing is unpacked.
+
+The rivers of all towns are too many for a slow connection. In the repository that has the release `history`, the
+workflow `site-data.yml` packs them on a machine of GitHub, from its `river.tar.gz` and the names in `site-data`:
+
+```bash
+gh workflow run site-data.yml
+```
+
+A new kind of data only goes online after somebody has added it to `PARTS` in `pipeline/public.py`.

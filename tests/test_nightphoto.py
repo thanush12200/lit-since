@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from pipeline.nightphoto import (
+    away_from,
     blur,
     clouds_by_heat,
     clouds_by_moon,
@@ -80,6 +81,14 @@ def test_where_nasas_picture_is_only_white_the_known_light_says_how_bright_a_cit
     assert seen[0, 1] == pytest.approx(scale[100])
 
 
+def test_only_a_white_grey_takes_the_known_light():
+    scale = np.linspace(0, 12, 256).astype(np.float32)
+    every_grey = np.arange(256, dtype=np.uint8).repeat(2)[None].repeat(2, axis=0)
+    seen = seen_light(every_grey, np.full(every_grey.shape, 30, np.float32), scale)[0]
+    assert seen[:254] == pytest.approx(scale[:254])  # NASA's picture still tells how bright these are
+    assert np.all(seen[254:] == 30)
+
+
 # --- towns
 
 
@@ -90,6 +99,15 @@ def test_moonlight_on_the_ground_is_taken_away_and_the_towns_stay():
     assert np.median(lamps[town] / known[town]) > 0.6
     assert lamps[known == 0].max() == 0
     assert abs(np.median(rest[town]) - 8) < 1
+
+
+def test_villages_are_drawn_with_their_light_however_small_they_are():
+    known = village_land()
+    small = np.array([0.7, 1, 1.5, 2], np.float32)
+    known[10::12, 66::12] = np.resize(small, known[10::12, 66::12].shape)
+    lamps, _ = towns(moonlit_ground(0.3) + 0.8 * known, known)
+    for village in small:
+        assert np.median(lamps[known == village]) > 0.6 * village
 
 
 def test_a_cloud_hides_the_towns_below_it():
@@ -105,6 +123,19 @@ def test_broken_cloud_with_patches_as_small_as_towns_is_not_taken_for_towns():
     patches = blur(np.random.default_rng(1).normal(0, 1, shape).astype(np.float32), 1.2)
     lamps, _ = towns(8 + 25 * np.clip(patches / patches.std(), 0, None), known)
     assert lamps.sum() < 0.03 * known.sum()  # 0.27 without a look at the pattern
+
+
+@pytest.mark.parametrize("place", range(60, 64))
+def test_around_a_city_without_light_the_villages_are_lost_in_a_circle_and_not_in_a_square(place):
+    known = np.zeros((120, 120), np.float32)
+    known[::3, ::3] = 4
+    known[place, place] = 40
+    seen = 1 + 0.8 * known
+    seen[place, place] = 1
+    lamps, _ = towns(seen, known)
+    rows, columns = np.indices(known.shape)
+    away, lost = np.hypot(rows - place, columns - place), lamps < 0.35 * known
+    assert away[lost].max() < away[(known == 4) & ~lost].min() + 1
 
 
 def test_dark_land_and_sea_get_no_lamps_however_bright_the_night_is():
@@ -211,48 +242,152 @@ def test_a_clear_moonlit_night_stays_dark_instead_of_being_stretched_to_white():
     assert scene.mean() < 0.35
 
 
+def painted(red):
+    """NASA's picture of the heat: red and alpha."""
+    return np.dstack([red, np.full(np.shape(red), 255)]).astype(np.uint8)
+
+
 def test_nasas_heat_colours_become_kelvin():
-    assert kelvin(np.array([0, 61, 145, 197, 240])) == pytest.approx([180.3, 210.4, 240.5, 270.6, 297.6], abs=1.1)
+    colours = painted([[0, 61, 145, 197, 240]])
+    assert kelvin(colours)[0] == pytest.approx([180.3, 210.4, 240.5, 270.6, 297.6], abs=1.1)
 
 
-def test_a_storm_is_cloud_and_cold_mountains_are_not():
-    heat = np.full(SHAPE, 290, np.float32)
-    heat[:, 60:] = 250  # highland on a winter night, clear
-    clear = np.ones(SHAPE, bool)
-    storm = (slice(20, 50), slice(10, 40))
-    heat[storm] = 200
-    clear[storm] = False
-    scene = clouds_by_heat(heat, ground_heat(heat, clear))
+def test_the_coldest_cells_of_a_storm_have_no_colour_and_are_as_cold_as_the_cells_beside_them():
+    picture = painted(np.full((40, 40), 197))
+    picture[10:20, 10:20, 0] = 5
+    picture[14, 13:17, 1] = 0
+    picture[30:, 30:, 1] = 0  # here nothing has arrived
+    heat = kelvin(picture)
+    assert np.all(heat[14, 13:17] == heat[12, 12])
+    assert np.all(np.isnan(heat[31:, 31:]))
+    assert np.all(heat[:9] > 270)
+
+
+def night(land, cloud=(), kelvin=0):
+    """The heat of a night with one cloud, and where the mask calls it clear."""
+    heat, clear = np.array(land, np.float32), np.ones(np.shape(land), bool)
+    if cloud:
+        heat[cloud], clear[cloud] = kelvin, False
+    return heat, clear
+
+
+def ground(heat, clear, *before):
+    return ground_heat(np.where(clear, heat, np.nan).astype(np.float32), before)
+
+
+@pytest.mark.parametrize("nights_before", [6, 0])
+def test_a_storm_is_cloud_and_cold_mountains_are_not(nights_before):
+    land = np.full(SHAPE, 290, np.float32)
+    land[:, 60:] = 250  # highland on a winter night
+    heat, clear = night(land, (slice(20, 50), slice(10, 40)), 200)
+    scene = clouds_by_heat(heat, ground(heat, clear, *nights_before * [night(land)]))
     assert scene[25:45, 15:35].mean() > 0.8
     assert scene[:, 80:].max() < 0.05
 
 
-def test_a_small_gap_in_cold_cloud_is_not_taken_for_cold_ground():
-    heat = np.full((240, 240), 285, np.float32)
-    clear = np.ones(heat.shape, bool)
-    heat[60:180, 60:180], clear[60:180, 60:180] = 225, False
-    clear[115:125, 115:125] = True  # the mask is wrong here, the cloud is as cold as beside it
-    ground = ground_heat(heat, clear)
-    assert np.abs(ground - 285).max() < 3
-    assert clouds_by_heat(heat, ground)[80:160, 80:160].min() > 0.5
+def test_the_cold_top_of_a_mountain_is_not_taken_for_cloud():
+    land = np.full((200, 200), 290, np.float32)
+    land[100:110, 100:110] = 274
+    assert clouds_by_heat(land, ground(*night(land), *6 * [night(land)])).max() < 0.01
 
 
-def test_a_large_piece_of_cold_cloud_that_the_mask_calls_clear_does_not_become_a_black_hole():
-    heat = np.full((400, 400), 280, np.float32)
-    clear = np.ones(heat.shape, bool)
-    heat[100:300, 100:300], clear[100:300, 100:300] = 235, False
-    clear[170:230, 150:250] = True
-    scene = clouds_by_heat(heat, ground_heat(heat, clear))
-    assert scene[200, 200] > 0.1
+def valleys():
+    """Mountains of 262 K with valleys that are 18 K warmer."""
+    land = np.full((200, 200), 262, np.float32)
+    land[:, 20:180:20] = land[:, 21:180:20] = land[:, 22:180:20] = 280
+    return land
+
+
+def test_nobody_sees_valleys_through_a_thick_cloud():
+    scene = clouds_by_heat(np.full((200, 200), 225, np.float32), valleys())[60:140, 60:140]
+    assert scene.mean() > 0.3
+    assert np.ptp(scene) < 0.2 * scene.mean()
+
+
+def test_fog_lies_in_the_valleys_and_the_mountains_are_free():
+    land = valleys()
+    scene = clouds_by_heat(np.minimum(land, 262), land)[60:140, 60:140]
+    valley = land[60:140, 60:140] > 270
+    assert scene[valley].min() > 0.05
+    assert np.median(scene[~valley]) < 0.01
+
+
+@pytest.mark.parametrize(("share", "rows"), [(0.1, 100), (0.4, 100), (1, 60)])
+def test_a_cold_cloud_has_no_black_hole_where_the_mask_calls_it_clear(share, rows):
+    land = np.full((400, 400), 280, np.float32)
+    heat, clear = night(land, (slice(100, 300), slice(100, 300)), 257)
+    clear[150 : 150 + rows, 150:250] |= np.random.default_rng(2).random((rows, 100)) < share
+    scene = clouds_by_heat(heat, ground(heat, clear, night(land)))
+    assert scene[150:250, 150:250].min() > 0.9 * scene[260:280, 150:250].mean() > 0.1
 
 
 def test_the_middle_of_a_very_large_storm_is_not_taken_for_ground():
-    heat = np.full((600, 600), 290, np.float32)
-    clear = np.ones(heat.shape, bool)
-    storm = (slice(80, 520), slice(80, 520))
-    heat[storm], clear[storm] = 205, False
-    scene = clouds_by_heat(heat, ground_heat(heat, clear))
+    land = np.full((600, 600), 290, np.float32)
+    heat, clear = night(land, (slice(80, 520), slice(80, 520)), 205)
+    scene = clouds_by_heat(heat, ground(heat, clear, night(land)))
     assert scene[290:310, 290:310].min() > 0.8
+
+
+def test_the_first_cold_night_of_winter_is_not_taken_for_cloud():
+    land = np.full((400, 400), 285, np.float32)
+    land[:200] = 270
+    heat, clear = night(land - 20, (slice(150, 250), slice(150, 250)), 215)
+    scene = clouds_by_heat(heat, ground(heat, clear, night(land)))
+    assert scene[clear].max() < 0.05
+    assert scene[160:240, 160:240].min() > 0.2
+
+
+@pytest.mark.parametrize("nights_without_a_mask", [0, 1])
+def test_when_nobody_knows_what_is_clear_tonight_the_weather_is_that_of_the_newest_night(nights_without_a_mask):
+    land = np.full((400, 400), 285, np.float32)
+    frost, nowhere = land - 20, np.zeros(land.shape, bool)
+    before = [*3 * [night(land)], night(frost), *nights_without_a_mask * [(frost, nowhere)]]
+    assert clouds_by_heat(frost, ground(frost, nowhere, *before)).max() < 0.01
+
+
+MONSOON = slice(80, 320), slice(80, 320)  # clouds stay here for weeks
+
+
+def test_ground_that_no_night_has_shown_is_as_warm_as_the_ground_around_it():
+    land = np.full((400, 400), 290, np.float32)
+    heat, clear = night(land, MONSOON, 230)
+    assert ground(heat, clear, *6 * [night(land, MONSOON, 240)]) == pytest.approx(land, abs=1)
+
+
+def test_a_clear_night_without_heat_says_nothing_about_the_ground():
+    land = np.full((400, 400), 290, np.float32)
+    heat, clear = night(land, MONSOON, 240)
+    without = np.full(land.shape, np.nan, np.float32), np.ones(land.shape, bool)
+    assert ground(heat, clear, (heat, clear), without) == pytest.approx(land, abs=1)
+
+
+def test_a_cloud_that_one_night_has_called_clear_does_not_become_a_black_hole():
+    land = np.full((400, 400), 290, np.float32)
+    heat, clear = night(land, MONSOON, 240)
+    wrong = night(land, MONSOON, 240)
+    wrong[1][150:250, 150:250] = True
+    assert ground(heat, clear, *5 * [(heat, clear)], wrong) == pytest.approx(land, abs=3)
+
+
+def test_the_ground_is_at_least_as_warm_as_the_warmest_cloud_above_it():
+    land = np.full((400, 400), 270, np.float32)
+    heat, clear = night(land, MONSOON, 260)  # a warm sea, never clear, beside cold land
+    thin = night(land, MONSOON, 285)
+    assert ground(heat, clear, (heat, clear), thin, (heat, clear))[MONSOON].min() > 284
+
+
+def test_a_speck_of_cloud_that_was_always_called_clear_does_not_become_a_black_speck():
+    land = np.full((200, 200), 290, np.float32)
+    heat, clear = night(land, (slice(40, 160), slice(40, 160)), 230)
+    before = land.copy()
+    before[::20, ::20] = 225
+    scene = clouds_by_heat(heat, ground(heat, clear, night(before)))
+    assert scene[60:140, 60:140].min() > 0.5 * np.median(scene[60:140, 60:140])
+
+
+def test_without_a_clear_cell_nobody_knows_how_warm_the_ground_is():
+    everywhere = night(np.full(SHAPE, 230), (slice(None), slice(None)), 230)
+    assert ground(*everywhere, everywhere) is None
 
 
 # --- the photograph
@@ -291,6 +426,17 @@ def test_no_step_needs_the_memory_of_more_than_fifteen_pictures(step):
     _, highest = tracemalloc.get_traced_memory()
     tracemalloc.stop()
     assert highest / picture.nbytes < 15
+
+
+def test_the_way_to_the_nearest_of_some_cells_is_counted_in_cells():
+    gone = np.zeros((300, 500), bool)
+    gone[:100, :200] = True
+    away = away_from(gone)
+    assert away[50, 100] == 0
+    assert away[200, 100] == pytest.approx(100, abs=16)
+    assert away[50, 400] == pytest.approx(200, abs=16)
+    assert away[180, 260] == pytest.approx(100, abs=16)  # 80 rows and 60 columns
+    assert away_from(np.zeros((300, 500), bool)).min() > 1000
 
 
 def test_the_date_is_that_of_the_morning_after_the_night():
