@@ -1,0 +1,19 @@
+{
+  "made": "2027-01-02",
+  "night": "2027-01-01",
+  "morning": "2027-01-02",
+  "seen": "2027-01-02T01:30",
+  "satellites": [
+    "NOAA20",
+    "NOAA21"
+  ],
+  "known": "2026-12-30",
+  "cloud": 0.26,
+  "moon": 0.37,
+  "moonlit": false,
+  "files": [
+    "phone.jpg",
+    "small.jpg",
+    "mac.jpg"
+  ]
+}
